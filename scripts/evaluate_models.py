@@ -1,7 +1,7 @@
 """Run the nested LOSO comparison and write every table, figure and the report.
 
 Usage:
-    python3 scripts/evaluate_models.py [--version v3] [--full-grid]
+    python3 scripts/evaluate_models.py [--version v1] [--full-grid]
 
 Outputs (under reports/):
     ensemble_report.md
@@ -32,7 +32,10 @@ sys.path.insert(0, str(_REPO_ROOT / "src"))
 
 from stress_detection.config import get_config  # noqa: E402
 from stress_detection.eval.ensemble_report import ReportInputs, generate_reports  # noqa: E402
-from stress_detection.models.dataset import load_combined_dataset, missing_feature_data  # noqa: E402
+from stress_detection.models.dataset import (  # noqa: E402
+    load_selected_dataset,
+    missing_selected_feature_data,
+)
 from stress_detection.models.evaluation import (  # noqa: E402
     loso_result_from_holdout,
     run_loso_evaluation,
@@ -45,7 +48,7 @@ logger = logging.getLogger(__name__)
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Nested LOSO comparison of all models.")
-    parser.add_argument("--version", default="v3", help="Version tag (default: v3).")
+    parser.add_argument("--version", default="v1", help="Version tag (default: v1).")
     parser.add_argument(
         "--full-grid", action="store_true",
         help="Use the full hyperparameter grids inside each outer fold "
@@ -95,19 +98,19 @@ def main() -> None:
     args = build_parser().parse_args()
     cfg = get_config()
 
-    missing = missing_feature_data()
+    missing = missing_selected_feature_data()
     if missing:
         logger.error("Missing feature data: %s", ", ".join(str(p) for p in missing))
-        logger.error("Build it first - see scripts/build_features.py and scripts/build_wesad_features.py.")
+        logger.error("Build it first with scripts/build_selected_datasets.py.")
         sys.exit(1)
 
-    dataset = load_combined_dataset()
+    dataset = load_selected_dataset()
     print(
         f"\nDataset: {dataset.n_windows:,} windows, {dataset.n_subjects} subjects, "
         f"{len(dataset.feature_names)} features\n"
     )
 
-    metrics_path = cfg.paths.reports / f"metrics_ensemble_{args.version}.json"
+    metrics_path = cfg.paths.reports / f"metrics_wesad_hhiss_ensemble_{args.version}.json"
 
     if args.from_cache:
         result = _result_from_cache(cfg.paths.reports, args.version)
@@ -172,7 +175,7 @@ def _result_from_cache(reports_dir: Path, version: str):
 
 
 def _load_artifact_record(reports_dir: Path, version: str) -> dict:
-    path = reports_dir / f"metrics_ensemble_artifacts_{version}.json"
+    path = reports_dir / f"metrics_wesad_hhiss_ensemble_artifacts_{version}.json"
     if not path.exists():
         logger.info("No artifact record at %s - report will omit deployed-model detail.", path)
         return {}

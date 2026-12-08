@@ -39,6 +39,8 @@ MODEL_TYPE_ALIASES: dict[str, str] = {
     "ensemble_stack": "stacking",
     "personalized_extra_trees": "personalized_extra_trees",
     "personalized": "personalized_extra_trees",
+    "gasi": "gasi",
+    "guarded_adaptive": "gasi",
 }
 
 SUPPORTED_MODEL_TYPES = tuple(sorted(set(MODEL_TYPE_ALIASES.values())))
@@ -74,7 +76,7 @@ def resolve_model_path(model_path: Path, fallback_path: Path | None = None) -> t
         if fallback is not None:
             logger.warning(
                 "Configured model %s not found - falling back to %s. "
-                "Run scripts/train_all_models.py to generate the ensemble artifacts.",
+                "Generate the configured artifact before using it in production.",
                 model_path, fallback,
             )
             return fallback, True

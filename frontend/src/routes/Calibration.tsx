@@ -185,7 +185,7 @@ export function Calibration() {
             icon={<Thermometer className="h-3.5 w-3.5" aria-hidden />}
             label="Temp"
             value={fmtTemp(latest?.temp_c)}
-            unit="°F"
+            unit="°C"
           />
         </div>
       </WellnessShell>
@@ -231,7 +231,7 @@ export function Calibration() {
             icon={<Thermometer className="h-3.5 w-3.5" aria-hidden />}
             label="Temp"
             value={result.temp ? `${fmtTemp(result.temp.mean)}±${fmtTempDelta(result.temp.std)}` : "-"}
-            unit="°F"
+            unit="°C"
           />
         </div>
 

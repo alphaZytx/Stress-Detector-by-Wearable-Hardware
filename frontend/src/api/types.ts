@@ -3,6 +3,7 @@
  */
 
 export type StressLabel = "baseline" | "stress";
+export type DecisionLabel = StressLabel | "uncertain";
 
 export interface SensorSample {
   timestamp_ms: number;
@@ -12,11 +13,23 @@ export interface SensorSample {
   bpm: number | null;
   avg_bpm: number | null;
   temp_c: number | null;
-  gsr: number;
+  /** Calibrated Grove conductance in microSiemens; null when invalid. */
+  gsr: number | null;
+  /** Hardware-audit fields emitted by the NodeMCU GSR packet. */
+  gsr_raw?: number | null;
+  gsr_voltage?: number | null;
+  gsr_valid?: boolean | null;
+  gsr_quality?: number | null;
+  sequence?: number | null;
   /** Display-only auxiliary readings; not supplied to the WESAD classifier. */
   spo2?: number | null;
+  spo2_valid?: boolean | null;
+  spo2_quality?: number | null;
   ambient_temp_c?: number | null;
+  /** Calibrated display-only estimate; temp_c remains skin/object model input. */
+  body_temp_c?: number | null;
   ir?: number | null;
+  red?: number | null;
   finger_present?: boolean | null;
   source_label: string | null;
 }
@@ -51,7 +64,8 @@ export type ModelType =
   | "mlp"
   | "soft_voting"
   | "stacking"
-  | "personalized_extra_trees";
+  | "personalized_extra_trees"
+  | "gasi";
 
 export interface Prediction {
   timestamp_ms: number;
@@ -65,6 +79,15 @@ export interface Prediction {
   model_type?: ModelType | string;
   /** Per-base-model P(stress). Present only when an ensemble is serving. */
   base_probabilities?: Record<string, number> | null;
+  /** GASI adds these fields without changing the legacy binary probability. */
+  decision?: DecisionLabel | null;
+  abstained?: boolean;
+  uncertainty?: number | null;
+  quality?: { hr: number; gsr: number; temp: number; overall: number } | null;
+  global_probability?: number | null;
+  personal_probability?: number | null;
+  disagreement?: number | null;
+  adaptation_state?: string | null;
 }
 
 /** WebSocket envelope. Server→client only. */
@@ -137,6 +160,10 @@ export interface SessionPredictionRow {
   smoothed_confidence: number;
   p_baseline: number;
   p_stress: number;
+  decision?: DecisionLabel | null;
+  uncertainty?: number | null;
+  quality_overall?: number | null;
+  adaptation_state?: string | null;
 }
 
 /* ---- calibration ---- */

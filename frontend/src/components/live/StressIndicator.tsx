@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ShieldCheck, TriangleAlert } from "lucide-react";
+import { CircleHelp, ShieldCheck, TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { fmtPercent } from "@/lib/format";
 import { stressLevel } from "@/design/tokens";
@@ -41,15 +41,16 @@ export function StressIndicator() {
   }, [target]);
 
   const level = stressLevel(display);
+  const isUncertain = pred?.decision === "uncertain" || pred?.abstained === true;
   const isStress = pred?.smoothed_label === "stress";
-  const label = pred ? pred.smoothed_label.toUpperCase() : "-";
+  const label = isUncertain ? "UNCERTAIN" : pred ? pred.smoothed_label.toUpperCase() : "-";
 
   const ACCENT: Record<string, string> = {
     calm: "var(--clinical-success)",
     moderate: "var(--clinical-warning)",
     high: "var(--clinical-danger)",
   };
-  const accent = ACCENT[level];
+  const accent = isUncertain ? "var(--clinical-warning)" : ACCENT[level];
   // Gradient/glow intensity tracks P(stress) - 0.04 at rest → ~0.22 at peak.
   const intensity = 0.04 + display * 0.2;
 
@@ -84,7 +85,9 @@ export function StressIndicator() {
               boxShadow: `0 8px 24px -6px ${accent}, var(--ring-highlight)`,
             }}
           >
-            {isStress ? (
+            {isUncertain ? (
+              <CircleHelp className="h-8 w-8" aria-hidden />
+            ) : isStress ? (
               <TriangleAlert className="h-8 w-8" aria-hidden />
             ) : (
               <ShieldCheck className="h-8 w-8" aria-hidden />

@@ -1,0 +1,19 @@
+{
+  "context_tokens": 60,
+  "datasets": {
+    "hhiss": 11472,
+    "wesad": 5510
+  },
+  "labels": {
+    "baseline": 8229,
+    "stress": 8753
+  },
+  "min_tokens": 6,
+  "schema_version": "gasi_research_v2",
+  "sensor_rows": 85600,
+  "sequences": 14946,
+  "source": "Datasets/processed/sensors_wesad_hhiss_1hz.parquet",
+  "source_sha256": "57346f332b99a70f9a8eec69afc2fcfb11ba110423ad1dc1359419806dd49675",
+  "subjects": 61,
+  "tokens": 16982
+}

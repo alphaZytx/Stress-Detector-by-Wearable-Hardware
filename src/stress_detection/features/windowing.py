@@ -27,8 +27,8 @@ def make_windows(
 ) -> Iterator[tuple[int, int, pd.DataFrame]]:
     """Yield (window_start_ms, window_end_ms, window_df) for sliding windows.
 
-    Windows where the fraction of bpm_valid==True rows is below
-    min_valid_bpm_fraction (from config) are silently skipped.
+    Windows where the fraction of bpm_valid==True or finite GSR rows is below
+    the configured thresholds are silently skipped.
 
     Args:
         df: Sensor DataFrame with timestamp_col and bpm_valid columns.
@@ -43,6 +43,7 @@ def make_windows(
     from stress_detection.config import get_config
 
     min_valid_frac = get_config().windowing.min_valid_bpm_fraction
+    min_valid_gsr_frac = get_config().windowing.min_valid_gsr_fraction
 
     window_rows = window_s * sampling_hz
     stride_rows = stride_s * sampling_hz
@@ -59,6 +60,21 @@ def make_windows(
                 logger.debug(
                     "Skipping window [%d:%d]: bpm_valid fraction %.2f < %.2f",
                     start, end, valid_frac, min_valid_frac,
+                )
+                start += stride_rows
+                continue
+
+        if "gsr" in window.columns:
+            gsr_finite = pd.to_numeric(window["gsr"], errors="coerce").notna()
+            if "gsr_valid" in window.columns:
+                declared_gsr = window["gsr_valid"].fillna(False).astype(bool)
+                gsr_valid_frac = (gsr_finite & declared_gsr).mean()
+            else:
+                gsr_valid_frac = gsr_finite.mean()
+            if gsr_valid_frac < min_valid_gsr_frac:
+                logger.debug(
+                    "Skipping window [%d:%d]: gsr valid fraction %.2f < %.2f",
+                    start, end, gsr_valid_frac, min_valid_gsr_frac,
                 )
                 start += stride_rows
                 continue

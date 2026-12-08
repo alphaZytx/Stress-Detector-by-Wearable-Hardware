@@ -1,10 +1,11 @@
 flowchart LR
     subgraph Hardware
-        S["MAX30105 heart rate<br/>GSR skin conductance<br/>MLX90614 temperature"]
-        E["ESP32 · 1 Hz"]
+        S["MAX30105 HR + red/IR SpO2<br/>GSR skin conductance<br/>MLX90614 temperature"]
+        E["ESP8266 NodeMCU · acquisition only"]
         S --> E
     end
-    E -->|"5-field CSV / JSON"| SRC["Sensor source"]
+    E -->|"raw PPG/GSR/TEMP CSV"| P["Sensor_data_process.py<br/>PC calibration + aggregation"]
+    P --> SRC["Sensor source"]
     SRC --> FS["FeatureStreamer<br/>30 s window · 5 s stride<br/>18 features"]
     FS --> INF["Classifier + smoothing"]
     INF --> WS["FastAPI + WebSocket"]

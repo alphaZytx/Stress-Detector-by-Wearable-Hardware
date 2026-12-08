@@ -1,6 +1,6 @@
 """Synthetic wearable source for running the full stack without hardware.
 
-The generator emits the same :class:`SensorSample` objects as the ESP32 source
+The generator emits the same :class:`SensorSample` objects as the ESP8266 source
 at a logical rate of 1 Hz.  Values are stochastic but physiologically shaped:
 they drift smoothly, contain small sensor noise, and cycle through baseline,
 stress, and recovery phases.  The samples still travel through the normal
@@ -19,7 +19,7 @@ import random
 from typing import AsyncIterator
 
 from ..config import SyntheticConfig
-from .base import SensorSample, SensorSource, valid_bpm
+from .base import SensorSample, SensorSource, valid_bpm, valid_spo2
 
 logger = logging.getLogger(__name__)
 
@@ -44,6 +44,7 @@ class SyntheticSource(SensorSource):
         self._avg_bpm = 72.0
         self._gsr = 67.0
         self._temp_c = 34.2
+        self._spo2 = 98.0
         self._gsr_response = 0.0
 
     async def start(self) -> None:
@@ -81,14 +82,17 @@ class SyntheticSource(SensorSource):
         if phase == "stress":
             bpm_target, bpm_noise = 77.0, 14.0
             gsr_target, gsr_noise, temp_target, temp_noise = 121.0, 9.0, 34.44, 0.025
+            spo2_target, spo2_noise = 97.0, 0.35
             response_probability, response_amplitude = 0.12, (8.0, 22.0)
         elif phase == "recovery":
             bpm_target, bpm_noise = 75.0, 10.0
             gsr_target, gsr_noise, temp_target, temp_noise = 78.0, 8.0, 34.28, 0.025
+            spo2_target, spo2_noise = 97.5, 0.25
             response_probability, response_amplitude = 0.04, (3.0, 10.0)
         else:
             bpm_target, bpm_noise = 74.0, 9.0
             gsr_target, gsr_noise, temp_target, temp_noise = 66.0, 8.0, 34.23, 0.020
+            spo2_target, spo2_noise = 98.0, 0.20
             response_probability, response_amplitude = 0.02, (2.0, 6.0)
 
         # Smooth random walks plus periodic components approximate sensor drift,
@@ -113,6 +117,10 @@ class SyntheticSource(SensorSource):
         measured_temp = min(
             max(self._temp_c + self._rng.gauss(0.0, temp_noise), 30.0), 40.0
         )
+        self._spo2 = self._approach(self._spo2, spo2_target, 0.18, 0.03)
+        measured_spo2 = min(
+            max(self._spo2 + self._rng.gauss(0.0, spo2_noise), 90.0), 100.0
+        )
 
         # Rare PPG dropout exercises the real validity gate while keeping every
         # 30-s window comfortably above the required 70% valid samples.
@@ -124,6 +132,12 @@ class SyntheticSource(SensorSource):
             avg_bpm=valid_bpm(self._avg_bpm),
             temp_c=measured_temp,
             gsr=measured_gsr,
+            spo2=valid_spo2(measured_spo2),
+            spo2_valid=True,
+            spo2_quality=0.95,
+            ir=65_000.0,
+            red=52_000.0,
+            finger_present=True,
             source_label=phase,
         )
         self._sample_idx += 1

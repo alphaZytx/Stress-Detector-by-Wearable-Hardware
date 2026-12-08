@@ -31,7 +31,7 @@ import { useLiveStore } from "@/stores/liveStore";
  *
  *   "Model input" (default) - the derived side. A pipeline strip (raw 1 Hz
  *      stream → 30 s rolling window with a live stride countdown → the
- *      18-feature vector → the configured classifier's P(stress)), then, when an
+ *      18-feature monitor → the configured classifier's P(stress)), then, when an
  *      ensemble is serving, each base model's P(stress); then a grid of all 18 features
  *      grouped by sensor family, each with its value, change since the previous
  *      emit, a sparkline, and where it sits in its recent range.
@@ -248,6 +248,7 @@ export function ModelInputPanel({ className }: { className?: string }) {
   const live = frozen && snapshot ? snapshot : features;
   // null unless an ensemble is serving; drives the Base models block below.
   const basePredictions = baseProbabilities(prediction);
+  const isGasi = prediction?.model_type === "gasi";
 
   const seriesByKey = useMemo(() => {
     const out = {} as Record<keyof FeatureVector, number[]>;
@@ -410,7 +411,11 @@ export function ModelInputPanel({ className }: { className?: string }) {
           icon={<Binary className="h-3.5 w-3.5" aria-hidden />}
           label="Feature vector"
           value="18"
-          detail="standardised, then fed to the model"
+          detail={
+            isGasi
+              ? "30s diagnostic monitor; GASI uses causal 5s tokens"
+              : "standardised, then fed to the model"
+          }
           active={hasFeatures}
         />
         <Arrow />
@@ -423,12 +428,29 @@ export function ModelInputPanel({ className }: { className?: string }) {
           value={prediction ? fmtPercent(prediction.raw_proba.stress) : "-"}
           detail={
             prediction
-              ? `P(stress) · smoothed: ${prediction.smoothed_label}`
+              ? `P(stress) · decision: ${prediction.decision ?? prediction.smoothed_label}`
               : "no prediction yet"
           }
           active={prediction != null}
         />
       </div>
+
+      {isGasi && prediction?.quality && (
+        <div className="mt-3 px-5">
+          <div className="grid grid-cols-2 gap-3 rounded-xl border border-clinical-border bg-clinical-surface-2/40 p-3 sm:grid-cols-4">
+            {Object.entries(prediction.quality).map(([name, value]) => (
+              <div key={name}>
+                <div className="text-[11px] uppercase tracking-wide text-clinical-muted">
+                  {name} quality
+                </div>
+                <div className="font-mono text-sm text-clinical-text">
+                  {fmtPercent(value)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Ensemble diagnostics. Rendered only when an ensemble is serving and
           the backend actually sent per-base-model probabilities - a single
@@ -555,11 +577,11 @@ export function ModelInputPanel({ className }: { className?: string }) {
       <p className="border-t border-clinical-border px-5 py-3 text-[11px] leading-relaxed text-clinical-faint">
         {mode === "model" ? (
           <>
-            These are the exact 22 values sent to the classifier, recomputed every{" "}
-            {STRIDE_S}s over the last {WINDOW_S}s. Movement and range are measured
-            from the stream - no per-feature importance is shown, because the
-            models in the ensemble do not agree on one (the RBF-kernel SVM exposes
-            none at all).
+            {isGasi
+              ? `These 18 values preserve the familiar 30-second diagnostic view. GASI inference separately consumes non-overlapping 5-second unitless dynamics, modality masks, and signal-quality tokens with up to 300 seconds of causal context.`
+              : `These are the exact 18 values sent to the classifier, recomputed every ${STRIDE_S}s over the last ${WINDOW_S}s.`}{" "}
+            Movement and range are measured from the stream; no invented
+            per-feature importance is shown.
           </>
         ) : (
           <>

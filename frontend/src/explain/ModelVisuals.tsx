@@ -13,7 +13,7 @@
  *
  * This is a deliberate choice: the point is to make the *mechanism* legible
  * ("a forest votes", "boosting corrects in sequence"), and real internals for a
- * 300-tree forest or a 64/32/16 net are unreadable at this size. Each panel
+ * 200-tree forest or a 64/32/16 net are unreadable at this size. Each panel
  * says so on screen, so nobody mistakes the picture for the weights.
  */
 
@@ -213,7 +213,7 @@ export function BoostingVisual({ p }: { p: number }) {
         className="transition-all duration-500 ease-out"
       />
       <text x="2" y="10" className="fill-clinical-faint text-[8px]">
-        tree 1 → 400, each fixing the last
+        tree 1 → 200, each fixing the last
       </text>
     </svg>
   );
@@ -221,9 +221,9 @@ export function BoostingVisual({ p }: { p: number }) {
 
 /* ------------------------------------------------------------------ MLP -- */
 
-/** MLP: 22→64→32→16→2 shown compressed, with activation brightness. */
+/** MLP: 18→64→32→16→2 shown compressed, with activation brightness. */
 export function MlpVisual({ p }: { p: number }) {
-  const layers = [6, 5, 4, 2]; // visual stand-ins for 22/64/32/16→2
+  const layers = [6, 5, 4, 2]; // visual stand-ins for 18/64/32/16→2
   const W = 190;
   const H = 104;
   const colX = (i: number) => 22 + i * ((W - 44) / (layers.length - 1));
@@ -278,7 +278,7 @@ export function MlpVisual({ p }: { p: number }) {
           );
         }),
       )}
-      <text x={colX(0) - 16} y={H - 2} className="fill-clinical-faint text-[8px]">22</text>
+      <text x={colX(0) - 16} y={H - 2} className="fill-clinical-faint text-[8px]">18</text>
       <text x={colX(1) - 8} y={H - 2} className="fill-clinical-faint text-[8px]">64</text>
       <text x={colX(2) - 8} y={H - 2} className="fill-clinical-faint text-[8px]">32/16</text>
       <text x={colX(3) - 10} y={H - 2} className="fill-clinical-faint text-[8px]">out</text>

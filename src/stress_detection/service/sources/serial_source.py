@@ -1,11 +1,14 @@
-"""Serial input source - reads the ESP32 firmware's line protocol over USB.
+"""Serial input source - transports ESP8266 NodeMCU lines over USB.
 
-Each sample is one newline-terminated comma-separated line in this order:
+The current thin firmware emits high-rate raw records:
 
-    timestamp,bpm,avg_bpm,gsr,temp_c
+    PPG,timestamp_ms,ir,red,sequence
+    GSR,timestamp_ms,adc_raw
+    TEMP,timestamp_ms,object_temp_c,ambient_temp_c
 
-These fields come only from MAX30105 (heart rate), the GSR sensor (skin
-conductance), and MLX90614 (temperature). See docs/hardware_serial_format.md.
+``SensorDataProcessor`` performs calibration, BPM/SpO2 estimation, and one-Hz
+aggregation on the PC.  Older five-/ten-/sixteen-column processed recordings
+remain accepted for backwards compatibility. See docs/hardware_serial_format.md.
 
 Robustness (per the 4.2 brief):
   * Malformed / partial / header lines are logged and skipped - never crash.
@@ -27,12 +30,21 @@ import time
 from typing import AsyncIterator
 
 from ..config import SerialConfig
-from .base import SensorSample, SensorSource, valid_bpm
+from ..Sensor_data_process import SensorDataProcessor
+from ..physiology import calibrated_body_temp_c
+from .base import (
+    SensorSample,
+    SensorSource,
+    valid_ambient_temp_c,
+    valid_body_temp_c,
+    valid_bpm,
+    valid_spo2,
+)
 
 logger = logging.getLogger(__name__)
 
 # Canonical live-wire field order (the recorded-CSV header minus `label`).
-_FIELDS = ["timestamp", "bpm", "avg_bpm", "gsr", "temp_c"]
+_FIELDS = ["timestamp_ms", "bpm", "avg_bpm", "gsr_us", "temp_c"]
 _MIN_FIELDS = len(_FIELDS)
 
 _SAMPLE_PERIOD_MS = 1000  # 1 Hz data - fixed stream clock (see module docstring)
@@ -41,7 +53,7 @@ _MAX_RECONNECT_ATTEMPTS = 5
 
 _LABELED_LINE = re.compile(
     r"BPM:\s*(?P<bpm>[\d.]+)\s*\|\s*"
-    r"SPO2:\s*(?P<spo2>[\d.]+)\s*\|\s*"
+    r"SPO2:\s*(?P<spo2>NA|[\d.]+)\s*\|\s*"
     r"ObjTemp:\s*(?P<object_temp>NA|[-\d.]+)\s*\|\s*"
     r"AmbTemp:\s*(?P<ambient_temp>NA|[-\d.]+)\s*\|\s*"
     r"GSR:\s*(?P<gsr>[-\d.]+)\s*\|\s*"
@@ -57,8 +69,10 @@ class SerialSource(SensorSource):
         self._serial = None
         self._running = False
         self._sample_idx = 0
+        self._last_sequence: int | None = None
         self._last_labeled_emit_s: float | None = None
         self._last_malformed_warning_s: float | None = None
+        self._processor = SensorDataProcessor()
 
     def _open(self):
         """Open the serial port. Returns the handle or None (logged on failure)."""
@@ -71,6 +85,9 @@ class SerialSource(SensorSource):
             # complete firmware line.
             time.sleep(1.0)
             handle.reset_input_buffer()
+            # A reconnect normally follows a NodeMCU reboot.  Start a fresh
+            # calibration/PPG history instead of mixing two hardware streams.
+            self._processor.reset()
             logger.info("SerialSource opened %s @ %d", self._port, self._baudrate)
             return handle
         except Exception as exc:  # noqa: BLE001 - log and stay down, never crash
@@ -91,9 +108,30 @@ class SerialSource(SensorSource):
             self._serial = None
 
     @staticmethod
-    def _to_float(value: str, default: float = 0.0) -> float:
+    def _to_float(value: str, default: float | None = None) -> float | None:
+        if value is None or str(value).strip().upper() in {"", "NA", "NAN", "NULL"}:
+            return default
         try:
             return float(value)
+        except (TypeError, ValueError):
+            return default
+
+    @staticmethod
+    def _to_bool(value: str | None, default: bool | None = None) -> bool | None:
+        if value is None or value.strip().upper() in {"", "NA", "NAN", "NULL"}:
+            return default
+        if value.strip().lower() in {"1", "true", "yes", "valid"}:
+            return True
+        if value.strip().lower() in {"0", "false", "no", "invalid"}:
+            return False
+        return default
+
+    @staticmethod
+    def _to_int(value: str | None, default: int | None = None) -> int | None:
+        if value is None or value.strip().upper() in {"", "NA", "NAN", "NULL"}:
+            return default
+        try:
+            return int(float(value))
         except (TypeError, ValueError):
             return default
 
@@ -104,9 +142,28 @@ class SerialSource(SensorSource):
             return None
 
         # Firmware lifecycle messages are expected and are not sensor packets.
-        if line.startswith(("MLX90614 ", "MAX30105 ", "I2C ")):
+        if line.startswith(("MLX90614 ", "MAX30105 ", "I2C ", "GSR_CALIBRATION")):
             logger.debug("SerialSource firmware status: %s", line)
             return None
+        if line.upper().startswith("STATUS,"):
+            logger.debug("SerialSource firmware status: %s", line)
+            return None
+
+        # Raw thin-firmware packets are deliberately handled by the PC-side
+        # processor, not by the transport parser. It returns a SensorSample
+        # only when a complete one-second aggregate is available.
+        if line.upper().startswith(("PPG,", "GSR,", "TEMP,")):
+            processed = self._processor.process_line(line)
+            if processed is None:
+                return None
+            sample = SensorSample(**processed.to_dict())
+            # Keep the service clock continuous and independent of USB jitter;
+            # raw firmware timestamps remain available to the processor for
+            # ordering and window boundaries.
+            sample.timestamp_ms = self._sample_idx * _SAMPLE_PERIOD_MS
+            sample.sequence = self._sample_idx
+            self._sample_idx += 1
+            return sample
 
         # Current NodeMCU firmware diagnostic format.
         labeled = _LABELED_LINE.search(line)
@@ -116,6 +173,7 @@ class SerialSource(SensorSource):
             raw_bpm = self._to_float(groups["bpm"])
             raw_spo2 = self._to_float(groups["spo2"])
             bpm = valid_bpm(raw_bpm) if finger_present else None
+            spo2 = valid_spo2(raw_spo2) if finger_present else None
             object_temp = (
                 None if groups["object_temp"].upper() == "NA"
                 else self._to_float(groups["object_temp"])
@@ -124,6 +182,8 @@ class SerialSource(SensorSource):
                 None if groups["ambient_temp"].upper() == "NA"
                 else self._to_float(groups["ambient_temp"])
             )
+            object_temp = valid_body_temp_c(object_temp)
+            ambient_temp = valid_ambient_temp_c(ambient_temp)
             ts_ms = self._sample_idx * _SAMPLE_PERIOD_MS
             self._sample_idx += 1
             return SensorSample(
@@ -135,9 +195,17 @@ class SerialSource(SensorSource):
                 # separate room reading and remains useful without contact.
                 temp_c=object_temp if finger_present else None,
                 gsr=self._to_float(groups["gsr"]),
-                # Display the live firmware value. SpO2 is not a model feature.
-                spo2=raw_spo2,
+                gsr_valid=True,
+                gsr_quality=1.0,
+                # Display the validated live value. SpO2 is not a model feature
+                # until a dataset with synchronized oximetry labels exists.
+                spo2=spo2,
+                spo2_valid=spo2 is not None,
+                spo2_quality=1.0 if spo2 is not None else 0.0,
                 ambient_temp_c=ambient_temp,
+                body_temp_c=(
+                    calibrated_body_temp_c(object_temp) if finger_present else None
+                ),
                 ir=self._to_float(groups["ir"]),
                 finger_present=finger_present,
                 source_label=None,
@@ -148,7 +216,7 @@ class SerialSource(SensorSource):
         parts = line.split(",")
         # Skip a header row if present (checked before any tag-stripping so the
         # "timestamp" header column isn't mistaken for a leading tag).
-        if parts and parts[0].strip().lower() == "timestamp":
+        if parts and parts[0].strip().lower() in {"timestamp", "timestamp_ms"}:
             return None
         # Tolerate an optional leading tag (e.g. "DATA," or "CSV,") some firmwares
         # prefix; strip it if the first token isn't numeric.
@@ -168,13 +236,53 @@ class SerialSource(SensorSource):
         bpm = valid_bpm(parts[1])
         avg_bpm = valid_bpm(parts[2])
         gsr = f(parts[3])
-        temp_c = f(parts[4])
+        temp_c = valid_body_temp_c(f(parts[4]))
+
+        # Firmware v2 appends GSR metadata, then quality-gated SpO2/PPG
+        # metadata. Older five- and ten-column recordings remain valid.
+        gsr_raw = f(parts[5]) if len(parts) > 5 else None
+        gsr_voltage = f(parts[6]) if len(parts) > 6 else None
+        gsr_valid = self._to_bool(parts[7]) if len(parts) > 7 else gsr is not None
+        gsr_quality = f(parts[8]) if len(parts) > 8 else None
+        sequence = self._to_int(parts[9]) if len(parts) > 9 else None
+        raw_spo2 = f(parts[10]) if len(parts) > 10 else None
+        spo2_valid = self._to_bool(parts[11]) if len(parts) > 11 else raw_spo2 is not None
+        spo2_quality = f(parts[12]) if len(parts) > 12 else None
+        ir = f(parts[13]) if len(parts) > 13 else None
+        red = f(parts[14]) if len(parts) > 14 else None
+        finger_present = self._to_bool(parts[15]) if len(parts) > 15 else None
+        spo2 = valid_spo2(raw_spo2) if spo2_valid is not False else None
+        if spo2 is None:
+            spo2_valid = False if len(parts) > 11 else None
+
+        if sequence is not None:
+            if self._last_sequence is not None and sequence > self._last_sequence + 1:
+                skipped = sequence - self._last_sequence - 1
+                logger.warning(
+                    "SerialSource: GSR packet gap detected (%d packet(s) before sequence %d)",
+                    skipped, sequence,
+                )
+                # Do not silently treat a compressed stream as continuous. The
+                # current packet remains recorded, but it cannot contribute
+                # optical/GSR validity to a model window that crossed a gap.
+                gsr = None
+                gsr_valid = False
+                gsr_quality = 0.0
+                spo2 = None
+                spo2_valid = False
+                spo2_quality = 0.0
+            self._last_sequence = sequence
 
         ts_ms = self._sample_idx * _SAMPLE_PERIOD_MS
         self._sample_idx += 1
         return SensorSample(
             timestamp_ms=ts_ms,
             bpm=bpm, avg_bpm=avg_bpm, temp_c=temp_c, gsr=gsr,
+            gsr_raw=gsr_raw, gsr_voltage=gsr_voltage,
+            gsr_valid=gsr_valid, gsr_quality=gsr_quality, sequence=sequence,
+            spo2=spo2, spo2_valid=spo2_valid, spo2_quality=spo2_quality,
+            ir=ir, red=red, finger_present=finger_present,
+            body_temp_c=calibrated_body_temp_c(temp_c) if finger_present else None,
             source_label=None,
         )
 

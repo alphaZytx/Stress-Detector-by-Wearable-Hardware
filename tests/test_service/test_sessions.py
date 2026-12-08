@@ -15,6 +15,10 @@ def _sample(i):
     return SensorSample(
         timestamp_ms=i * 1000,
         bpm=75.0 + i, avg_bpm=74.0, temp_c=36.5, gsr=100.0 + i,
+        gsr_raw=300.0 + i, gsr_voltage=0.97, gsr_valid=True,
+        gsr_quality=1.0, sequence=i,
+        spo2=97.5, spo2_valid=True, spo2_quality=0.9,
+        ir=64000.0, red=52000.0, finger_present=True,
         source_label="baseline",
     )
 
@@ -48,6 +52,13 @@ def test_record_and_persist(tmp_path):
     conn = sqlite3.connect(mgr._db_path)
     assert conn.execute("SELECT COUNT(*) FROM samples WHERE session_id=?", (sid,)).fetchone()[0] == 50
     assert conn.execute("SELECT COUNT(*) FROM predictions WHERE session_id=?", (sid,)).fetchone()[0] == 5
+    row = conn.execute(
+        "SELECT gsr_raw, gsr_voltage, gsr_valid, gsr_quality, sequence, "
+        "spo2, spo2_valid, spo2_quality, ir, red, finger_present "
+        "FROM samples WHERE session_id=? ORDER BY timestamp_ms LIMIT 1",
+        (sid,),
+    ).fetchone()
+    assert row == (300.0, 0.97, 1, 1.0, 0, 97.5, 1, 0.9, 64000.0, 52000.0, 1)
     ended = conn.execute("SELECT ended_at_ms FROM sessions WHERE session_id=?", (sid,)).fetchone()[0]
     assert ended is not None
     conn.close()
@@ -130,6 +141,28 @@ def test_calibration_roundtrip(tmp_path):
     assert row["gsr_baseline"] == 66.0
     assert row["hr_baseline"] == 72.0
     assert json.loads(row["payload_json"])["extra"]["hand"] == "left"
+
+
+def test_adaptation_state_roundtrip_and_model_isolation(tmp_path):
+    async def run():
+        mgr = _mgr(tmp_path)
+        await mgr.initialize()
+        state = {
+            "fast": {"center": [72.0, 2.1, 33.2], "scale": [5.0, 0.2, 0.5], "count": 3},
+            "slow": None,
+            "commits": 2,
+            "rollbacks": 1,
+        }
+        await mgr.save_adaptation_state("user-7", "gasi_artifact_v1", state)
+        loaded = await mgr.get_adaptation_state("user-7", "gasi_artifact_v1")
+        other = await mgr.get_adaptation_state("user-7", "gasi_artifact_v2")
+        return loaded, other
+
+    loaded, other = asyncio.run(run())
+    assert loaded is not None
+    assert loaded["fast"]["center"] == [72.0, 2.1, 33.2]
+    assert loaded["commits"] == 2
+    assert other is None
 
 
 def test_list_sessions(tmp_path):

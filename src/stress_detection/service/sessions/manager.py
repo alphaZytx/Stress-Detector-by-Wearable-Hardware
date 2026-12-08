@@ -78,10 +78,35 @@ class SessionManager:
         if "temp_baseline" not in await cols("calibrations"):
             await db.execute("ALTER TABLE calibrations ADD COLUMN temp_baseline REAL")
 
+        prediction_cols = await cols("predictions")
+        for column, sql_type in (
+            ("decision", "TEXT"),
+            ("uncertainty", "REAL"),
+            ("quality_overall", "REAL"),
+            ("adaptation_state", "TEXT"),
+        ):
+            if column not in prediction_cols:
+                await db.execute(f"ALTER TABLE predictions ADD COLUMN {column} {sql_type}")
+
         # Remove columns from the retired hardware contract when opening a
         # database created by an earlier project version. Session timestamps,
         # heart rate, GSR, temperature, predictions, and labels are preserved.
         sample_cols = await cols("samples")
+        for column, sql_type in (
+            ("gsr_raw", "REAL"),
+            ("gsr_voltage", "REAL"),
+            ("gsr_valid", "INTEGER"),
+            ("gsr_quality", "REAL"),
+            ("sequence", "INTEGER"),
+            ("spo2", "REAL"),
+            ("spo2_valid", "INTEGER"),
+            ("spo2_quality", "REAL"),
+            ("ir", "REAL"),
+            ("red", "REAL"),
+            ("finger_present", "INTEGER"),
+        ):
+            if column not in sample_cols:
+                await db.execute(f"ALTER TABLE samples ADD COLUMN {column} {sql_type}")
         retired = (
             "ax", "ay", "az", "gx", "gy", "gz",
             "motion_magnitude", "motion_flag", "leads_off",
@@ -140,23 +165,57 @@ class SessionManager:
         async with aiosqlite.connect(self._db_path) as db:
             await db.execute(
                 "INSERT OR IGNORE INTO samples (session_id, timestamp_ms, bpm, "
-                "avg_bpm, temp_c, gsr) VALUES (?,?,?,?,?,?)",
+                "avg_bpm, temp_c, gsr, gsr_raw, gsr_voltage, gsr_valid, "
+                "gsr_quality, sequence, spo2, spo2_valid, spo2_quality, ir, red, "
+                "finger_present) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (
                     sid, sample.timestamp_ms, sample.bpm, sample.avg_bpm,
-                    sample.temp_c, sample.gsr,
+                    sample.temp_c, sample.gsr, sample.gsr_raw,
+                    sample.gsr_voltage,
+                    None if sample.gsr_valid is None else int(sample.gsr_valid),
+                    sample.gsr_quality, sample.sequence, sample.spo2,
+                    None if sample.spo2_valid is None else int(sample.spo2_valid),
+                    sample.spo2_quality, sample.ir, sample.red,
+                    None if sample.finger_present is None else int(sample.finger_present),
                 ),
             )
             if pred is not None:
                 await db.execute(
                     "INSERT OR IGNORE INTO predictions (session_id, timestamp_ms, "
                     "label, confidence, smoothed_label, smoothed_confidence, "
-                    "p_baseline, p_stress) VALUES (?,?,?,?,?,?,?,?)",
+                    "p_baseline, p_stress, decision, uncertainty, quality_overall, "
+                    "adaptation_state) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                     (
                         sid, pred.timestamp_ms, pred.label, pred.confidence,
                         pred.smoothed_label, pred.smoothed_confidence,
                         pred.raw_proba.get("baseline"), pred.raw_proba.get("stress"),
+                        pred.decision, pred.uncertainty,
+                        pred.quality.get("overall") if pred.quality else None,
+                        pred.adaptation_state,
                     ),
                 )
+            await db.commit()
+
+    async def get_adaptation_state(self, user_id: str, model_key: str) -> dict | None:
+        async with aiosqlite.connect(self._db_path) as db:
+            async with db.execute(
+                "SELECT state_json FROM adaptation_states WHERE user_id = ? AND model_key = ?",
+                (user_id, model_key),
+            ) as cursor:
+                row = await cursor.fetchone()
+        return json.loads(row[0]) if row is not None else None
+
+    async def save_adaptation_state(
+        self, user_id: str, model_key: str, state: dict
+    ) -> None:
+        payload = json.dumps(state, separators=(",", ":"), sort_keys=True)
+        async with aiosqlite.connect(self._db_path) as db:
+            await db.execute(
+                "INSERT INTO adaptation_states (user_id, model_key, state_json, updated_at_ms) "
+                "VALUES (?, ?, ?, ?) ON CONFLICT(user_id, model_key) DO UPDATE SET "
+                "state_json = excluded.state_json, updated_at_ms = excluded.updated_at_ms",
+                (user_id, model_key, payload, _now_ms()),
+            )
             await db.commit()
 
     async def add_label(
@@ -308,7 +367,9 @@ class SessionManager:
 
             async def fetch(table: str) -> list[dict]:
                 columns = (
-                    "session_id, timestamp_ms, bpm, avg_bpm, temp_c, gsr"
+                    "session_id, timestamp_ms, bpm, avg_bpm, temp_c, gsr, "
+                    "gsr_raw, gsr_voltage, gsr_valid, gsr_quality, sequence, "
+                    "spo2, spo2_valid, spo2_quality, ir, red, finger_present"
                     if table == "samples" else "*"
                 )
                 async with db.execute(

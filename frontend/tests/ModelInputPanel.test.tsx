@@ -156,7 +156,7 @@ describe("ModelInputPanel · raw sensor mode", () => {
     ).toBeInTheDocument();
   });
 
-  it("keeps surrounding temperature visible in Fahrenheit without finger contact", async () => {
+  it("keeps surrounding temperature visible in Celsius without finger contact", async () => {
     const user = userEvent.setup();
 
     act(() => {
@@ -179,7 +179,7 @@ describe("ModelInputPanel · raw sensor mode", () => {
 
     expect(
       screen.getByText(
-        /BodyTemp: -- °F \| SurroundingTemp: 80\.82 °F.*No finger \| Dropped: Yes/,
+        /BodyTemp: -- °C \| SurroundingTemp: 27\.12 °C.*No finger \| Dropped: Yes/,
       ),
     ).toBeInTheDocument();
   });

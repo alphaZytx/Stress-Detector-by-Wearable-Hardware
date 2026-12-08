@@ -10,8 +10,8 @@ Hardware mapping (wrist-only):
 Signal mapping decisions:
   bpm       : Derived from wrist BVP (64 Hz) via peak detection (see below).
   gsr       : wrist EDA (4 Hz) resampled to 1 Hz by mean. WESAD EDA is in µS;
-              project GSR is raw ADC. Units differ intentionally - StandardScaler
-              in the SVM pipeline normalises both datasets independently.
+              the NodeMCU path now converts the Grove board's analog resistance
+              output to the same conductance unit before inference.
   temp_c    : wrist TEMP (4 Hz) resampled to 1 Hz by mean.
 
 BVP → BPM derivation:
@@ -83,8 +83,7 @@ def load_wesad_subject(
     if not pkl_path.exists():
         raise FileNotFoundError(
             f"WESAD pickle not found: {pkl_path}\n"
-            "Run scripts/download_wesad.py or manually place per-subject "
-            "folders in data/wesad/raw/."
+            "Restore or download the per-subject WESAD folders before rebuilding."
         )
 
     with open(pkl_path, "rb") as f:

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Droplets, HeartPulse, Tag, Thermometer } from "lucide-react";
+import { ArrowLeft, Droplets, HeartPulse, Tag, Thermometer, Wind } from "lucide-react";
 import { sessionApi } from "@/api/session";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/primitives/Badge";
@@ -79,7 +79,7 @@ export function SessionDetail() {
   }, [data, baseMs]);
 
   const averages = useMemo(
-    () => (data ? sessionAverages(data.samples) : { hr: null, gsr: null, temp: null }),
+    () => (data ? sessionAverages(data.samples) : { hr: null, gsr: null, temp: null, spo2: null }),
     [data],
   );
 
@@ -122,7 +122,7 @@ export function SessionDetail() {
   const dom = data ? dominantStress(data.predictions) : null;
 
   const averagesBlock = data && (
-    <div className="grid grid-cols-3 gap-3 lg:grid-cols-1">
+    <div className="grid grid-cols-4 gap-3 lg:grid-cols-1">
       <StatCard
         icon={<HeartPulse className="h-4 w-4" aria-hidden />}
         label="Mean HR"
@@ -133,13 +133,19 @@ export function SessionDetail() {
         icon={<Droplets className="h-4 w-4" aria-hidden />}
         label="Mean GSR"
         value={fmt(averages.gsr, 0)}
-        unit="µS-adc"
+        unit="µS"
       />
       <StatCard
         icon={<Thermometer className="h-4 w-4" aria-hidden />}
         label="Mean temp"
         value={fmtTemp(averages.temp)}
-        unit="°F"
+        unit="°C"
+      />
+      <StatCard
+        icon={<Wind className="h-4 w-4" aria-hidden />}
+        label="Mean SpO2"
+        value={fmt(averages.spo2, 1)}
+        unit="%"
       />
     </div>
   );
@@ -193,7 +199,7 @@ export function SessionDetail() {
           {[
             { l: "HR", v: fmtBpm(atPlayhead.sample?.bpm), u: "bpm" },
             { l: "GSR", v: fmt(atPlayhead.sample?.gsr, 0), u: "" },
-            { l: "Temp", v: fmtTemp(atPlayhead.sample?.temp_c), u: "°F" },
+            { l: "Temp", v: fmtTemp(atPlayhead.sample?.temp_c), u: "°C" },
             {
               l: "P(stress)",
               v: atPlayhead.pStress != null ? fmtPercent(atPlayhead.pStress) : "-",

@@ -42,7 +42,12 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     cfg: ServiceConfig = app.state.config
     source = build_source(cfg)
-    streamer = FeatureStreamer(cfg.window_s, cfg.stride_s, cfg.sampling_hz)
+    streamer = FeatureStreamer(
+        cfg.window_s,
+        cfg.stride_s,
+        cfg.sampling_hz,
+        cfg.min_valid_gsr_fraction,
+    )
     engine = InferenceEngine(
         cfg.inference.model_path,
         smoothing_method=cfg.inference.smoothing.method,

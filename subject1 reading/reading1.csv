@@ -1,3 +1,4 @@
+using MAX30102 sensor data
 timestamp,bpm,spo2,body_temp_f,surrounding_temp_f,gsr,ir,finger_present,dropped
 16:58:55,95,85.0,67.17,86.70,100.8,115837,true,false
 16:58:56,93,85.0,67.17,86.70,100.8,115645,true,false
@@ -71,7 +72,7 @@ timestamp,bpm,spo2,body_temp_f,surrounding_temp_f,gsr,ir,finger_present,dropped
 
 
 
-
+using pulse oximeter data
 Timestamp,SpO2,BPM
 2026-11-05T16:58:58.739,,98
 2026-11-05T16:59:00.282,,96

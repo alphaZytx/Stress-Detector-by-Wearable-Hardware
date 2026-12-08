@@ -11,9 +11,12 @@ from abc import ABC, abstractmethod
 from dataclasses import asdict, dataclass
 from typing import AsyncIterator
 
-# Valid BPM range - must match stress_detection.io.cleaner (_BPM_LOW/_BPM_HIGH).
-BPM_LOW = 40
-BPM_HIGH = 200
+from ..physiology import (
+    valid_ambient_temp_c as _valid_ambient_temp_c,
+    valid_bpm as _valid_bpm,
+    valid_object_temp_c,
+    valid_spo2 as _valid_spo2,
+)
 
 
 @dataclass
@@ -24,12 +27,28 @@ class SensorSample:
     bpm: float | None        # None if invalid (out of [40,200] or sensor reports 0)
     avg_bpm: float | None
     temp_c: float | None
-    gsr: float
+    gsr: float | None
+    # Raw/quality fields are preserved for hardware auditability. The model
+    # consumes ``gsr`` (calibrated conductance when available), while these
+    # fields make ADC saturation, calibration drift, and dropped samples
+    # visible in recordings and the live dashboard.
+    gsr_raw: float | None = None
+    gsr_voltage: float | None = None
+    gsr_valid: bool | None = None
+    gsr_quality: float | None = None
+    sequence: int | None = None
     # Auxiliary live-only readings. They are shown on the dashboard but are
-    # deliberately excluded from the WESAD-trained feature vector.
+    # deliberately excluded from the WESAD-trained feature vector. SpO2
+    # quality/raw PPG metadata is retained so future training can be audited.
     spo2: float | None = None
+    spo2_valid: bool | None = None
+    spo2_quality: float | None = None
     ambient_temp_c: float | None = None
+    # Calibrated display-only estimate; ``temp_c`` remains the skin/object
+    # temperature consumed by the existing model feature pipeline.
+    body_temp_c: float | None = None
     ir: float | None = None
+    red: float | None = None
     finger_present: bool | None = None
     # source-specific metadata
     source_label: str | None = None   # only present from csv_replay
@@ -45,15 +64,28 @@ def valid_bpm(value: float | None) -> float | None:
     Returns the value if it is inside [40, 200], otherwise None. A reported 0
     (PPG sensor init) falls outside the range and becomes None.
     """
-    if value is None:
-        return None
-    try:
-        v = float(value)
-    except (TypeError, ValueError):
-        return None
-    if v < BPM_LOW or v > BPM_HIGH:
-        return None
-    return v
+    return _valid_bpm(value)
+
+
+def valid_spo2(value: float | None) -> float | None:
+    """Return a finite SpO2 percentage in the supported sensor range.
+
+    The MAX30105 breakout is not a medical pulse oximeter. This gate is a
+    transport/data-quality rule, not a clinical diagnosis: it rejects missing,
+    saturated, and mathematically unstable ratio estimates without inventing
+    values by clipping them to 80--100%.
+    """
+    return _valid_spo2(value)
+
+
+def valid_body_temp_c(value: float | None) -> float | None:
+    """Return a plausible contact-dependent wrist/skin temperature in °C."""
+    return valid_object_temp_c(value)
+
+
+def valid_ambient_temp_c(value: float | None) -> float | None:
+    """Return an in-scope ambient temperature in °C."""
+    return _valid_ambient_temp_c(value)
 
 
 class SensorSource(ABC):

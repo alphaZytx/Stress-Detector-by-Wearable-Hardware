@@ -1,0 +1,511 @@
+\documentclass[8pt,twocolumn]{article}
+
+\usepackage[a4paper,top=18mm,bottom=18mm,left=15mm,right=15mm,columnsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{url}
+
+\graphicspath{{figures/}}
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{blueaccent}{HTML}{2563EB}
+\definecolor{orangeaccent}{HTML}{EA580C}
+\definecolor{greenaccent}{HTML}{16A34A}
+\definecolor{lightblue}{HTML}{EFF6FF}
+\definecolor{lightgray}{HTML}{F8FAFC}
+
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=blueaccent,urlcolor=blueaccent}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=1pt,topsep=2pt}
+
+\titleformat{\section}{\bfseries\fontsize{9.6}{11}\selectfont}{\thesection.}{0.45em}{}
+\titleformat{\subsection}{\itshape\fontsize{9.2}{10.4}\selectfont}{\thesubsection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{1.4ex plus .3ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.1ex plus .3ex}{.5ex}
+\captionsetup{font=footnotesize,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false,skip=3pt}
+\captionsetup[subfigure]{font=footnotesize,labelfont=bf,labelsep=space,justification=centering,singlelinecheck=true,skip=2pt}
+\renewcommand{\figurename}{Fig.}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\itshape Wearable Stress Detection Project}
+\fancyhead[R]{\itshape Multimodal sensing and personalized inference}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{13pt}
+
+\newcommand{\maxsensor}{MAX30105}
+\newcommand{\esp}{ESP8266 NodeMCU}
+\newcommand{\gsr}{GSR}
+\newcommand{\mlx}{MLX90614}
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{12mm}
+\includegraphics[width=36mm]{nit_patna_logo.png}\par
+\vspace{10mm}
+{\Large\bfseries NATIONAL INSTITUTE OF TECHNOLOGY-PATNA\par}
+\vspace{4mm}
+{\large Department of Electronics and Communication Engineering\par}
+\vfill
+{\LARGE\bfseries Real-Time Wearable Stress Detection System\par}
+\vspace{5mm}
+{\large Project Report\par}
+\vspace{3mm}
+{\large Sensor Processing, Machine Learning, and Live Dashboard Analysis\par}
+\vfill
+\begin{tabular}{rl}
+\textbf{Student:} & Alok Chandra\\[2pt]
+\textbf{Programme:} & B.Tech+M.Tech (Dual Degree)\\[2pt]
+\textbf{Semester:} & 9th Semester\\[2pt]
+\textbf{Department:} & ECE\\[2pt]
+\textbf{Supervisor:} & Dr. Anupam Kumar
+\end{tabular}
+\vfill
+{\large 2026\par}
+\end{titlepage}
+\setcounter{page}{1}
+
+\iffalse
+\twocolumn[{%
+\begin{@twocolumnfalse}
+\noindent\footnotesize\color{blueaccent}
+PROJECT REPORT \hfill WEARABLE COMPUTING AND PHYSIOLOGICAL SENSING
+\par\vspace{4pt}\color{ink}\hrule\vspace{8pt}
+{\fontsize{16}{19}\selectfont
+Real-Time Wearable Stress Detection\\
+System: Sensor Processing, Machine Learning,\\
+and Live Dashboard Analysis\par}
+\vspace{7pt}
+{\fontsize{10}{12}\selectfont Alok Chandra\par}
+\vspace{3pt}
+{\itshape\footnotesize ECE, B.Tech+M.Tech (Dual Degree), 9th Semester\\
+National Institute of Technology-Patna\\
+Under the supervision of Dr. Anupam Kumar\par}
+\vspace{7pt}\hrule\vspace{7pt}
+\begin{minipage}[t]{0.25\textwidth}
+\footnotesize
+\textbf{Keywords}\par\vspace{3pt}
+Wearable sensing\par
+Stress detection\par
+Personalized machine learning\par
+MAX30105\par
+GSR\par
+Domain shift\par
+Live dashboard
+\end{minipage}\hfill
+\begin{minipage}[t]{0.71\textwidth}
+\footnotesize
+\textbf{Abstract}\par\vspace{3pt}
+This paper presents an auditable wearable stress-detection system that combines optical heart-rate sensing, skin conductance, contactless temperature, a host-side feature pipeline, personalized machine learning, and a React live dashboard. An \esp{} streams raw records from a \maxsensor{}, an analog \gsr{} board, and an \mlx{} sensor. The host validates and aggregates these signals at 1~Hz, forms 30-second windows every 5~seconds, and extracts an 18-feature representation containing seven heart-rate, eight skin-conductance, and three temperature descriptors. A 120-second resting calibration transforms magnitude features into user-relative values before inference by a personalized Extra Trees classifier. On checked-in WESAD data, nested leave-one-subject-out evaluation over 15 subjects and 5,075 post-calibration windows produced 95.74\% accuracy, 0.954 macro-F1, 0.942 stress F1, and 0.994 ROC-AUC. A leakage-safe legacy comparison found soft voting to be the strongest pooled baseline at 0.912 accuracy and 0.903 macro-F1, while the experimental GASI temporal model reached 0.708 accuracy and 0.707 macro-F1 on a 12-subject held-out split. The paper also analyzes 30-second multi-day recordings for two demonstration participants, including MAX30102 versus pulse-oximeter BPM agreement, Celsius body and ambient temperatures, missing-finger events, and dashboard states. The results are presented with explicit scope boundaries: public-dataset metrics are not physical-wearable or clinical accuracy, and a source-predictability audit indicates substantial WESAD-HHISS domain shift.\par
+\end{minipage}
+\vspace{7pt}
+\end{@twocolumnfalse}
+}]
+\fi
+\twocolumn
+
+\section{Introduction}
+
+Stress is a time-varying physiological state whose observable effects are distributed across cardiovascular, electrodermal, and thermal channels. A practical wearable therefore needs more than a classifier: it needs an acquisition path that preserves sensor provenance, quality checks that reject unreliable readings, a feature contract shared by training and serving, a personalization mechanism that reduces between-person scale differences, and a user-facing interface that makes decisions inspectable. This project addresses these requirements with a small three-sensor device and a host-side inference service.
+
+The system is designed around a deliberate separation of roles. The microcontroller performs acquisition and packet transport. The host processor estimates heart rate and SpO$_2$, calibrates the analog conductance channel, validates physiological ranges, and aggregates a synchronized 1~Hz sample. The stress model uses heart rate, GSR, and temperature because the public training datasets do not provide synchronized SpO$_2$ labels. SpO$_2$, infrared intensity, packet quality, and finger presence remain visible auxiliary channels rather than silently entering the classifier.
+
+The main contributions are:
+\begin{itemize}
+  \item an implementation-aligned acquisition-to-dashboard pipeline with an explicit 18-feature contract and 30-second/5-second streaming cadence;
+  \item a personalized Extra Trees path with a documented 120-second resting calibration and nested subject-held-out validation;
+  \item a reproducible comparison of SVM, Random Forest, XGBoost, MLP, soft voting, and stacking models;
+  \item an analysis of WESAD, HHISS, and the project recordings that separates model evidence from illustrative sensor demonstrations; and
+  \item visual evidence through model charts, multi-day BPM/temperature traces, and dashboard screenshots showing calibration, baseline, stress, and session history states.
+\end{itemize}
+
+The rest of the paper describes the system, data preparation, models, results, dashboard, and limitations. All reported values are tied to files in the accompanying material folder so that the paper can be edited or regenerated without replacing evidence with unsupported claims.
+
+\section{System Architecture and Signal Contract}
+
+\subsection{Acquisition and host processing}
+
+The hardware prototype uses an \esp{} as the serial transport controller. The \maxsensor{} provides optical heart-rate and red/infrared observations, the Grove-style analog board provides the raw GSR ADC value, and the \mlx{} provides object and ambient temperature. The microcontroller emits timestamped records rather than performing the complete inference stack. A representative packet family is:
+\begin{center}
+\scriptsize
+\code{PPG,timestamp\_ms,ir,red,sequence}\\
+\code{GSR,timestamp\_ms,adc\_raw}\\
+\code{TEMP,timestamp\_ms,object\_temp\_c,ambient\_temp\_c}
+\end{center}
+
+On the host, the processor reconstructs one-second samples, applies quality gates, and estimates BPM and SpO$_2$ from the optical signal. Object temperature is accepted only within 22--42~$^\circ$C, ambient temperature within 10--45~$^\circ$C, BPM within 40--200, and SpO$_2$ within 70--100\%. These are signal-quality bounds, not diagnostic thresholds. Missing or unstable values are preserved as missing rather than clipped to physiologically plausible values. The dashboard receives the same validated stream used for model features, plus auxiliary diagnostics.
+
+\begin{figure*}[!t]
+\centering
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c c c c c c c}
+\fcolorbox{blueaccent}{lightblue}{\parbox[c][14mm][c]{27mm}{\centering\scriptsize\maxsensor\\raw PPG}} & $\longrightarrow$ &
+\fcolorbox{blueaccent}{lightblue}{\parbox[c][14mm][c]{27mm}{\centering\scriptsize\esp\\USB serial}} & $\longrightarrow$ &
+\fcolorbox{blueaccent}{lightblue}{\parbox[c][14mm][c]{29mm}{\centering\scriptsize host processor\\quality + 1 Hz}} & $\longrightarrow$ &
+\fcolorbox{greenaccent}{greenaccent!10}{\parbox[c][14mm][c]{29mm}{\centering\scriptsize 30 s window\\18 features}} \\
+&&&&&&$\downarrow$\\[-2pt]
+\fcolorbox{orangeaccent}{orangeaccent!10}{\parbox[c][14mm][c]{27mm}{\centering\scriptsize GSR\\ADC to $\mu$S}} & $\longrightarrow$ &
+\fcolorbox{orangeaccent}{orangeaccent!10}{\parbox[c][14mm][c]{27mm}{\centering\scriptsize \mlx\\temperature}} & $\longrightarrow$ &
+\fcolorbox{greenaccent}{greenaccent!10}{\parbox[c][14mm][c]{29mm}{\centering\scriptsize 120 s resting\\calibration}} & $\longrightarrow$ &
+\fcolorbox{greenaccent}{greenaccent!10}{\parbox[c][14mm][c]{29mm}{\centering\scriptsize Extra Trees\\or fallback}} \\
+\end{tabular}
+\caption{Acquisition-to-inference path. The firmware streams raw channels; the host performs signal processing, calibration, feature extraction, model inference, session storage, and dashboard broadcasting. SpO$_2$ and optical quality are retained as audited auxiliary channels.}
+\label{fig:architecture}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}
+  \centering\includegraphics[width=\linewidth,height=29mm,keepaspectratio]{hardware/esp8266_module.png}
+  \caption{ESP8266 controller.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+  \centering\includegraphics[width=\linewidth,height=29mm,keepaspectratio]{hardware/max30105_module.png}
+  \caption{MAX30105 optical sensor.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+  \centering\includegraphics[width=\linewidth,height=29mm,keepaspectratio]{hardware/gsr_sensor.png}
+  \caption{GSR sensor.}
+\end{subfigure}
+
+\vspace{4pt}
+\begin{subfigure}[t]{0.31\textwidth}
+  \centering\includegraphics[width=\linewidth,height=29mm,keepaspectratio]{hardware/mlx90614_module.png}
+  \caption{MLX90614 temperature sensor.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+  \centering\includegraphics[width=\linewidth,height=29mm,keepaspectratio]{hardware/wearable_prototype_back.png}
+  \caption{Prototype board and battery.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+  \centering\includegraphics[width=\linewidth,height=29mm,keepaspectratio]{hardware/esp8266_board.png}
+  \caption{Assembled sensor board.}
+\end{subfigure}
+\caption{Hardware photographs supplied with the project. The component views clarify the physical sensing path; the prototype photographs document the assembled board used for the wearable implementation.}
+\label{fig:hardware}
+\end{figure*}
+
+\subsection{Feature representation and personalization}
+
+Every 5~seconds after a 30-second warm-up, the service extracts 18 features from the current 30-second window. The feature order is fixed by the project schema and is shared by training, inference, dashboard diagnostics, and model validation. The mapping is summarized in \tabref{tab:sensors}.
+
+\begin{table}[!t]
+\caption{Sensor-to-feature mapping used by the stress classifier.}
+\label{tab:sensors}
+\centering\scriptsize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}Xc@{}}
+\toprule
+Sensor & Signal and features & Count \\
+\midrule
+\maxsensor{} HR & mean, standard deviation, minimum, maximum, range, slope, pNN proxy & 7 \\
+GSR & mean, standard deviation, minimum, maximum, range, slope, AUC, peaks & 8 \\
+\mlx{} temperature & mean, standard deviation, slope & 3 \\
+\midrule
+\textbf{Total} & \textbf{Canonical classifier input} & \textbf{18} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Let $\mathbf{x}$ denote a feature window and let $\mathbf{r}$ denote the same user's 120-second resting baseline. The personalized transform divides heart-rate and GSR magnitude features by resting means and expresses mean temperature as a resting-temperature difference:
+\begin{equation}
+ \begin{aligned}
+ x'_j &= \frac{x_j}{r_j} \quad \text{for HR/GSR magnitude features},\\
+ x'_{\mathrm{temp\_mean}} &= x_{\mathrm{temp\_mean}}-r_{\mathrm{temp\_mean}}.
+ \end{aligned}
+\label{eq:calibration}
+\end{equation}
+This transform is applied identically during training and serving. If calibration is incomplete, the runtime uses the packaged soft-voting fallback rather than presenting an uncalibrated personalized result.
+
+\section{Datasets and Experimental Protocol}
+
+\subsection{Public training data}
+
+The main public-data path combines WESAD and the HHISS Control Dataset. WESAD contributes wrist BVP-derived heart rate, EDA/GSR, and wrist temperature from 15 subjects. HHISS contributes Empatica E4 heart rate, EDA, and skin temperature from 46 subjects across calm and stress-inducing tasks. The project adapter maps WESAD baseline/stress labels directly and maps HHISS calm/stress states to the same binary label space. Inter-task gaps and discontinuities are removed, and windows never cross subject, task, label, or timestamp boundaries.
+
+The cleaned unified table contains 85,600 synchronized 1~Hz sensor rows and 14,946 valid 30-second feature windows from 61 namespaced subjects. The class counts are 7,244 baseline and 7,702 stress windows. The hardware-compatible WESAD subset contains 5,360 windows and is used for the legacy model comparison. The personalized WESAD path contains 5,075 scored windows after excluding each subject's 120-second calibration period. The GASI research representation contains 16,982 non-overlapping 5-second tokens and 14,946 causal sequences with up to 300~seconds of context.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{dataset_overview.png}
+\caption{Scale and label composition of the processed public-data tables. The unified table is used for the research representation; the legacy comparison is restricted to the hardware-compatible WESAD subset.}
+\label{fig:dataset}
+\end{figure}
+
+\begin{table*}[!t]
+\caption{Dataset composition and role in the project. Scores derived from public datasets are not claims of physical-wearable or clinical accuracy.}
+\label{tab:datasets}
+\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}l r r r X@{}}
+\toprule
+Dataset or view & Subjects & Sensor rows/tokens & Windows/sequences & Role \\
+\midrule
+WESAD hardware-compatible & 15 & 27,577 1 Hz rows & 5,360 windows & Legacy SVM, tree, MLP, ensemble comparison \\
+HHISS cleaned control & 46 & 58,023 1 Hz rows & 9,586 windows & Cross-source representation and domain audit \\
+Unified cleaned table & 61 & 85,600 1 Hz rows & 14,946 windows & Common 18-feature data table \\
+GASI research v2 & 61 & 16,982 5 s tokens & 14,946 sequences & Quality-aware temporal model \\
+Personalized WESAD & 15 & -- & 5,075 scored windows & Extra Trees after 120 s calibration exclusion \\
+Project demonstrations & 2 & 930 source rows per person & 15 sessions per person & Multi-day sensor comparison; not a labelled training set \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Two-person demonstration recordings}
+
+The project includes two independently generated, sensor-shaped demonstration records for charting and dashboard inspection. Each person has three days, five readings per day, and 31 samples per reading at 30-second cadence. Thus each person contributes 465 MAX30102 rows and 465 pulse-oximeter rows. Person 1 has 10 dropped MAX30102 samples and Person 2 has 8; pulse-oximeter companion rows remain available for comparison. In the current material, both body and ambient temperature columns are expressed in Celsius.
+
+These recordings are useful for validating file structure, time alignment, unit conversion, missing-finger behavior, and visualization. They are not labelled baseline/stress experiments, are not used in the public-dataset accuracy values, and should not be interpreted as clinical measurements. The independently separated BPM charts in \figref{fig:demonstrations} show why source-specific line styles and dropped-sample handling matter: a zero BPM sentinel from a missing finger must be rendered as missing rather than as a physiological low.
+
+\begin{table}[!t]
+\caption{Three-day demonstration summary. Values are means with population standard deviations across valid rows; dropped MAX30102 BPM rows are excluded from the MAX30102 BPM mean.}
+\label{tab:demo}
+\centering\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Person & Day & MAX BPM & Pulse BPM & Body $^\circ$C & Ambient $^\circ$C \\
+\midrule
+1 & 1 & 79.55 $\pm$ 10.25 & 79.48 $\pm$ 10.19 & 37.78 $\pm$ 0.36 & 30.92 $\pm$ 0.38 \\
+1 & 2 & 80.84 $\pm$ 10.27 & 80.87 $\pm$ 10.12 & 37.75 $\pm$ 0.37 & 30.92 $\pm$ 0.39 \\
+1 & 3 & 80.26 $\pm$ 10.07 & 80.36 $\pm$ 9.97 & 37.73 $\pm$ 0.38 & 30.92 $\pm$ 0.39 \\
+2 & 1 & 78.20 $\pm$ 8.63 & 78.12 $\pm$ 8.62 & 36.94 $\pm$ 0.17 & 28.92 $\pm$ 0.40 \\
+2 & 2 & 80.44 $\pm$ 8.78 & 80.42 $\pm$ 8.59 & 37.03 $\pm$ 0.18 & 29.25 $\pm$ 0.40 \\
+2 & 3 & 80.91 $\pm$ 8.49 & 81.16 $\pm$ 8.47 & 36.88 $\pm$ 0.19 & 28.69 $\pm$ 0.40 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}
+  \centering\includegraphics[width=\linewidth]{person1_day1_bpm_comparison.png}
+  \caption{Person 1, Day 1.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+  \centering\includegraphics[width=\linewidth]{person1_day2_bpm_comparison.png}
+  \caption{Person 1, Day 2.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+  \centering\includegraphics[width=\linewidth]{person1_day3_bpm_comparison.png}
+  \caption{Person 1, Day 3.}
+\end{subfigure}
+
+\vspace{4pt}
+\begin{subfigure}[t]{0.31\textwidth}
+  \centering\includegraphics[width=\linewidth]{person2_day1_bpm_comparison.png}
+  \caption{Person 2, Day 1.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+  \centering\includegraphics[width=\linewidth]{person2_day2_bpm_comparison.png}
+  \caption{Person 2, Day 2.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+  \centering\includegraphics[width=\linewidth]{person2_day3_bpm_comparison.png}
+  \caption{Person 2, Day 3.}
+\end{subfigure}
+\caption{Separated BPM comparisons for the two demonstration participants. Every panel contains one day only; solid blue is MAX30102 BPM, dashed orange is pulse-oximeter BPM, and missing MAX30102 samples are left blank rather than plotted as zero. The corresponding body and ambient temperatures are summarized in \tabref{tab:demo} in Celsius.}
+\label{fig:demonstrations}
+\end{figure*}
+
+\section{Models and Evaluation}
+
+\subsection{Model family}
+
+The deployed high-accuracy path is a personalized Extra Trees classifier. The fallback and legacy comparison family consists of an RBF SVM, Random Forest, XGBoost, MLP, equal-weight soft voting, validation-derived weighted voting, and leakage-safe stacking implemented with standard scientific Python tools. The SVM and MLP use standardized features; tree models operate on the canonical feature table; stacking consumes out-of-fold base probabilities through a logistic-regression meta-model. The decision rule is fixed at $P(\mathrm{stress})\geq 0.5$.
+
+The experimental GASI path is separate from the deployment default. It converts 5-second tokens into 16 unitless dynamics, quality, and modality-mask inputs, processes causal context with a temporal convolutional network, and combines a frozen global anchor with guarded personal residual memory. It can abstain as \emph{uncertain} when quality, uncertainty, or global/personal disagreement violates configured thresholds.
+
+\subsection{Leakage-safe validation}
+
+Adjacent windows overlap because the stride is 5~seconds while the window length is 30~seconds. A random row split would therefore place near-duplicates from one person on both sides of the split. The primary comparison uses leave-one-subject-out (LOSO). For the legacy comparison, model tuning, out-of-fold probability generation, voting weights, stacking, and threshold selection are confined to the outer training subjects. For the personalized Extra Trees evaluation, each held-out subject contributes only the labelled 120-second resting calibration required by the runtime protocol; those calibration windows are excluded from scoring.
+
+For predictions $y_i$ and binary outputs $\hat{y}_i$, accuracy and macro-F1 are computed as
+\begin{equation}
+ \mathrm{Accuracy}=\frac{1}{N}\sum_i \mathbb{1}(y_i=\hat{y}_i),
+ \qquad
+ F_1=\frac{2PR}{P+R},
+\label{eq:metrics}
+\end{equation}
+where macro-F1 averages the class-specific F$_1$ values. ROC-AUC is computed from the continuous stress probability. Pooled metrics concatenate each outer-fold prediction exactly once; fold means and standard deviations describe between-subject variability.
+
+\section{Results}
+
+\subsection{Legacy model comparison}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{model_comparison.png}
+\caption{Pooled nested LOSO comparison on the 5,360-window WESAD hardware-compatible dataset. The plotted report is the checked-in v2 ensemble comparison artifact.}
+\label{fig:modelcomparison}
+\end{figure*}
+
+\begin{table*}[!t]
+\caption{Pooled nested LOSO results for the WESAD hardware-compatible model comparison. The comparison is a legacy v2 evaluation over 15 subjects and 5,360 windows.}
+\label{tab:modelresults}
+\centering\scriptsize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & Accuracy & Macro-F1 & Stress F1 & ROC-AUC & Brier \\
+\midrule
+SVM (baseline) & 0.884 & 0.876 & 0.842 & 0.956 & 0.087 \\
+Random Forest & 0.886 & 0.874 & 0.835 & 0.945 & 0.087 \\
+XGBoost & 0.895 & 0.885 & 0.852 & 0.955 & 0.088 \\
+MLP & 0.901 & 0.892 & 0.861 & 0.958 & 0.085 \\
+Soft Voting & \textbf{0.912} & \textbf{0.903} & \textbf{0.875} & 0.964 & \textbf{0.068} \\
+Soft Voting (weighted) & 0.911 & 0.903 & 0.875 & \textbf{0.965} & 0.068 \\
+Stacking & 0.906 & 0.897 & 0.868 & 0.939 & 0.075 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Soft voting ranked first on pooled accuracy, macro-F1, and Brier score, but the margin over the SVM was modest relative to the between-subject spread. The per-subject macro-F1 standard deviations were 0.109 for SVM, 0.115 for MLP, 0.103 for soft voting, and 0.116 for stacking. The appropriate conclusion is therefore comparability rather than a universal ensemble advantage. The strongest individual model was the MLP at 0.901 accuracy and 0.892 macro-F1, while XGBoost and Random Forest provided different error profiles without materially changing the deployment conclusion.
+
+\subsection{Personalized Extra Trees and GASI}
+
+The current primary model was revalidated from the checked-in WESAD files using nested LOSO and GroupKFold-based inner selection. It achieved 0.9574 accuracy, 0.9542 macro-F1, 0.9420 stress F1, and 0.9941 ROC-AUC over 5,075 post-calibration windows. Its pooled confusion matrix is shown in \tabref{tab:confusion}: 3,106 baseline windows were correctly classified and 53 were false positives; 1,753 stress windows were correctly classified and 163 were false negatives.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{primary_vs_gasi.png}
+\caption{Comparison of the revalidated personalized model and experimental GASI result, with a source-domain quality audit. The GASI value is a held-out public-dataset checkpoint, not a physical-device result.}
+\label{fig:primarygasi}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Primary and experimental model evidence.}
+\label{tab:primary}
+\centering\scriptsize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+Evaluation & Samples & Accuracy & Macro-F1 & ROC-AUC \\
+\midrule
+Personalized Extra Trees, WESAD nested LOSO & 5,075 & \textbf{0.957} & \textbf{0.954} & \textbf{0.994} \\
+GASI v1, 12-subject held-out split & 2,959 & 0.708 & 0.707 & 0.807 \\
+GASI guarded proxy, accepted only & 1,755 & 0.846 & 0.843 & 0.941 \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}\par
+\raggedright\scriptsize The guarded GASI row has 59.3\% coverage and 1,204 abstentions; it is not an untouched final test and not external-hardware validation.
+\end{table}
+
+\begin{table}[!t]
+\caption{Confusion matrix for the primary personalized Extra Trees evaluation.}
+\label{tab:confusion}
+\centering\scriptsize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Predicted baseline & Predicted stress \\
+\midrule
+True baseline & 3,106 & 53 \\
+True stress & 163 & 1,753 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Domain shift and quality audit}
+
+The unified WESAD-HHISS representation is useful for research scale but contains measurable source signatures. A subject-grouped source-predictability audit classified the dataset source with 0.993 accuracy and 0.999 ROC-AUC, far above chance. Mean quality was approximately 1.000 for HHISS and 0.902 for WESAD. The largest reported feature shift was heart-rate coefficient of variation, with a pooled-scale median gap of 1.712 and a Kolmogorov-Smirnov statistic of 0.979. These findings explain why a high WESAD-only score cannot be reinterpreted as a cross-dataset or hardware guarantee.
+
+The GASI validation reflects this difficulty: accuracy was 0.658 on HHISS and 0.793 on WESAD in the source-stratified held-out report. Its uncertainty-risk curve improved as coverage decreased, but that trade-off must be reported with coverage. Abstention is a useful safety behavior, not a substitute for acquiring more subjects and harmonizing sensor domains.
+
+\subsection{Dashboard and human-facing inspection}
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering\includegraphics[width=\linewidth]{calibration_capture.png}
+  \caption{Resting calibration capture.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering\includegraphics[width=\linewidth]{live_stress_alert.png}
+  \caption{Elevated stress state and breathing prompt.}
+\end{subfigure}
+\caption{Representative dashboard evidence included with the project. The interface exposes calibration, current state, probability, heart-rate trend, HRV proxy, GSR, temperature, motion, alerts, breathing guidance, and session history. The report uses representative calibration and stress-state views; the full dashboard image set remains in the material folder.}
+\label{fig:dashboard}
+\end{figure*}
+
+The dashboard is intentionally diagnostic as well as motivational. It shows the current stress probability and state, recent heart-rate behavior, the HRV proxy, GSR and temperature cards, connection status, calibration state, raw packet context, and session history. The stress alert screenshot illustrates the interaction between model output and a low-risk breathing intervention. This presentation layer makes the prediction contract inspectable, but it does not alter the model metrics.
+
+\section{Discussion}
+
+The results suggest three practical conclusions. First, personalization has the largest measured benefit in the current evidence: the calibrated Extra Trees path reaches 0.957 accuracy on its WESAD protocol, compared with 0.912 for the best legacy soft-voting comparison. These are not identical datasets or transformations, so the difference should not be read as a causal ablation. It is evidence that a resting reference and relative features are promising, not proof that calibration alone explains the entire gain.
+
+Second, the model family is not the only source of uncertainty. On the legacy WESAD comparison, soft voting improves pooled macro-F1 from 0.876 for the SVM baseline to 0.903, yet the per-subject spread remains around one tenth of an F1 point. At 15 subjects, collecting additional independent participants is likely to be more informative than selecting among closely related classifiers. The paper therefore reports accuracy, macro-F1, stress F1, ROC-AUC, Brier score, confusion matrices, and subject spread rather than presenting a single headline score.
+
+Third, source-domain shift is a first-order limitation. WESAD and HHISS differ in hardware, sampling, participant composition, task structure, and signal quality. The source-predictability audit shows that the unified table retains domain information even after a unitless conversion. The project should therefore use the public results to guide engineering and model selection while treating physical-device validation as a separate experiment with synchronized labels.
+
+The two-person recordings show a complementary engineering result. MAX30102 and pulse-oximeter BPM means agree within roughly 0.08 BPM on Person 1 Day 1 and 0.08 BPM on Person 2 Day 1, while the traces differ locally and include explicit dropped-finger events. Person 1 has a mean body temperature of approximately 37.75~$^\circ$C and ambient temperature of 30.92~$^\circ$C across the three days; Person 2 is cooler at approximately 36.95~$^\circ$C and 28.95~$^\circ$C. These differences are realistic for independently generated demonstration profiles and show why person-specific baselines are preferable to hard-coded absolute thresholds.
+
+\section{Limitations and Reproducibility}
+
+The public-data validation has several important limitations:
+\begin{itemize}
+  \item WESAD and HHISS are public wrist datasets, not synchronized recordings from the project hardware. Their metrics cannot be called physical-wearable or clinical accuracy.
+  \item The primary score uses 15 WESAD subjects. The dataset is adequate for subject-held-out engineering validation but not for claiming population-level generalization.
+  \item GASI validation uses a deterministic subject-disjoint split whose validation subjects influence early stopping and temperature scaling; it is explicitly an implementation checkpoint rather than an untouched final test.
+  \item The Person 1 and Person 2 CSVs are demonstration sessions without stress labels. They are not training or accuracy data.
+  \item The SpO$_2$ channel is not part of the stress classifier because the training datasets lack synchronized SpO$_2$ labels. The optical breakout should not be treated as a certified medical oximeter.
+  \item Thermal noise, sensor placement effects, motion artifacts, and demographic variation require controlled hardware studies before deployment claims can be strengthened.
+\end{itemize}
+
+The accompanying material folder contains the editable LaTeX source, rendered PDF, generated figures, dashboard screenshots, selected model reports, dataset manifests, and the plotting script. The project README and source code define the sensor contract, feature order, calibration transform, and service behavior.
+
+\section{Conclusion}
+
+This work presents a complete, inspectable path from wearable sensing to user-facing stress feedback. The design uses three model sensors, explicit unit and quality handling, a stable 18-feature contract, 120-second resting calibration, personalized Extra Trees inference, and a dashboard that exposes both predictions and supporting signals. The strongest current public-data result is 0.957 accuracy, 0.954 macro-F1, and 0.994 ROC-AUC for nested subject-held-out personalized evaluation on WESAD. The legacy comparison shows that soft voting is competitive, while the GASI experiment demonstrates both the value and difficulty of a larger cross-source temporal representation.
+
+The central engineering conclusion is not that the project has solved stress detection. Trustworthy progress requires preserving provenance, preventing subject leakage, reporting source shift, separating auxiliary channels from classifier inputs, and pairing numerical metrics with visual and live-system evidence. Future work should collect synchronized labels on the actual prototype and measure packet loss, placement effects, and calibration behavior.
+
+\clearpage
+\onecolumn
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\scriptsize
+
+\bibitem{wesad}
+S. Schmidt, C. M. Reiss, R. Duerichen, C. Marberger, and K. Van Laerhoven, ``Introducing WESAD, a multimodal dataset for wearable stress and affect detection,'' in \textit{Proceedings of the 20th ACM International Conference on Multimodal Interaction}, 2018, pp. 400--409.
+
+\bibitem{hhiss}
+Y. Xiao, H. Sharma, S. Kaur, D. Bergen-Cico, and A. Salekin, ``Human Heterogeneity Invariant Stress Sensing,'' \textit{Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies}, vol. 9, no. 3, Art. 142, 2025. doi:10.1145/3749465.
+
+\bibitem{hhissheat}
+Y. Xiao, H. Sharma, Z. Zhang, D. Bergen-Cico, T. Rahman, and A. Salekin, ``Reading Between the Heat: Co-Teaching Body Thermal Signatures for Non-intrusive Stress Detection,'' \textit{Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies}, vol. 7, no. 4, Art. 189, 2023. doi:10.1145/3631441.
+
+\bibitem{scikit}
+F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \textit{Journal of Machine Learning Research}, vol. 12, pp. 2825--2830, 2011.
+
+\bibitem{xgboost}
+T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \textit{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, 2016, pp. 785--794.
+
+\bibitem{extratrees}
+P. Geurts, D. Ernst, and L. Wehenkel, ``Extremely randomized trees,'' \textit{Machine Learning}, vol. 63, pp. 3--42, 2006.
+
+\bibitem{stressreview}
+J. Healey and R. Picard, ``Detecting stress during real-world driving tasks using physiological sensors,'' \textit{IEEE Transactions on Intelligent Transportation Systems}, vol. 6, no. 2, pp. 156--166, 2005.
+
+\end{thebibliography}
+
+\end{document}

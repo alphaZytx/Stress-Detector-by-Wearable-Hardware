@@ -30,14 +30,21 @@ export interface SessionAverages {
   hr: number | null;
   gsr: number | null;
   temp: number | null;
+  spo2: number | null;
 }
 
 export function sessionAverages(samples: SensorSample[]): SessionAverages {
   return {
     hr: mean(samples.map((s) => s.bpm).filter((b): b is number => b != null)),
-    gsr: mean(samples.map((s) => s.gsr)),
+    gsr: mean(samples.map((s) => s.gsr).filter((value): value is number => value != null)),
     temp: mean(
       samples.map((s) => s.temp_c).filter((t): t is number => t != null && t > 0),
+    ),
+    spo2: mean(
+      samples
+        .filter((s) => s.spo2_valid !== false)
+        .map((s) => s.spo2)
+        .filter((value): value is number => value != null && value >= 70 && value <= 100),
     ),
   };
 }

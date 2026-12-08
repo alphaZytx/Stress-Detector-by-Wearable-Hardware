@@ -19,7 +19,7 @@ import pandas as pd
 from scipy.stats import wilcoxon
 
 from stress_detection.models.common import BASE_MODEL_NAMES, RANDOM_SEED
-from stress_detection.models.dataset import PROJECT_SUBJECT_ID, Dataset
+from stress_detection.models.dataset import Dataset
 from stress_detection.models.evaluation import SOFT_EQUAL, SOFT_WEIGHTED, STACKING, LosoResult
 
 from .ensemble_reports import (
@@ -651,28 +651,19 @@ def _build_markdown(
     # 11 --------------------------------------------------------------------
     add("## 11. Limitations")
     add("")
-    if PROJECT_SUBJECT_ID in set(dataset.groups):
-        add(
-            f"- **Only {summary['n_subjects']} subjects, including one project "
-            "hardware subject.** Per-subject variance dominates every aggregate, "
-            f"and {summary['n_subjects']} paired folds give any statistical test "
-            "little power."
-        )
-    else:
-        add(
-            f"- **Only {summary['n_subjects']} WESAD subjects.** Per-subject "
-            "variance dominates every aggregate, and "
-            f"{summary['n_subjects']} paired folds give any statistical test "
-            "little power."
-        )
     add(
-        "- **Cross-device domain shift.** WESAD EDA is in µS; the project rig "
-        "reports raw ADC counts. `StandardScaler` normalises each training set, "
-        "but this is not formal domain adaptation."
+        f"- **Only {summary['n_subjects']} public-dataset subjects.** Per-subject "
+        "variance affects every aggregate, and the evaluation does not include "
+        "a subject recorded with the project hardware."
     )
     add(
-        "- **Three-sensor alignment.** WESAD training uses only wrist BVP, EDA, "
-        "and temperature to match the deployed hardware channels."
+        "- **Cross-device domain shift.** Public-dataset signal units and sensor "
+        "characteristics may differ from the project rig; scaling is not formal "
+        "domain adaptation."
+    )
+    add(
+        "- **Three-sensor alignment.** Training uses only heart rate, EDA/GSR, "
+        "and temperature to match the deployed model inputs."
     )
     add(
         "- **Hyperparameter approximation inside folds** (§6) - documented, "

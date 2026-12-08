@@ -64,4 +64,30 @@ describe("breathing auto-trigger (StressAlertBanner)", () => {
     });
     expect(screen.queryByText(/Stress has been elevated/)).toBeNull();
   });
+
+  it("never treats an abstained GASI decision as a stress alert", () => {
+    render(
+      <MemoryRouter>
+        <StressAlertBanner />
+      </MemoryRouter>,
+    );
+    act(() => {
+      useLiveStore.getState().pushPrediction({
+        ...highStress(1000),
+        model_type: "gasi",
+        decision: "uncertain",
+        abstained: true,
+      });
+    });
+    act(() => {
+      vi.setSystemTime(31_000);
+      useLiveStore.getState().pushPrediction({
+        ...highStress(31_000),
+        model_type: "gasi",
+        decision: "uncertain",
+        abstained: true,
+      });
+    });
+    expect(screen.queryByText(/Stress has been elevated/)).toBeNull();
+  });
 });

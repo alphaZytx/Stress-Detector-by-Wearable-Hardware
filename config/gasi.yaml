@@ -1,0 +1,29 @@
+schema_version: gasi_v1
+
+data:
+  directory: Datasets/processed/research_v2
+
+model:
+  context_tokens: 60
+  min_tokens: 6
+  channels: 32
+  output: data/models/gasi_v1.pt
+
+training:
+  epochs: 25
+  batch_size: 256
+  seed: 42
+
+guard:
+  quality_min: 0.60
+  uncertainty_max: 0.72
+  disagreement_max: 0.35
+  baseline_probability_max: 0.30
+  candidate_horizon: 3
+
+reporting:
+  training_report: reports/gasi/training_summary.json
+  evaluation_report: reports/gasi/evaluation_summary.json
+  prediction_table: reports/gasi/validation_predictions.csv
+  domain_audit_report: reports/gasi/domain_audit.json
+  domain_feature_table: reports/gasi/domain_feature_shift.csv

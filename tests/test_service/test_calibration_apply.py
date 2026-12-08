@@ -27,7 +27,7 @@ from stress_detection.service.sessions.manager import SessionManager
 @pytest.fixture(scope="module")
 def feature_dict():
     cfg = get_service_config()
-    parquet = get_config().paths.data_features / "features_wesad_v1.parquet"
+    parquet = get_config().paths.data_features / "features_wesad_hhiss_v1.parquet"
     row = pd.read_parquet(parquet).iloc[0]
     return {c: float(row[c]) for c in FEATURE_COLUMNS}
 
@@ -38,9 +38,7 @@ def model_path():
     app resolves it - glob expanded, falling back to the SVM baseline when the
     ensemble artifacts have not been generated yet."""
     cfg = get_service_config()
-    path, _ = resolve_model_path(
-        cfg.inference.model_path, cfg.inference.fallback_model_path
-    )
+    path, _ = resolve_model_path(cfg.inference.fallback_model_path)
     return path
 
 

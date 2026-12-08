@@ -23,6 +23,8 @@ dependencies = [
     "matplotlib>=3.8",
     "pyyaml>=6.0",
     "pyarrow>=14.0",
+    # Compact causal temporal network used by the optional GASI v2 model.
+    "torch>=2.2,<3",
     "pytest>=8.0",
     "kagglehub>=0.2",
     "fastapi>=0.110",

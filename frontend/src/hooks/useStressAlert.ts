@@ -21,7 +21,7 @@ export function useStressAlert() {
   const [secondsElevated, setSecondsElevated] = useState(0);
 
   useEffect(() => {
-    if (!latest) {
+    if (!latest || latest.decision === "uncertain" || latest.abstained) {
       elevatedSinceRef.current = null;
       setSecondsElevated(0);
       return;

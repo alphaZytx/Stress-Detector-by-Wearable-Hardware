@@ -34,6 +34,7 @@ class WindowingConfig:
     window_s: int
     stride_s: int
     min_valid_bpm_fraction: float
+    min_valid_gsr_fraction: float
 
 
 @dataclass

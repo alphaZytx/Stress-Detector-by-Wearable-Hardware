@@ -20,7 +20,14 @@ import logging
 from typing import AsyncIterator
 
 from ..config import TcpConfig
-from .base import SensorSample, SensorSource, valid_bpm
+from .base import (
+    SensorSample,
+    SensorSource,
+    valid_ambient_temp_c,
+    valid_body_temp_c,
+    valid_bpm,
+    valid_spo2,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -60,7 +67,7 @@ class TcpSource(SensorSource):
 
     @staticmethod
     def _parse_payload(payload: dict) -> SensorSample:
-        def _f(key: str, default: float = 0.0) -> float:
+        def _f(key: str, default: float | None = None) -> float | None:
             val = payload.get(key, default)
             return float(val) if val is not None else default
 
@@ -68,8 +75,20 @@ class TcpSource(SensorSource):
             timestamp_ms=int(payload.get("timestamp_ms", 0)),
             bpm=valid_bpm(payload.get("bpm")),
             avg_bpm=valid_bpm(payload.get("avg_bpm")),
-            temp_c=_f("temp_c"),
+            temp_c=valid_body_temp_c(_f("temp_c")),
             gsr=_f("gsr"),
+            gsr_raw=_f("gsr_raw"),
+            gsr_voltage=_f("gsr_voltage"),
+            gsr_valid=payload.get("gsr_valid"),
+            gsr_quality=_f("gsr_quality"),
+            sequence=(int(payload["sequence"]) if payload.get("sequence") is not None else None),
+            spo2=valid_spo2(_f("spo2")) if payload.get("spo2_valid", True) else None,
+            spo2_valid=payload.get("spo2_valid"),
+            spo2_quality=_f("spo2_quality"),
+            ambient_temp_c=valid_ambient_temp_c(_f("ambient_temp_c")),
+            ir=_f("ir"),
+            red=_f("red"),
+            finger_present=payload.get("finger_present"),
             source_label=payload.get("source_label"),
         )
 

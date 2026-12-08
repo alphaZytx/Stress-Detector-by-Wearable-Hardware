@@ -1,0 +1,29 @@
+{
+  "evaluated_at": "2026-12-03",
+  "model": "personalized_extra_trees_wesad_v3",
+  "artifact": "data/models/personalized_extra_trees_wesad_v3.joblib",
+  "protocol": "nested_leave_one_subject_out",
+  "inner_selection": "GroupKFold(4) on outer-training subjects only; scoring=f1_macro",
+  "calibration_seconds": 120,
+  "calibration_windows_excluded": true,
+  "threshold": 0.5,
+  "subjects": 15,
+  "windows": 5075,
+  "class_counts": {
+    "baseline": 3159,
+    "stress": 1916
+  },
+  "metrics": {
+    "accuracy": 0.9574384236453202,
+    "macro_f1": 0.954181848823006,
+    "stress_f1": 0.9419666845781838,
+    "roc_auc": 0.9941057990524472,
+    "confusion_matrix": [[3106, 53], [163, 1753]]
+  },
+  "inputs_sha256": {
+    "Datasets/processed/wesad_features_30s.parquet": "e6fea0bf7be6cf0fc9b3408f82204db87d2167b455c41bfbf886efa5e1024736",
+    "Datasets/processed/wesad_sensors_1hz.parquet": "40321a1879f0fba5fd925f33fd8fc18b7cae51ca1bb3db86367bbf5d3dcca8aa",
+    "data/models/personalized_extra_trees_wesad_v3.joblib": "c91fa94b686076b757141216f6feff4094c16e177102cca0542ca5e1496353af"
+  },
+  "scope_note": "Public WESAD validation only; not physical-wearable, cross-dataset, clinical, or external validation."
+}

@@ -26,7 +26,7 @@ from __future__ import annotations
 import logging
 from collections import deque
 from pathlib import Path
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 import numpy as np
 from pydantic import BaseModel
@@ -35,9 +35,11 @@ from stress_detection.features.calibration import (
     apply_relative_baseline,
     has_complete_baseline,
 )
+if TYPE_CHECKING:
+    from stress_detection.models.gasi import GasiRuntimeModel
 
 from ..features.schema import FEATURE_COLUMNS
-from .loader import load_model
+from .loader import load_model, normalise_model_type, resolve_model_path
 
 logger = logging.getLogger(__name__)
 
@@ -83,6 +85,16 @@ class Prediction(BaseModel):
     # when an ensemble is serving; a single model leaves it null.
     model_type: str = "svm"
     base_probabilities: dict[str, float] | None = None
+    # GASI fields are additive so the established dashboard and session API
+    # continue to work with legacy artifacts.
+    decision: Literal["baseline", "stress", "uncertain"] | None = None
+    abstained: bool = False
+    uncertainty: float | None = None
+    quality: dict[str, float] | None = None
+    global_probability: float | None = None
+    personal_probability: float | None = None
+    disagreement: float | None = None
+    adaptation_state: str | None = None
 
 
 class InferenceEngine:
@@ -96,12 +108,36 @@ class InferenceEngine:
         model_type: str | None = None,
         fallback_model_path: Path | None = None,
     ):
-        self.model, self.model_type, self.model_path = load_model(
-            model_path,
-            FEATURE_COLUMNS,
-            expected_type=model_type,
-            fallback_path=fallback_model_path,
-        )
+        self._gasi: GasiRuntimeModel | None = None
+        self._gasi_calibration_applied = False
+        wanted = normalise_model_type(model_type) if model_type is not None else None
+        if wanted == "gasi":
+            resolved, used_fallback = resolve_model_path(model_path, fallback_model_path)
+            if not used_fallback:
+                # Keep PyTorch out of legacy joblib/XGBoost processes on macOS;
+                # loading both OpenMP runtimes unnecessarily can crash before
+                # Python has a chance to raise an exception.
+                from stress_detection.models.gasi import GasiRuntimeModel
+
+                self._gasi = GasiRuntimeModel(resolved)
+                self.model = self._gasi.model
+                self.model_type = "gasi"
+                self.model_path = resolved
+            else:
+                # A missing research artifact must not take down the dashboard.
+                self.model, self.model_type, self.model_path = load_model(
+                    model_path,
+                    FEATURE_COLUMNS,
+                    expected_type=None,
+                    fallback_path=fallback_model_path,
+                )
+        else:
+            self.model, self.model_type, self.model_path = load_model(
+                model_path,
+                FEATURE_COLUMNS,
+                expected_type=model_type,
+                fallback_path=fallback_model_path,
+            )
         # Only ensembles can report per-base-model probabilities.
         self._expose_base_probabilities = hasattr(self.model, "base_probabilities")
 
@@ -123,6 +159,39 @@ class InferenceEngine:
         stale label right after the user clicks Start."""
         self._ema = None
         self._labels.clear()
+        if self._gasi is not None:
+            self._gasi.reset_stream()
+
+    @property
+    def adaptation_key(self) -> str | None:
+        if self._gasi is None:
+            return None
+        return f"gasi_artifact_v{self._gasi.artifact_version}"
+
+    def observe_sample(self, sample) -> None:
+        """Feed the raw 1 Hz stream to GASI's non-overlapping tokenizer."""
+        if self._gasi is not None:
+            self._gasi.observe_sample(sample)
+
+    def start_personal_session(
+        self,
+        calibration: CalibrationOffsets | None,
+        persisted_state: dict | None = None,
+    ) -> None:
+        if self._gasi is None:
+            return
+        seed = None
+        if calibration is not None and calibration.is_complete():
+            seed = (
+                float(calibration.hr_baseline),
+                float(calibration.gsr_baseline),
+                float(calibration.temp_baseline),
+            )
+        self._gasi.start_session(calibration=seed, persisted_state=persisted_state)
+        self._gasi_calibration_applied = seed is not None
+
+    def export_personal_state(self) -> dict | None:
+        return self._gasi.export_personal_state() if self._gasi is not None else None
 
     @staticmethod
     def _apply_calibration(
@@ -210,6 +279,38 @@ class InferenceEngine:
                 the relevant features are shifted by the user's baseline before
                 inference (deviation-from-baseline). Otherwise pass-through.
         """
+        if self._gasi is not None:
+            output = self._gasi.predict()
+            p_stress = float(output.probability)
+            raw_proba = {"baseline": 1.0 - p_stress, "stress": p_stress}
+            label = "stress" if p_stress >= 0.5 else "baseline"
+            confidence = max(p_stress, 1.0 - p_stress)
+            if output.abstained:
+                # Do not move the temporal display smoother using a result the
+                # guard has explicitly rejected.
+                smoothed_label = label
+                smoothed_conf = confidence
+            else:
+                smoothed_label, smoothed_conf = self._smooth(p_stress, label)
+            return Prediction(
+                timestamp_ms=timestamp_ms,
+                label=label,
+                confidence=confidence,
+                smoothed_label=smoothed_label,
+                smoothed_confidence=smoothed_conf,
+                raw_proba=raw_proba,
+                calibration_applied=self._gasi_calibration_applied,
+                model_type="gasi",
+                decision=output.decision,
+                abstained=output.abstained,
+                uncertainty=output.uncertainty,
+                quality=output.quality,
+                global_probability=output.global_probability,
+                personal_probability=output.personal_probability,
+                disagreement=output.disagreement,
+                adaptation_state=output.adaptation_state,
+            )
+
         calibration_applied = False
         personalized_active = False
         is_personalized_bundle = hasattr(
@@ -279,4 +380,5 @@ class InferenceEngine:
             calibration_applied=calibration_applied,
             model_type=active_model_type,
             base_probabilities=base_probabilities,
+            decision=smoothed_label,
         )

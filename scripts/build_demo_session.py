@@ -3,7 +3,7 @@
 Structure: baseline (0-60s) → stress (60-135s) → breathing recovery (135-165s,
 smooth decay back toward baseline) → baseline (165-180s).
 
-The samples come from the real project CSVs (baseline + stress), with the
+The samples come from the cleaned selected WESAD sensor table, with the
 recovery segment interpolated from stress values back to baseline values. Every
 sample is run through the SAME FeatureStreamer + InferenceEngine the live service
 uses, so the canned predictions are genuine model outputs, not faked.
@@ -52,8 +52,9 @@ _NUMERIC = [
 ]
 
 
-def _load(path: Path) -> pd.DataFrame:
-    return pd.read_csv(path)
+def _load_selected_wesad() -> pd.DataFrame:
+    path = _REPO_ROOT / "Datasets/processed/wesad_sensors_1hz.parquet"
+    return pd.read_parquet(path)
 
 
 def _row_to_sample(row: pd.Series, ts_ms: int, phase: str) -> SensorSample:
@@ -75,8 +76,9 @@ def _build_sample_rows() -> list[tuple[pd.Series, str]]:
     """Return 180 (row, phase) pairs: baseline(60) → stress(75) → recovery(30) →
     baseline(15). The stress block + recovery anchor come from a CONTIGUOUS clean
     high-stress slice so the smoothed P(stress) plateau is unbroken."""
-    baseline = _load(_REPO_ROOT / "data/raw/revised_sensors_baseline__1_.csv")
-    stress = _load(_REPO_ROOT / "data/raw/revised_sensors_stress__1_.csv")
+    selected = _load_selected_wesad()
+    baseline = selected[selected["label"] == "baseline"].reset_index(drop=True)
+    stress = selected[selected["label"] == "stress"].reset_index(drop=True)
 
     # Baseline: skip sensor warmup. Stress: use the clean region (rows ~150+),
     # which avoids the two ambiguous stress windows (around rows 74 and 143).
@@ -93,12 +95,13 @@ def _build_sample_rows() -> list[tuple[pd.Series, str]]:
     for i in range(75):
         rows.append((stress_clean.iloc[i], "stress"))
 
-    # 135-165s breathing recovery: linear blend stress→baseline over 30s,
-    # continuing contiguously from the stress block (stress_clean[75:105]).
-    stress_anchor = stress_clean.iloc[75:105].reset_index(drop=True)
+    # 135-165s breathing recovery. Hold the clean stress plateau for the first
+    # half, then blend decisively back to baseline. This lets the UI's sustained
+    # stress guard fire before the breathing exercise visibly lowers the signal.
+    stress_anchor = stress_clean.iloc[45:75].reset_index(drop=True)
     base_anchor = base_slice.iloc[60:90].reset_index(drop=True)
     for i in range(30):
-        w = (i + 1) / 30.0  # 0→1, fully baseline by the end
+        w = 0.0 if i < 15 else (i - 14) / 15.0
         blended = stress_anchor.iloc[i].copy()
         for col in _NUMERIC:
             if col in blended and col in base_anchor.columns:
@@ -120,8 +123,8 @@ def main() -> None:
     cfg = get_service_config()
     streamer = FeatureStreamer(cfg.window_s, cfg.stride_s, cfg.sampling_hz)
     # Same resolution the service uses, so the canned session is produced by
-    # whatever the deployment actually serves - falling back to the SVM
-    # baseline when the ensemble artifacts have not been generated yet.
+    # whatever the deployment actually serves, including its configured
+    # fallback when the primary artifact is unavailable.
     engine = InferenceEngine(
         cfg.inference.model_path,
         smoothing_method=cfg.inference.smoothing.method,
@@ -140,6 +143,8 @@ def main() -> None:
         ts_ms = i * 1000
         sample = _row_to_sample(row, ts_ms, phase)
         samples.append(sample.to_dict())
+
+        engine.observe_sample(sample)
 
         feats = streamer.push(sample)
         if feats is not None:

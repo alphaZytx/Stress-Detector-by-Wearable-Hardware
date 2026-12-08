@@ -41,7 +41,9 @@ export function computeCalibration(samples: SensorSample[]): CalibrationResult {
   const validTemp = samples
     .map((s) => s.temp_c)
     .filter((t): t is number => t != null && t > 0);
-  const gsr = stat(samples.map((s) => s.gsr));
+  const gsr = stat(
+    samples.map((s) => s.gsr).filter((value): value is number => value != null && Number.isFinite(value)),
+  );
 
   const hr = validHr.length > 0 ? stat(validHr) : null;
   const temp = validTemp.length > 0 ? stat(validTemp) : null;

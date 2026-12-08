@@ -17,6 +17,7 @@ export const MODEL_LABELS: Record<string, string> = {
   soft_voting: "Soft Voting",
   stacking: "Stacking",
   personalized_extra_trees: "Personalized Extra Trees",
+  gasi: "GASI · Guarded TCN",
 };
 
 /** Short names for the per-base-model readout inside an ensemble. */

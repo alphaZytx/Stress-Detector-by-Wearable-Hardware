@@ -79,16 +79,22 @@ export function GaugeRow({ forceAll = false }: { forceAll?: boolean }) {
     recent30.map((s) => s.bpm).filter((b): b is number => b != null),
   );
   const tempTrend = trend(
-    recent30.map((s) => s.temp_c).filter((t): t is number => t != null && t > 0),
+    recent30
+      .map((s) => s.body_temp_c ?? s.temp_c)
+      .filter((t): t is number => t != null && t > 0),
     0.1,
   );
-  const gsrSeries = recent60.map((s) => s.gsr);
+  const gsrSeries = recent60
+    .map((s) => s.gsr)
+    .filter((value): value is number => value != null && Number.isFinite(value));
   const recentVitals = recent30.slice(-5);
   const displayBpm = smoothedLatest(
     recentVitals.map((sample) => sample.bpm ?? sample.avg_bpm),
   );
   const displayGsr = smoothedLatest(recentVitals.map((sample) => sample.gsr));
-  const displayTemp = smoothedLatest(recentVitals.map((sample) => sample.temp_c));
+  const displayTemp = smoothedLatest(
+    recentVitals.map((sample) => sample.body_temp_c ?? sample.temp_c),
+  );
   const latest = recentVitals[recentVitals.length - 1];
   const contactValid = latest?.finger_present !== false;
 
@@ -116,7 +122,7 @@ export function GaugeRow({ forceAll = false }: { forceAll?: boolean }) {
         icon={<Droplets className="h-3.5 w-3.5" aria-hidden />}
         label="GSR"
         value={fmt(displayGsr, 0)}
-        unit="µS-adc"
+        unit="µS"
       >
         <Sparkline values={gsrSeries} color={teal} />
       </GaugeCard>,
@@ -127,12 +133,12 @@ export function GaugeRow({ forceAll = false }: { forceAll?: boolean }) {
       <GaugeCard
         key="temp"
         icon={<Thermometer className="h-3.5 w-3.5" aria-hidden />}
-        label="Body temperature"
+        label="Body / skin temperature"
         value={fmtTemp(contactValid ? displayTemp : null)}
-        unit="°F"
+        unit="°C"
       >
         <div className="flex items-center gap-1 text-xs text-clinical-muted">
-          <TrendArrow dir={tempTrend} /> 30s
+          <TrendArrow dir={tempTrend} /> 30s · calibrated display estimate
         </div>
       </GaugeCard>,
     );
@@ -145,7 +151,11 @@ export function GaugeRow({ forceAll = false }: { forceAll?: boolean }) {
       value={fmt(latest?.spo2, 1)}
       unit="%"
     >
-      <div className="text-xs text-clinical-muted">Live sensor value · not a model input</div>
+      <div className="text-xs text-clinical-muted">
+        {latest?.spo2_valid === false
+          ? "Optical signal too noisy"
+          : `Quality ${fmt(latest?.spo2_quality, 2)} · live only`}
+      </div>
     </GaugeCard>,
   );
 
@@ -155,7 +165,7 @@ export function GaugeRow({ forceAll = false }: { forceAll?: boolean }) {
       icon={<Thermometer className="h-3.5 w-3.5" aria-hidden />}
       label="Surrounding temperature"
       value={fmtTemp(latest?.ambient_temp_c)}
-      unit="°F"
+      unit="°C"
     />,
   );
 

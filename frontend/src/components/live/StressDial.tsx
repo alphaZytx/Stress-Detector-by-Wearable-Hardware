@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ShieldCheck, TriangleAlert } from "lucide-react";
+import { CircleHelp, ShieldCheck, TriangleAlert } from "lucide-react";
 import { fmtPercent } from "@/lib/format";
 import { stressLevel } from "@/design/tokens";
 import { useLiveStore } from "@/stores/liveStore";
@@ -47,15 +47,22 @@ export function StressDial() {
   }, [target]);
 
   const level = stressLevel(display);
+  const isUncertain = pred?.decision === "uncertain" || pred?.abstained === true;
   const isStress = pred?.smoothed_label === "stress";
-  const label = noContact ? "NO CONTACT" : pred ? pred.smoothed_label.toUpperCase() : "WAITING";
+  const label = noContact
+    ? "NO CONTACT"
+    : isUncertain
+      ? "UNCERTAIN"
+      : pred
+        ? pred.smoothed_label.toUpperCase()
+        : "WAITING";
 
   const ACCENT: Record<string, string> = {
     calm: "var(--clinical-success)",
     moderate: "var(--clinical-warning)",
     high: "var(--clinical-danger)",
   };
-  const accent = ACCENT[level];
+  const accent = isUncertain ? "var(--clinical-warning)" : ACCENT[level];
 
   const r = (SIZE - STROKE) / 2;
   const circ = 2 * Math.PI * r;
@@ -110,7 +117,9 @@ export function StressDial() {
             className="mb-3 grid h-14 w-14 place-items-center rounded-none border-2 border-clinical-border text-white"
             style={{ background: accent }}
           >
-            {isStress ? (
+            {isUncertain ? (
+              <CircleHelp className="h-7 w-7" aria-hidden />
+            ) : isStress ? (
               <TriangleAlert className="h-7 w-7" aria-hidden />
             ) : (
               <ShieldCheck className="h-7 w-7" aria-hidden />
@@ -129,6 +138,8 @@ export function StressDial() {
           <div className="mt-2 text-xs text-clinical-muted">
             {noContact
               ? "Place finger on sensor"
+              : isUncertain
+                ? "Signal/model confidence low · adaptation frozen"
               : pred
                 ? `Updated · emit #${emitCount}`
                 : "Collecting a fresh 30s window"}
@@ -139,6 +150,14 @@ export function StressDial() {
       {pred?.calibration_applied && (
         <div className="relative mt-4 inline-flex items-center gap-1 rounded-none border-2 border-clinical-border bg-clinical-accent px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
           calibrated
+        </div>
+      )}
+      {pred?.quality && (
+        <div className="relative mt-2 text-xs text-clinical-muted">
+          Signal quality {fmtPercent(pred.quality.overall, 0)}
+          {pred.uncertainty != null
+            ? ` · uncertainty ${fmtPercent(pred.uncertainty, 0)}`
+            : ""}
         </div>
       )}
     </div>

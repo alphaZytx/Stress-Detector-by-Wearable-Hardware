@@ -1,0 +1,303 @@
+{
+  "artifact": "data/models/gasi_v1.pt",
+  "artifact_sha256": "7691677834c5f5c2742da07efa868a40fb269030186b09f53a9200d70359105c",
+  "evaluation_scope": "Frozen global anchor on artifact-defined subject holdout; no test-time personal fitting.",
+  "validation_subjects": [
+    "HHISS_005",
+    "HHISS_022",
+    "HHISS_024",
+    "HHISS_027",
+    "HHISS_030",
+    "HHISS_033",
+    "HHISS_035",
+    "HHISS_044",
+    "HHISS_046",
+    "WESAD_S15",
+    "WESAD_S17",
+    "WESAD_S8"
+  ],
+  "overall": {
+    "samples": 2959,
+    "accuracy": 0.7076715106454884,
+    "balanced_accuracy": 0.7086896533443505,
+    "macro_f1": 0.7072215597287876,
+    "brier": 0.18125015497207642,
+    "roc_auc": 0.8068907019214774
+  },
+  "expected_calibration_error_10_bin": 0.0672438914367338,
+  "groups": {
+    "dataset": {
+      "hhiss": {
+        "samples": 1870,
+        "accuracy": 0.6577540106951871,
+        "balanced_accuracy": 0.6577112766138891,
+        "macro_f1": 0.6525894971023967,
+        "brier": 0.1982181545173884,
+        "roc_auc": 0.7480445246690735
+      },
+      "wesad": {
+        "samples": 1089,
+        "accuracy": 0.7933884297520661,
+        "balanced_accuracy": 0.7633164005805515,
+        "macro_f1": 0.7704866591418951,
+        "brier": 0.1521131701676819,
+        "roc_auc": 0.8662808417997097
+      }
+    },
+    "task": {
+      "animal": {
+        "samples": 278,
+        "accuracy": 0.8057553956834532,
+        "balanced_accuracy": null,
+        "macro_f1": 0.44621513944223107,
+        "brier": 0.16911696037704232,
+        "roc_auc": null
+      },
+      "arithmetic": {
+        "samples": 246,
+        "accuracy": 0.5203252032520326,
+        "balanced_accuracy": null,
+        "macro_f1": 0.3422459893048128,
+        "brier": 0.25029830927972985,
+        "roc_auc": null
+      },
+      "bad": {
+        "samples": 136,
+        "accuracy": 0.2426470588235294,
+        "balanced_accuracy": null,
+        "macro_f1": 0.1952662721893491,
+        "brier": 0.3454741504306232,
+        "roc_auc": null
+      },
+      "baseline": {
+        "samples": 689,
+        "accuracy": 0.8766328011611031,
+        "balanced_accuracy": null,
+        "macro_f1": 0.4671307037896365,
+        "brier": 0.12198116207700584,
+        "roc_auc": null
+      },
+      "count": {
+        "samples": 62,
+        "accuracy": 0.5645161290322581,
+        "balanced_accuracy": null,
+        "macro_f1": 0.36082474226804123,
+        "brier": 0.22270270181176685,
+        "roc_auc": null
+      },
+      "good": {
+        "samples": 158,
+        "accuracy": 0.6835443037974683,
+        "balanced_accuracy": null,
+        "macro_f1": 0.40601503759398494,
+        "brier": 0.21745208426055326,
+        "roc_auc": null
+      },
+      "jelly": {
+        "samples": 264,
+        "accuracy": 0.5075757575757576,
+        "balanced_accuracy": null,
+        "macro_f1": 0.33668341708542715,
+        "brier": 0.25458659972535347,
+        "roc_auc": null
+      },
+      "prepareSong": {
+        "samples": 7,
+        "accuracy": 0.42857142857142855,
+        "balanced_accuracy": null,
+        "macro_f1": 0.3,
+        "brier": 0.32342581836918133,
+        "roc_auc": null
+      },
+      "stress": {
+        "samples": 1095,
+        "accuracy": 0.7315068493150685,
+        "balanced_accuracy": null,
+        "macro_f1": 0.4224683544303797,
+        "brier": 0.1623360119092939,
+        "roc_auc": null
+      },
+      "stroop": {
+        "samples": 24,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "macro_f1": 0.5,
+        "brier": 0.054333922525726074,
+        "roc_auc": null
+      }
+    },
+    "subject_id": {
+      "HHISS_005": {
+        "samples": 218,
+        "accuracy": 0.7155963302752294,
+        "balanced_accuracy": 0.6919364745108362,
+        "macro_f1": 0.6955032891772551,
+        "brier": 0.17566181676148743,
+        "roc_auc": 0.8131964552075107
+      },
+      "HHISS_022": {
+        "samples": 218,
+        "accuracy": 0.43119266055045874,
+        "balanced_accuracy": 0.44115574348132486,
+        "macro_f1": 0.4299932523616734,
+        "brier": 0.2908569706771677,
+        "roc_auc": 0.41243833685694153
+      },
+      "HHISS_024": {
+        "samples": 196,
+        "accuracy": 0.6887755102040817,
+        "balanced_accuracy": 0.6453246614777695,
+        "macro_f1": 0.6353877588362661,
+        "brier": 0.18128461524831546,
+        "roc_auc": 0.8446529480754877
+      },
+      "HHISS_027": {
+        "samples": 214,
+        "accuracy": 0.5981308411214953,
+        "balanced_accuracy": 0.5964432284541723,
+        "macro_f1": 0.5911312538878521,
+        "brier": 0.22287970237208424,
+        "roc_auc": 0.6707706338349294
+      },
+      "HHISS_030": {
+        "samples": 192,
+        "accuracy": 0.7083333333333334,
+        "balanced_accuracy": 0.7080813633864761,
+        "macro_f1": 0.7062937062937062,
+        "brier": 0.18798697138676393,
+        "roc_auc": 0.7589884551951621
+      },
+      "HHISS_033": {
+        "samples": 193,
+        "accuracy": 0.7150259067357513,
+        "balanced_accuracy": 0.7363216875411998,
+        "macro_f1": 0.714750221696719,
+        "brier": 0.1879961558326684,
+        "roc_auc": 0.7821357943309163
+      },
+      "HHISS_035": {
+        "samples": 210,
+        "accuracy": 0.7285714285714285,
+        "balanced_accuracy": 0.7663461538461538,
+        "macro_f1": 0.7284174702212138,
+        "brier": 0.1753518982742168,
+        "roc_auc": 0.8891346153846154
+      },
+      "HHISS_044": {
+        "samples": 214,
+        "accuracy": 0.7383177570093458,
+        "balanced_accuracy": 0.7469336219336219,
+        "macro_f1": 0.7364532019704433,
+        "brier": 0.15321298703103936,
+        "roc_auc": 0.8748196248196248
+      },
+      "HHISS_046": {
+        "samples": 215,
+        "accuracy": 0.6139534883720931,
+        "balanced_accuracy": 0.6143410852713178,
+        "macro_f1": 0.6082241102987991,
+        "brier": 0.2034910602111719,
+        "roc_auc": 0.7579772850189291
+      },
+      "WESAD_S15": {
+        "samples": 362,
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.4402832674571805,
+        "macro_f1": 0.4347409739895613,
+        "brier": 0.28651976945864827,
+        "roc_auc": 0.4126811594202898
+      },
+      "WESAD_S17": {
+        "samples": 370,
+        "accuracy": 0.8972972972972973,
+        "balanced_accuracy": 0.8704724532062662,
+        "macro_f1": 0.8852244897959183,
+        "brier": 0.1036001396009877,
+        "roc_auc": 0.9739325422778661
+      },
+      "WESAD_S8": {
+        "samples": 357,
+        "accuracy": 0.9831932773109243,
+        "balanced_accuracy": 0.980110159118727,
+        "macro_f1": 0.9817310316593886,
+        "brier": 0.06610373702019468,
+        "roc_auc": 0.9995580035359718
+      }
+    }
+  },
+  "uncertainty_risk_coverage": [
+    {
+      "samples": 2959,
+      "accuracy": 0.7076715106454884,
+      "balanced_accuracy": 0.7086896533443505,
+      "macro_f1": 0.7072215597287876,
+      "brier": 0.18125015497207642,
+      "roc_auc": 0.8068907019214774,
+      "coverage": 1.0,
+      "selective_risk": 0.2923284893545116,
+      "max_uncertainty": 0.8907897430637877
+    },
+    {
+      "samples": 2663,
+      "accuracy": 0.7330078858430342,
+      "balanced_accuracy": 0.7358516045772093,
+      "macro_f1": 0.732630861889505,
+      "brier": 0.17289087176322937,
+      "roc_auc": 0.8305418880649469,
+      "coverage": 0.8999662047989185,
+      "selective_risk": 0.2669921141569658,
+      "max_uncertainty": 0.7100042009518803
+    },
+    {
+      "samples": 2367,
+      "accuracy": 0.7574989438107309,
+      "balanced_accuracy": 0.7619494139685159,
+      "macro_f1": 0.7571076846946831,
+      "brier": 0.16310837864875793,
+      "roc_auc": 0.8543356591278843,
+      "coverage": 0.7999324095978371,
+      "selective_risk": 0.2425010561892691,
+      "max_uncertainty": 0.6776005552545948
+    },
+    {
+      "samples": 2071,
+      "accuracy": 0.7865765330758088,
+      "balanced_accuracy": 0.7905213438454436,
+      "macro_f1": 0.7860473182698708,
+      "brier": 0.1510961353778839,
+      "roc_auc": 0.8761705563717519,
+      "coverage": 0.6998986143967557,
+      "selective_risk": 0.21342346692419123,
+      "max_uncertainty": 0.6539433881351109
+    },
+    {
+      "samples": 1480,
+      "accuracy": 0.8695945945945946,
+      "balanced_accuracy": 0.872059073721414,
+      "macro_f1": 0.8695297287594134,
+      "brier": 0.11223894357681274,
+      "roc_auc": 0.9228430463249053,
+      "coverage": 0.5001689760054072,
+      "selective_risk": 0.13040540540540535,
+      "max_uncertainty": 0.5965286840643327
+    }
+  ],
+  "guarded_personalization_proxy": {
+    "scope": "Uses each held-out subject's first 120 seconds of labelled baseline as a protocol calibration proxy; not an external-hardware result.",
+    "coverage": 0.5931057789793849,
+    "abstained": 1204,
+    "accepted_metrics": {
+      "samples": 1755,
+      "accuracy": 0.8455840455840455,
+      "balanced_accuracy": 0.8546114902047106,
+      "macro_f1": 0.8426412566068637,
+      "brier": 0.12748683989048004,
+      "roc_auc": 0.9410801585942831
+    },
+    "memory_events": {
+      "commits": 125,
+      "rollbacks": 88
+    }
+  },
+  "prediction_table": "reports/gasi/validation_predictions.csv"
+}

@@ -2,7 +2,7 @@
 
 This is the single source of truth for feature ordering across the live service
 (streamer emits in this order; inference engine feeds the model in this order).
-It MUST match the feature columns of features_v1.parquet / features_wesad_v1.parquet
+It MUST match the feature columns of features_wesad_hhiss_v1.parquet
 (metadata columns excluded), in the same order produced by
 stress_detection.features.pipeline.build_feature_table().
 

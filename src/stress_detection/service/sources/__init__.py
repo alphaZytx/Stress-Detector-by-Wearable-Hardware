@@ -6,7 +6,13 @@ Use build_source(cfg) to construct the source selected in config/service.yaml.
 from __future__ import annotations
 
 from ..config import ServiceConfig
-from .base import SensorSample, SensorSource, valid_bpm
+from .base import (
+    SensorSample,
+    SensorSource,
+    valid_ambient_temp_c,
+    valid_body_temp_c,
+    valid_bpm,
+)
 from .csv_replay import CsvReplaySource
 from .serial_source import SerialSource
 from .synthetic import SyntheticSource
@@ -16,6 +22,8 @@ __all__ = [
     "SensorSample",
     "SensorSource",
     "valid_bpm",
+    "valid_body_temp_c",
+    "valid_ambient_temp_c",
     "SyntheticSource",
     "CsvReplaySource",
     "SerialSource",

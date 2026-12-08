@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowDownToLine, Circle, Copy, Eraser, Check } from "lucide-react";
 import type { SensorSample } from "@/api/types";
 import { cn } from "@/lib/cn";
-import { celsiusToFahrenheit } from "@/lib/format";
 import { useLiveStore } from "@/stores/liveStore";
 
 /**
@@ -62,7 +61,7 @@ const FORMATS: { id: Format; label: string }[] = [
 
 /** CSV column order, mirroring the service's SensorSample (see api/types.ts). */
 const CSV_HEADER =
-  "timestamp,bpm,spo2,body_temp_f,surrounding_temp_f,gsr,ir,finger_present,dropped";
+  "timestamp,bpm,spo2,spo2_valid,spo2_quality,body_temp_c,surrounding_temp_c,gsr_us,gsr_raw,gsr_voltage,gsr_valid,gsr_quality,sequence,ir,red,finger_present,dropped";
 
 function fmtTimestamp(receivedAtMs: number | undefined): string {
   if (receivedAtMs == null) return "--:--:--";
@@ -85,19 +84,25 @@ function pad(
   return text.padStart(width);
 }
 
-function tempF(value: number | null | undefined): number | null {
-  return value == null || !Number.isFinite(value)
-    ? null
-    : celsiusToFahrenheit(value);
+function tempC(value: number | null | undefined): number | null {
+  return value == null || !Number.isFinite(value) ? null : value;
 }
 
 function displayPacket(sample: SensorSample, dropped: boolean) {
-  const { timestamp_ms: _streamTimestampMs, received_at_ms, temp_c, ambient_temp_c, ...rest } = sample;
+  const {
+    timestamp_ms: _streamTimestampMs,
+    received_at_ms,
+    temp_c,
+    body_temp_c,
+    ambient_temp_c,
+    ...rest
+  } = sample;
   return {
     timestamp: fmtTimestamp(received_at_ms),
     ...rest,
-    body_temp_f: tempF(temp_c),
-    surrounding_temp_f: tempF(ambient_temp_c),
+    body_temp_c: tempC(body_temp_c ?? temp_c),
+    skin_temp_c: tempC(temp_c),
+    surrounding_temp_c: tempC(ambient_temp_c),
     dropped,
   };
 }
@@ -108,7 +113,7 @@ function toText(s: SensorSample, format: Format): string {
   const dropped = s.finger_present === false || s.bpm == null;
   const visible =
     s.finger_present === false
-      ? { ...s, temp_c: null }
+      ? { ...s, temp_c: null, body_temp_c: null }
       : s;
   if (format === "json") return JSON.stringify(displayPacket(visible, dropped));
   if (format === "csv") {
@@ -118,23 +123,32 @@ function toText(s: SensorSample, format: Format): string {
       timestamp,
       s.finger_present === false ? "0" : n(s.bpm, 0),
       n(s.spo2, 1),
-      n(tempF(visible.temp_c), 2),
-      n(tempF(visible.ambient_temp_c), 2),
+      s.spo2_valid == null ? "" : String(s.spo2_valid),
+      n(s.spo2_quality, 3),
+      n(tempC(visible.temp_c), 2),
+      n(tempC(visible.ambient_temp_c), 2),
       n(s.gsr, 1),
+      n(s.gsr_raw, 0),
+      n(s.gsr_voltage, 4),
+      s.gsr_valid == null ? "" : String(s.gsr_valid),
+      n(s.gsr_quality, 3),
+      s.sequence == null ? "" : String(s.sequence),
       n(s.ir, 0),
+      n(s.red, 0),
       s.finger_present == null ? "" : String(s.finger_present),
       String(dropped),
     ].join(",");
   }
   const bpm = s.finger_present === false ? "0" : pad(s.bpm, 0, 1).trim();
   const spo2 = s.spo2 == null ? "--" : s.spo2.toFixed(1);
-  const bodyTemp = tempF(visible.temp_c)?.toFixed(2) ?? "--";
-  const surroundingTemp = tempF(visible.ambient_temp_c)?.toFixed(2) ?? "--";
-  const gsr = Number.isFinite(s.gsr) ? s.gsr.toFixed(2) : "--";
+  const spo2Quality = s.spo2_quality == null ? "--" : s.spo2_quality.toFixed(2);
+  const bodyTemp = tempC(visible.body_temp_c ?? visible.temp_c)?.toFixed(2) ?? "--";
+  const surroundingTemp = tempC(visible.ambient_temp_c)?.toFixed(2) ?? "--";
+  const gsr = s.gsr != null && Number.isFinite(s.gsr) ? s.gsr.toFixed(2) : "--";
   const ir = s.ir == null ? "--" : s.ir.toFixed(0);
   return (
-    `[${timestamp}] BPM: ${bpm || "--"} | SPO2: ${spo2} | BodyTemp: ${bodyTemp} °F | ` +
-    `SurroundingTemp: ${surroundingTemp} °F | GSR: ${gsr} | IR: ${ir}` +
+    `[${timestamp}] BPM: ${bpm || "--"} | SPO2: ${spo2}% (q ${spo2Quality}) | BodyTemp: ${bodyTemp} °C | ` +
+    `SurroundingTemp: ${surroundingTemp} °C | GSR: ${gsr} | IR: ${ir}` +
     (s.finger_present === false ? " | No finger" : "") +
     ` | Dropped: ${dropped ? "Yes" : "No"}`
   );
@@ -154,7 +168,8 @@ function Line({
   open: boolean;
   onToggle: () => void;
 }) {
-  const dropped = sample.bpm == null;
+  const dropped =
+    sample.bpm == null || sample.gsr == null || sample.gsr_valid === false;
 
   return (
     <>
@@ -242,9 +257,11 @@ export function RawSensorStream({
 
   const latest = samples.length ? samples[samples.length - 1] : null;
   const recent = samples.slice(-DROPOUT_WINDOW);
-  // A null bpm is a real PPG dropout the validity gate counts - surface it
-  // rather than hiding it, since >30% in a window suppresses the emit entirely.
-  const dropouts = recent.filter((s) => s.bpm == null).length;
+  // A null BPM or invalid GSR is a real sensor dropout; surface it rather than
+  // hiding it because quality gates may suppress the model emit.
+  const dropouts = recent.filter(
+    (s) => s.bpm == null || s.gsr == null || s.gsr_valid === false,
+  ).length;
   const newestTs = printed.length ? printed[printed.length - 1].timestamp_ms : null;
 
   // Pin to the tail as lines print. Layout effect so the jump happens in the

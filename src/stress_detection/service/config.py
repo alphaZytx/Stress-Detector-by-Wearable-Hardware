@@ -76,13 +76,12 @@ class SmoothingConfig:
 class InferenceConfig:
     model_path: Path
     smoothing: SmoothingConfig
-    # Which classifier to serve: svm | random_forest | xgboost | mlp |
+    # Which classifier to serve: gasi | svm | random_forest | xgboost | mlp |
     # soft_voting | stacking | personalized_extra_trees.
     # Selecting a model is a config change, never a code change.
     model_type: str = "svm"
-    # Used when model_path does not exist yet - e.g. an ensemble target set
-    # before scripts/train_all_models.py has produced the artifact. Keeps the
-    # SVM baseline serving instead of failing startup.
+    # Used when model_path does not exist. Keeps a known-loadable legacy bundle
+    # serving instead of failing startup.
     fallback_model_path: Path | None = None
 
 
@@ -104,6 +103,7 @@ class ServiceConfig:
     stride_s: int
     sampling_hz: int
     min_valid_bpm_fraction: float
+    min_valid_gsr_fraction: float
 
     def to_dict(self) -> dict:
         """JSON-serialisable view (Paths → str). Used by the /config endpoint."""
@@ -171,6 +171,7 @@ def get_service_config() -> ServiceConfig:
             stride_s=win.stride_s,
             sampling_hz=sampling.sensors_hz,
             min_valid_bpm_fraction=win.min_valid_bpm_fraction,
+            min_valid_gsr_fraction=win.min_valid_gsr_fraction,
         )
     return _config
 

@@ -1,7 +1,9 @@
 import asyncio
 import json
+import math
 
 import pandas as pd
+import pytest
 
 from stress_detection.service.config import (
     CsvReplayConfig,
@@ -14,6 +16,7 @@ from stress_detection.service.sources.csv_replay import CsvReplaySource
 from stress_detection.service.sources.serial_source import SerialSource
 from stress_detection.service.sources.synthetic import SyntheticSource
 from stress_detection.service.sources.tcp_source import TcpSource
+from stress_detection.service.Sensor_data_process import SensorDataProcessor
 
 
 # ── helpers ───────────────────────────────────────────────────────────────────
@@ -237,6 +240,34 @@ def test_serial_source_parses_full_csv():
     assert samples[1].timestamp_ms == 1000
 
 
+def test_serial_source_aggregates_thin_firmware_raw_packets():
+    lines = []
+    for index in range(220):
+        timestamp_ms = index * 10
+        if index % 5 == 0:
+            # First two values are the no-contact calibration; the remaining
+            # values represent a lower-conductance contact reading.
+            raw_gsr = 512 if index < 10 else 268
+            lines.append(f"GSR,{timestamp_ms},{raw_gsr}\n".encode())
+        if index % 25 == 0:
+            lines.append(f"TEMP,{timestamp_ms},34.5,26.0\n".encode())
+        phase = 2.0 * math.pi * 1.25 * timestamp_ms / 1000.0
+        ir = 60_000.0 + 5_000.0 * math.sin(phase)
+        red = 50_000.0 + 2_500.0 * math.sin(phase)
+        lines.append(f"PPG,{timestamp_ms},{ir:.3f},{red:.3f}\n".encode())
+
+    src = SerialSource(SerialConfig(port="/dev/null", baudrate=115200))
+    src._processor = SensorDataProcessor(gsr_calibration_samples=2)
+    src._serial = _FakeSerial(lines)
+    src._running = True
+    samples = asyncio.run(_collect(src, 2))
+
+    assert len(samples) == 2
+    assert [sample.timestamp_ms for sample in samples] == [0, 1000]
+    assert samples[1].bpm is not None
+    assert samples[1].gsr_valid is True
+
+
 def test_serial_source_accepts_optional_tag():
     src = SerialSource(SerialConfig(port="/dev/null", baudrate=115200))
     src._serial = _FakeSerial([b"DATA,3743,80.0,74,100,36.5\n"])
@@ -245,6 +276,63 @@ def test_serial_source_accepts_optional_tag():
     assert len(samples) == 1
     s = samples[0]
     assert s.bpm == 80.0 and s.gsr == 100.0
+
+
+def test_serial_source_parses_calibrated_gsr_metadata():
+    src = SerialSource(SerialConfig(port="/dev/null", baudrate=115200))
+    sample = src._parse_line(
+        "125000,76,74,8.4231,34.27,268,0.8640,1,1.000,125"
+    )
+    assert sample is not None
+    assert sample.gsr == pytest.approx(8.4231)
+    assert sample.gsr_raw == pytest.approx(268.0)
+    assert sample.gsr_voltage == pytest.approx(0.8640)
+    assert sample.gsr_valid is True
+    assert sample.gsr_quality == pytest.approx(1.0)
+    assert sample.sequence == 125
+
+
+def test_serial_source_parses_quality_gated_spo2_metadata():
+    src = SerialSource(SerialConfig(port="/dev/null", baudrate=115200))
+    sample = src._parse_line(
+        "125000,76,74,8.4231,34.27,268,0.8640,1,1.000,125,97.42,1,0.82,64532,52310,1"
+    )
+    assert sample is not None
+    assert sample.spo2 == pytest.approx(97.42)
+    assert sample.spo2_valid is True
+    assert sample.spo2_quality == pytest.approx(0.82)
+    assert sample.ir == pytest.approx(64532)
+    assert sample.red == pytest.approx(52310)
+    assert sample.finger_present is True
+
+
+def test_serial_source_rejects_out_of_range_spo2_without_clipping():
+    src = SerialSource(SerialConfig(port="/dev/null", baudrate=115200))
+    sample = src._parse_line(
+        "125000,76,74,8.4,34.2,268,0.86,1,1.0,10,65.0,1,0.9,64532,52310,1"
+    )
+    assert sample is not None
+    assert sample.spo2 is None
+    assert sample.spo2_valid is False
+
+
+def test_serial_source_keeps_invalid_gsr_as_missing_not_zero():
+    src = SerialSource(SerialConfig(port="/dev/null", baudrate=115200))
+    sample = src._parse_line("125000,76,74,NA,34.27,1023,3.3,0,0.500,126")
+    assert sample is not None
+    assert sample.gsr is None
+    assert sample.gsr_valid is False
+    assert sample.gsr_quality == pytest.approx(0.5)
+
+
+def test_serial_source_marks_gsr_missing_after_sequence_gap():
+    src = SerialSource(SerialConfig(port="/dev/null", baudrate=115200))
+    assert src._parse_line("125000,76,74,8.4,34.2,268,0.86,1,1.0,10") is not None
+    sample = src._parse_line("126000,76,74,8.5,34.2,267,0.86,1,1.0,12")
+    assert sample is not None
+    assert sample.gsr is None
+    assert sample.gsr_valid is False
+    assert sample.gsr_quality == pytest.approx(0.0)
 
 
 def test_serial_source_parses_current_nodemcu_line():
@@ -273,7 +361,8 @@ def test_serial_source_no_finger_hides_object_temperature_but_keeps_ambient():
     assert sample is not None
     assert sample.bpm is None
     assert sample.avg_bpm is None
-    assert sample.spo2 == 0.0
+    assert sample.spo2 is None
+    assert sample.spo2_valid is False
     assert sample.temp_c is None
     assert sample.ambient_temp_c == 27.12
     assert sample.finger_present is False

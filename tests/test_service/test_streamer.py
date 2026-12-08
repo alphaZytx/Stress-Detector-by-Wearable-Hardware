@@ -63,6 +63,13 @@ def test_missing_temperature_no_emit_no_crash():
     assert all(o is None for o in outs)
 
 
+def test_out_of_scope_temperature_and_bpm_are_invalidated_before_features():
+    cfg = get_service_config()
+    s = FeatureStreamer(cfg.window_s, cfg.stride_s, cfg.sampling_hz)
+    outs = [s.push(_sample(i, bpm=220.0, temp=50.0)) for i in range(60)]
+    assert all(o is None for o in outs)
+
+
 def test_emitted_dict_has_18_keys_in_canonical_order():
     cfg = get_service_config()
     s = FeatureStreamer(cfg.window_s, cfg.stride_s, cfg.sampling_hz)
@@ -75,11 +82,9 @@ def test_emitted_dict_has_18_keys_in_canonical_order():
 
 
 def test_feature_schema_matches_parquet():
-    """FEATURE_COLUMNS must match the on-disk Phase 1 feature schema exactly."""
-    cfg = get_service_config()
-    # model_path = <root>/data/models/<model>.joblib → parents[1] = <root>/data
-    parquet = (
-        cfg.inference.model_path.parents[1] / "features" / "features_v1.parquet"
+    """FEATURE_COLUMNS must match the selected unified table exactly."""
+    parquet = get_service_config().inference.model_path.parents[1].parent / (
+        "Datasets/processed/features_wesad_hhiss_v1.parquet"
     )
     df = pd.read_parquet(parquet)
     parquet_features = [c for c in df.columns if c not in META_COLUMNS]

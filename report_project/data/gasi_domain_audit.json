@@ -1,0 +1,120 @@
+{
+  "tokens": "Datasets/processed/research_v2/tokens_5s.parquet",
+  "domains": [
+    "hhiss",
+    "wesad"
+  ],
+  "rows": 16982,
+  "subjects": 61,
+  "source_predictability_subject_grouped": {
+    "accuracy": 0.9932870097750559,
+    "balanced_accuracy": 0.9902682488033676,
+    "roc_auc": 0.999411587148509,
+    "interpretation": "0.5 is chance; higher values mean residual dataset signatures remain."
+  },
+  "label_distribution": [
+    {
+      "dataset": "hhiss",
+      "label": "stress",
+      "fraction": 0.5894351464435147
+    },
+    {
+      "dataset": "hhiss",
+      "label": "baseline",
+      "fraction": 0.41056485355648537
+    },
+    {
+      "dataset": "wesad",
+      "label": "baseline",
+      "fraction": 0.6386569872958258
+    },
+    {
+      "dataset": "wesad",
+      "label": "stress",
+      "fraction": 0.36134301270417424
+    }
+  ],
+  "quality_by_dataset": [
+    {
+      "dataset": "hhiss",
+      "count": 11472,
+      "mean": 0.9999720544033506,
+      "median": 1.0,
+      "min": 0.7368062997280774
+    },
+    {
+      "dataset": "wesad",
+      "count": 5510,
+      "mean": 0.9015240342403821,
+      "median": 0.9283177667225558,
+      "min": 0.594392195276313
+    }
+  ],
+  "largest_feature_shifts": [
+    {
+      "feature": "hr_cv",
+      "hhiss_median": 0.0020541457924991846,
+      "wesad_median": 0.2110326811671257,
+      "median_gap_in_pooled_scale": 1.7119272937044738,
+      "wasserstein_distance": 0.2124078793147375,
+      "ks_statistic": 0.9793563180422562
+    },
+    {
+      "feature": "q_hr",
+      "hhiss_median": 1.0,
+      "wesad_median": 0.800000011920929,
+      "median_gap_in_pooled_scale": 1.2262094246328847,
+      "wasserstein_distance": 0.24725897857585577,
+      "ks_statistic": 0.7211469510234974
+    },
+    {
+      "feature": "q_overall",
+      "hhiss_median": 1.0,
+      "wesad_median": 0.9283177852630615,
+      "median_gap_in_pooled_scale": 1.0590761809726723,
+      "wasserstein_distance": 0.09844803075563409,
+      "ks_statistic": 0.7210597822647804
+    },
+    {
+      "feature": "hr_delta_rel",
+      "hhiss_median": 0.000442020216723904,
+      "wesad_median": 0.0,
+      "median_gap_in_pooled_scale": 0.002097202105056882,
+      "wasserstein_distance": 0.26421428428811544,
+      "ks_statistic": 0.43821298032991873
+    },
+    {
+      "feature": "hr_slope_rel",
+      "hhiss_median": 0.00010898015898419544,
+      "wesad_median": 0.0010624921415001154,
+      "median_gap_in_pooled_scale": 0.018602138609245047,
+      "wasserstein_distance": 0.06349682791038849,
+      "ks_statistic": 0.4381057200424231
+    },
+    {
+      "feature": "temp_cv",
+      "hhiss_median": 0.00037879226147197187,
+      "wesad_median": 0.00028740899870172143,
+      "median_gap_in_pooled_scale": 0.3183878178296083,
+      "wasserstein_distance": 0.00012779629422273378,
+      "ks_statistic": 0.32025729180113754
+    },
+    {
+      "feature": "gsr_cv",
+      "hhiss_median": 0.011774096172302961,
+      "wesad_median": 0.005163709167391062,
+      "median_gap_in_pooled_scale": 0.15216202440423807,
+      "wasserstein_distance": 0.013328340184562575,
+      "ks_statistic": 0.31334143955329097
+    },
+    {
+      "feature": "gsr_delta_rel",
+      "hhiss_median": -0.0027476573595777154,
+      "wesad_median": -0.002485357574187219,
+      "median_gap_in_pooled_scale": 0.0029123388661401145,
+      "wasserstein_distance": 0.02414704259342732,
+      "ks_statistic": 0.15116888401207895
+    }
+  ],
+  "feature_table": "reports/gasi/domain_feature_shift.csv"
+}

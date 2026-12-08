@@ -1,11 +1,11 @@
 """One-command reproduction of the whole multi-model pipeline.
 
 Usage:
-    python3 scripts/train_all_models.py --dataset wesad --version v2
+    python3 scripts/train_all_models.py --version v1
 
 Does, in order:
     1. verify the required feature data exists
-    2. load either the WESAD-only hardware dataset or the legacy combined data
+    2. load the cleaned WESAD + HHISS feature table
     3. tune and fit the four base models (subject-grouped GroupKFold)
     4. build the soft-voting and leakage-safe stacking artifacts
     5. benchmark single-window inference latency
@@ -15,8 +15,7 @@ Does, in order:
 Nothing here downloads or synthesises data. If the feature parquet files are
 missing it prints the commands that build them and exits non-zero.
 
-Artifacts are written under new version tags; the existing v1/v2 SVM artifacts
-are never overwritten.
+Artifacts are written under versioned WESAD + HHISS names.
 """
 
 from __future__ import annotations
@@ -36,10 +35,8 @@ from stress_detection.config import get_config  # noqa: E402
 from stress_detection.eval.ensemble_report import ReportInputs, generate_reports  # noqa: E402
 from stress_detection.models.common import BASE_MODEL_NAMES  # noqa: E402
 from stress_detection.models.dataset import (  # noqa: E402
-    load_combined_dataset,
-    load_wesad_dataset,
-    missing_feature_data,
-    missing_wesad_feature_data,
+    load_selected_dataset,
+    missing_selected_feature_data,
 )
 from stress_detection.models.evaluation import run_loso_evaluation  # noqa: E402
 from stress_detection.models.training import (  # noqa: E402
@@ -56,38 +53,23 @@ from stress_detection.models.training import (  # noqa: E402
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
 
-# name -> artifact filename stem (§11 naming convention, continuing v1/v2).
 ARTIFACT_STEMS = {
-    "svm": "svm_combined",
-    "random_forest": "rf_combined",
-    "xgboost": "xgb_combined",
-    "mlp": "mlp_combined",
+    "svm": "svm_wesad_hhiss",
+    "random_forest": "rf_wesad_hhiss",
+    "xgboost": "xgb_wesad_hhiss",
+    "mlp": "mlp_wesad_hhiss",
 }
 
 _BUILD_HELP = """
-Required feature data is missing. Build it from the datasets the repository
-already supports:
+Required feature data is missing. Rebuild the selected WESAD + HHISS dataset:
 
-  Project subject:
-    python3 scripts/build_interim.py
-    python3 scripts/build_features.py
-
-  WESAD (15 subjects):
-    python3 scripts/download_wesad.py
-    python3 scripts/build_wesad_interim.py
-    python3 scripts/build_wesad_features.py
+  python3 scripts/build_selected_datasets.py
 """
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Train and evaluate every model and ensemble.")
-    parser.add_argument("--version", default="v3", help="Artifact/report version tag (default: v3).")
-    parser.add_argument(
-        "--dataset",
-        choices=("wesad", "combined"),
-        default="combined",
-        help="Training data contract: WESAD-only hardware models or legacy combined data.",
-    )
+    parser.add_argument("--version", default="v1", help="Artifact/report version tag (default: v1).")
     parser.add_argument(
         "--no-tune", action="store_true",
         help="Use module default hyperparameters for the deployed artifacts.",
@@ -117,8 +99,7 @@ def main() -> None:
     version = args.version
 
     # 1. verify the feature data exists ------------------------------------
-    wesad_only = args.dataset == "wesad"
-    missing = missing_wesad_feature_data() if wesad_only else missing_feature_data()
+    missing = missing_selected_feature_data()
     if missing:
         for path in missing:
             logger.error("Missing: %s", path)
@@ -126,19 +107,7 @@ def main() -> None:
         sys.exit(1)
 
     # 2. load the dataset ---------------------------------------------------
-    dataset = load_wesad_dataset() if wesad_only else load_combined_dataset()
-    artifact_stems = (
-        {
-            "svm": "svm_wesad_hardware",
-            "random_forest": "rf_wesad_hardware",
-            "xgboost": "xgb_wesad_hardware",
-            "mlp": "mlp_wesad_hardware",
-        }
-        if wesad_only
-        else ARTIFACT_STEMS
-    )
-    ensemble_prefix = "_wesad_hardware" if wesad_only else ""
-    report_prefix = "wesad_hardware_" if wesad_only else ""
+    dataset = load_selected_dataset()
     print(f"\n{'=' * 70}")
     print(f"Dataset: {dataset.n_windows:,} windows | {dataset.n_subjects} subjects | "
           f"{len(dataset.feature_names)} features")
@@ -155,7 +124,7 @@ def main() -> None:
         print(f"  {name:15s} grouped-CV f1_macro={score}  params={model.params or '(defaults)'}")
         path = save_single_model(
             model, dataset,
-            cfg.paths.data_models / f"{artifact_stems[name]}_{version}.joblib",
+            cfg.paths.data_models / f"{ARTIFACT_STEMS[name]}_{version}.joblib",
             model_version=version,
         )
         artifacts[f"{name} base model"] = str(path.relative_to(_REPO_ROOT))
@@ -165,7 +134,7 @@ def main() -> None:
     soft = fit_soft_voting(dataset, fitted, model_version=version)
     soft_path = save_ensemble(
         soft,
-        cfg.paths.data_models / f"ensemble_soft{ensemble_prefix}_{version}.joblib",
+        cfg.paths.data_models / f"ensemble_soft_wesad_hhiss_{version}.joblib",
     )
     artifacts["soft-voting ensemble (equal weights)"] = str(soft_path.relative_to(_REPO_ROOT))
     print(f"  soft voting     weights={ {k: round(v, 3) for k, v in soft.weights.items()} }")
@@ -173,7 +142,7 @@ def main() -> None:
     stack = fit_stacking(dataset, fitted, n_oof_splits=args.inner_splits, model_version=version)
     stack_path = save_ensemble(
         stack,
-        cfg.paths.data_models / f"ensemble_stack{ensemble_prefix}_{version}.joblib",
+        cfg.paths.data_models / f"ensemble_stack_wesad_hhiss_{version}.joblib",
     )
     artifacts["stacking ensemble (LogisticRegression meta-model)"] = str(
         stack_path.relative_to(_REPO_ROOT)
@@ -211,7 +180,7 @@ def main() -> None:
     }
     write_json(
         artifact_record,
-        cfg.paths.reports / f"metrics_{report_prefix}ensemble_artifacts_{version}.json",
+        cfg.paths.reports / f"metrics_wesad_hhiss_ensemble_artifacts_{version}.json",
     )
 
     if args.skip_loso:
@@ -228,7 +197,7 @@ def main() -> None:
         compact_grid=not args.full_grid,
     )
 
-    metrics_path = cfg.paths.reports / f"metrics_{report_prefix}ensemble_{version}.json"
+    metrics_path = cfg.paths.reports / f"metrics_wesad_hhiss_ensemble_{version}.json"
     write_json(evaluation_payload(result, dataset, version), metrics_path)
 
     # 7. tables, figures, report --------------------------------------------

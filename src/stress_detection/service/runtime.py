@@ -27,6 +27,7 @@ class Runtime:
         # duration. None → predictions pass through unmodified.
         self._calibration: CalibrationOffsets | None = None
         self._finger_present: bool | None = None
+        self._active_user_id: str | None = None
 
     async def start_session(
         self,
@@ -41,6 +42,7 @@ class Runtime:
             user_label, notes, user_id=user_id, use_calibration=use_calibration
         )
         self._calibration = None
+        self._active_user_id = user_id
         # Smoothing state (EMA / majority-vote history) is shared by the one
         # long-lived engine across every session's lifetime. Without this
         # reset, a new session's first several predictions would be smoothed
@@ -58,10 +60,33 @@ class Runtime:
                     "Session %s will apply calibration for user %s (%s)",
                     session_id, user_id, self._calibration,
                 )
+        persisted_state = None
+        adaptation_key = getattr(self.engine, "adaptation_key", None)
+        if user_id is not None and adaptation_key is not None:
+            persisted_state = await self.session_mgr.get_adaptation_state(
+                user_id, adaptation_key
+            )
+        if hasattr(self.engine, "start_personal_session"):
+            self.engine.start_personal_session(self._calibration, persisted_state)
         return session_id
 
     async def stop_session(self) -> str | None:
+        state = (
+            self.engine.export_personal_state()
+            if hasattr(self.engine, "export_personal_state")
+            else None
+        )
+        adaptation_key = getattr(self.engine, "adaptation_key", None)
+        if (
+            state is not None
+            and self._active_user_id is not None
+            and adaptation_key is not None
+        ):
+            await self.session_mgr.save_adaptation_state(
+                self._active_user_id, adaptation_key, state
+            )
         self._calibration = None
+        self._active_user_id = None
         return await self.session_mgr.stop()
 
     async def run(self) -> None:
@@ -84,6 +109,8 @@ class Runtime:
             # recover short of restarting the process. Log it and keep
             # streaming the next sample instead.
             try:
+                if sample.finger_present is not False and hasattr(self.engine, "observe_sample"):
+                    self.engine.observe_sample(sample)
                 # Contact-loss packets are still broadcast and may be recorded,
                 # but they must not refill the freshly cleared model window.
                 features = (

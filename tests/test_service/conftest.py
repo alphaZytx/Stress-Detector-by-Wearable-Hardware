@@ -18,11 +18,10 @@ from stress_detection.service.config import get_service_config
 
 @pytest.fixture
 def service_cfg(tmp_path):
-    """Service config pointed at a temp DB, replaying CSV fast for quick streams."""
+    """Service config pointed at a temp DB and a self-contained synthetic source."""
     cfg = get_service_config()
-    cfg.input.source = "csv_replay"
-    cfg.input.csv_replay.speed = 50.0
-    cfg.input.csv_replay.loop = True
+    cfg.input.source = "synthetic"
+    cfg.input.synthetic.speed = 50.0
     cfg.session.db_path = tmp_path / "sessions.sqlite"
     cfg.session.export_dir = tmp_path / "export"
     return cfg

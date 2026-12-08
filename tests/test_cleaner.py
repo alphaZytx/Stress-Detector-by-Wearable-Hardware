@@ -42,17 +42,40 @@ def test_clean_sensors_invalid_bpm_not_dropped():
     assert cleaned.loc[1, "bpm_valid"] is True or cleaned.loc[1, "bpm_valid"] == True
 
 
+def test_clean_sensors_drops_out_of_scope_body_temperatures():
+    df = _make_sensor_df([
+        [0, 75.0, 75.0, 21.0, 100, "baseline", "baseline"],
+        [1000, 75.0, 75.0, 34.0, 100, "baseline", "baseline"],
+        [2000, 75.0, 75.0, 43.0, 100, "baseline", "baseline"],
+    ])
+    cleaned = clean_sensors(df)
+    assert cleaned["temp_c"].tolist() == [34.0]
+
+
 def test_clean_sensors_bpm_valid_column_exists():
     df = load_sensors("baseline")
     cleaned = clean_sensors(df)
     assert "bpm_valid" in cleaned.columns
 
 
-def test_clean_sensors_real_data_drops_warmup():
+def test_clean_sensors_rejects_invalid_spo2_without_clipping():
+    df = pd.DataFrame({
+        "temp_c": [34.0, 34.0, 34.0],
+        "bpm": [75.0, 75.0, 75.0],
+        "spo2": [98.0, 65.0, 101.0],
+    })
+    cleaned = clean_sensors(df)
+    assert cleaned["spo2_valid"].tolist() == [True, False, False]
+    assert cleaned.loc[0, "spo2"] == 98.0
+    assert pd.isna(cleaned.loc[1, "spo2"])
+    assert pd.isna(cleaned.loc[2, "spo2"])
+
+
+def test_selected_sensor_data_has_no_temperature_warmup_rows():
     df = load_sensors("baseline")
     cleaned = clean_sensors(df)
     assert (cleaned["temp_c"] != 0).all()
-    assert len(cleaned) < len(df)
+    assert len(cleaned) == len(df)
 
 
 # ── parquet round-trip ─────────────────────────────────────────────────────────

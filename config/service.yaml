@@ -4,7 +4,7 @@ service:
   log_level: INFO
 
 input:
-  # Main dashboard now consumes the physical NodeMCU serial stream by default.
+  # Keep local development deterministic. Set this to `serial` for the NodeMCU.
   source: serial             # synthetic | csv_replay | serial | tcp
   synthetic:
     speed: 2.0               # Gentle demo pace; real hardware streams at 1 Hz
@@ -14,12 +14,11 @@ input:
     recovery_s: 60
   csv_replay:
     files:
-      - data/raw/revised_sensors_baseline__1_.csv
-      - data/raw/revised_sensors_stress__1_.csv
+      - Datasets/csv/wesad_sensors_1hz.csv
     loop: true
     speed: 1.0               # 1.0 = realtime, 10.0 = 10x faster (raise for e2e)
   serial:
-    # ESP32 over USB. On macOS the port is typically /dev/tty.usbserial-XXXX or
+    # ESP8266 NodeMCU over USB. On macOS the port is typically /dev/tty.usbserial-XXXX or
     # /dev/tty.SLAB_USBtoUART - run `ls /dev/tty.*` with the device plugged in.
     # To use real hardware: set input.source above to `serial` and the port here.
     port: /dev/cu.usbserial-A5069RR4
@@ -30,19 +29,19 @@ input:
 
 inference:
   # Which classifier to serve. Switching models is a config change, never a
-  # code change. Supported: svm | random_forest | xgboost | mlp | soft_voting |
-  # stacking | personalized_extra_trees.
+  # code change. Supported: gasi | svm | random_forest | xgboost | mlp |
+  # soft_voting | stacking | personalized_extra_trees.
   #   svm      - the Phase 1 baseline, always available
   #   stacking - the proposed ensemble (4 base models → LogisticRegression)
-  # See reports/ensemble_report.md for the LOSO comparison behind this choice.
+  # Primary deployment path: nested-LOSO accuracy 95.74% on 5,075 WESAD
+  # post-calibration windows. It requires the dashboard's 120-second resting
+  # calibration before the personalized estimator is enabled.
   model_type: personalized_extra_trees
 
-  # Final model: 120-second personal resting calibration followed by relative
-  # HR/GSR/temperature features and Extra Trees. The artifact contains the
-  # previous soft-voting model as its automatic no-calibration fallback.
-  model_path: data/models/personalized_extra_trees_wesad_v*.joblib
+  model_path: data/models/personalized_extra_trees_wesad_v3.joblib
 
-  # Startup fallback used only if the personalized artifact is absent.
+  # Startup fallback used only if the personalized artifact is absent. The
+  # personalized bundle itself also uses this model when calibration is absent.
   fallback_model_path: data/models/ensemble_soft_wesad_hardware_v2.joblib
 
   smoothing:

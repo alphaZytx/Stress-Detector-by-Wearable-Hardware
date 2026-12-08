@@ -23,7 +23,14 @@ from typing import AsyncIterator
 import pandas as pd
 
 from ..config import CsvReplayConfig
-from .base import SensorSample, SensorSource, valid_bpm
+from .base import (
+    SensorSample,
+    SensorSource,
+    valid_ambient_temp_c,
+    valid_body_temp_c,
+    valid_bpm,
+    valid_spo2,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -62,12 +69,30 @@ class CsvReplaySource(SensorSource):
             return float(val) if pd.notna(val) else default
 
         label = row.get("label")
+        spo2_raw = row.get("spo2")
+        spo2_valid_raw = row.get("spo2_valid")
+        if isinstance(spo2_valid_raw, str):
+            spo2_valid_raw = spo2_valid_raw.strip().lower() in {"1", "true", "yes", "valid"}
+        spo2_valid = (
+            bool(spo2_valid_raw)
+            if pd.notna(spo2_valid_raw)
+            else spo2_raw is not None and pd.notna(spo2_raw)
+        )
         return SensorSample(
             timestamp_ms=ts_ms,
             bpm=valid_bpm(row.get("bpm")),
             avg_bpm=valid_bpm(row.get("avg_bpm")),
-            temp_c=_f("temp_c"),
+            temp_c=valid_body_temp_c(_f("temp_c")),
             gsr=_f("gsr"),
+            spo2=valid_spo2(float(spo2_raw)) if spo2_valid and pd.notna(spo2_raw) else None,
+            spo2_valid=spo2_valid if "spo2" in row.index else None,
+            spo2_quality=(float(row["spo2_quality"]) if "spo2_quality" in row.index and pd.notna(row["spo2_quality"]) else None),
+            ambient_temp_c=valid_ambient_temp_c(_f("ambient_temp_c"))
+            if "ambient_temp_c" in row.index
+            else None,
+            ir=(float(row["ir"]) if "ir" in row.index and pd.notna(row["ir"]) else None),
+            red=(float(row["red"]) if "red" in row.index and pd.notna(row["red"]) else None),
+            finger_present=(bool(row["finger_present"]) if "finger_present" in row.index and pd.notna(row["finger_present"]) else None),
             source_label=str(label) if pd.notna(label) else None,
         )
 

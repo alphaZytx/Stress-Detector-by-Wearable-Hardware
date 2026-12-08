@@ -1,4 +1,4 @@
-"""Raw CSV loader for the three-sensor wearable data.
+"""Selected-dataset loader for the three deployed sensor channels.
 
 Each loader reads one condition file, applies minimal structural transforms
 (renames, column selection, condition tag), and returns a typed DataFrame.
@@ -8,13 +8,14 @@ No cleaning is done here - see cleaner.py.
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 from typing import Literal
 
 import pandas as pd
 
-from stress_detection.config import get_config
-
 logger = logging.getLogger(__name__)
+
+_REPO_ROOT = Path(__file__).parents[3]
 
 _SENSOR_KEEP = [
     "timestamp_ms",
@@ -26,10 +27,7 @@ _SENSOR_KEEP = [
     "condition",
 ]
 
-_SENSOR_FILES = {
-    "baseline": "revised_sensors_baseline__1_.csv",
-    "stress": "revised_sensors_stress__1_.csv",
-}
+_SELECTED_SENSORS = _REPO_ROOT / "Datasets/processed/sensors_wesad_hhiss_1hz.parquet"
 
 
 def load_sensors(condition: Literal["baseline", "stress"]) -> pd.DataFrame:
@@ -37,10 +35,13 @@ def load_sensors(condition: Literal["baseline", "stress"]) -> pd.DataFrame:
 
     Output columns: timestamp_ms, bpm, avg_bpm, temp_c, gsr, label, condition.
     """
-    cfg = get_config()
-    path = cfg.paths.data_raw / _SENSOR_FILES[condition]
-    df = pd.read_csv(path)
-    df = df.rename(columns={"timestamp": "timestamp_ms"})
+    if not _SELECTED_SENSORS.exists():
+        raise FileNotFoundError(
+            f"Selected sensor table not found: {_SELECTED_SENSORS}. "
+            "Run scripts/build_selected_datasets.py."
+        )
+    df = pd.read_parquet(_SELECTED_SENSORS)
+    df = df[df["label"] == condition].copy()
     df["condition"] = condition
     df = df[_SENSOR_KEEP]
     logger.debug("load_sensors(%s): %d rows", condition, len(df))
