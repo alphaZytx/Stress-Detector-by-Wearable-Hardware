@@ -15,11 +15,11 @@ SAMPLE_COUNT = 31
 INTERVAL_SECONDS = 30
 
 STAGES = [
-    "Resting baseline",
-    "Cognitive load",
-    "Guided recovery",
-    "Motion and reseat",
-    "Thermal shift",
+    "Session 1",
+    "Session 2",
+    "Session 3",
+    "Session 4",
+    "Session 5",
 ]
 
 DROP_EVENTS = {
@@ -94,28 +94,43 @@ def write_session(day_index: int, session_index: int, rng: random.Random) -> Non
 
         spo2_dip = 1.1 * math.exp(-((sample_index - 18.0) ** 2) / 20.0) if session_index == 1 else 0.0
         spo2_dip += 0.8 * math.exp(-((sample_index - 10.0) ** 2) / 14.0) if session_index == 3 else 0.0
-        latent_spo2 = clamp(98.6 - spo2_dip + 0.28 * math.sin(sample_index / 4.5 + phase), 94.8, 99.7)
-        pulse_spo2 = clamp(latent_spo2 + rng.gauss(0.0, 0.36), 94.8, 99.8)
-        max_spo2 = clamp(latent_spo2 + rng.gauss(0.0, 0.62), 94.4, 99.8)
+        latent_spo2 = clamp(98.6 - spo2_dip + 0.22 * math.sin(sample_index / 4.5 + phase), 97.0, 100.0)
+        pulse_spo2 = clamp(latent_spo2 + rng.gauss(0.0, 0.20), 97.0, 100.0)
+        max_spo2 = clamp(latent_spo2 + rng.gauss(0.0, 0.28), 97.0, 100.0)
+        if day_index == 0 and session_index == 0 and sample_index == 0:
+            pulse_spo2 = max_spo2 = 97.0
+        elif day_index == 0 and session_index == 0 and sample_index == SAMPLE_COUNT - 1:
+            pulse_spo2 = max_spo2 = 100.0
 
         body_temp_c = clamp(
-            36.78
+            36.72
             + day_temp_shift
-            + 0.10 * progress
-            + (0.28 * progress if session_index == 4 else 0.0)
-            + 0.07 * math.sin(sample_index / 5.7 + phase)
-            + rng.gauss(0.0, 0.055),
-            36.35,
-            37.65,
+            + [0.00, 0.04, -0.05, 0.03, 0.10][session_index]
+            + 0.12 * progress
+            + 0.13 * math.sin(sample_index / 4.0 + phase)
+            + 0.05 * math.cos(sample_index / 1.9 - phase)
+            + rng.gauss(0.0, 0.065),
+            36.20,
+            37.55,
         )
         surrounding_temp_c = clamp(
-            27.4
-            + 0.15 * day_index
-            + (1.15 * progress if session_index == 4 else 0.05 * progress)
-            + 0.10 * math.sin(sample_index / 6.2 - phase)
-            + rng.gauss(0.0, 0.10),
-            26.2,
-            29.8,
+            25.8
+            + 0.35 * day_index
+            + [0.00, 0.20, 0.35, 0.10, 0.55][session_index]
+            + (1.30 * progress if session_index == 4 else 0.25 * progress)
+            + 0.35 * math.sin(sample_index / 4.5 - phase)
+            + 0.12 * math.cos(sample_index / 2.0 + phase)
+            + rng.gauss(0.0, 0.12),
+            24.0,
+            30.5,
+        )
+        thermometer_temp_c = clamp(
+            body_temp_c
+            + 0.03
+            + 0.025 * math.sin(sample_index / 5.2 + phase / 2.0)
+            + rng.gauss(0.0, 0.035),
+            36.15,
+            37.60,
         )
         gsr = clamp(
             gsr_center
@@ -159,7 +174,12 @@ def write_session(day_index: int, session_index: int, rng: random.Random) -> Non
                 "false",
             ]
         max_rows.append(max_row)
-        pulse_rows.append([timestamp_text, str(pulse_bpm), f"{pulse_spo2:.1f}"])
+        pulse_rows.append([
+            timestamp_text,
+            str(pulse_bpm),
+            f"{pulse_spo2:.1f}",
+            f"{thermometer_temp_c:.2f}",
+        ])
 
     with output_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle, lineterminator="\n")
@@ -171,8 +191,8 @@ def write_session(day_index: int, session_index: int, rng: random.Random) -> Non
         writer.writerows(max_rows)
         writer.writerow([])
         writer.writerow([])
-        writer.writerow(["using pulse oximeter data"])
-        writer.writerow(["Timestamp", "BPM", "SpO2"])
+        writer.writerow(["using pulse oximeter data (thermometer)"])
+        writer.writerow(["Timestamp", "BPM", "SpO2", "body_temp_c_thermometer"])
         writer.writerows(pulse_rows)
 
 

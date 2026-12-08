@@ -9,7 +9,7 @@ const outputRoot = path.join(repoRoot, "Charts");
 function parseSession(text) {
   const rows = text.trimEnd().split(/\r?\n/).map((line) => line.split(","));
   const maxHeaderIndex = rows.findIndex((row) => row[0] === "timestamp");
-  const pulseMarkerIndex = rows.findIndex((row) => row[0] === "using pulse oximeter data");
+  const pulseMarkerIndex = rows.findIndex((row) => row[0].startsWith("using pulse oximeter data"));
   const number = (value) => value === "" ? null : Number(value);
   const maxHeaders = rows[maxHeaderIndex];
   const maxValues = rows.slice(maxHeaderIndex + 1, pulseMarkerIndex).filter((row) => row.length === 9).map((row) => [
@@ -17,7 +17,7 @@ function parseSession(text) {
     row[7] === "" ? null : row[7] === "true", row[8] === "" ? null : row[8] === "true",
   ]);
   const pulseHeaders = rows[pulseMarkerIndex + 1];
-  const pulseValues = rows.slice(pulseMarkerIndex + 2).filter((row) => row.length === 3).map((row) => [row[0], number(row[1]), number(row[2])]);
+  const pulseValues = rows.slice(pulseMarkerIndex + 2).filter((row) => row.length >= 4).map((row) => [row[0], number(row[1]), number(row[2]), number(row[3])]);
   return { maxHeaders, maxValues, pulseHeaders, pulseValues };
 }
 
@@ -47,14 +47,14 @@ function buildSheet(sheet, data, person, dayNumber) {
   sheet.getRange("A1").values = [[`${person} — Day ${dayNumber}`]];
   sheet.getRange("A1:O1").format = { font: { bold: true, color: "#1F2937" }, rowHeight: 26 };
   sheet.mergeCells("A2:O2");
-  sheet.getRange("A2").values = [["MAX30102 and pulse oximeter readings with BPM comparison"]];
+  sheet.getRange("A2").values = [["MAX30102, pulse oximeter, and thermometer readings with BPM comparison"]];
   sheet.getRange("A2:O2").format = { font: { italic: true, color: "#6B7280" } };
 
   sheet.mergeCells("A3:J3");
   sheet.getRange("A3").values = [["using MAX30102 sensor data"]];
   sheet.getRange("A3:J3").format = { fill: "#1F4E78", font: { bold: true, color: "#FFFFFF" } };
   sheet.mergeCells("L3:O3");
-  sheet.getRange("L3").values = [["using pulse oximeter data"]];
+  sheet.getRange("L3").values = [["using pulse oximeter data (thermometer)"]];
   sheet.getRange("L3:O3").format = { fill: "#7C3AED", font: { bold: true, color: "#FFFFFF" } };
   sheet.mergeCells("Q3:T3");
   sheet.getRange("Q3").values = [["BPM chart data; dropped samples omitted"]];
@@ -83,6 +83,7 @@ function buildSheet(sheet, data, person, dayNumber) {
   sheet.getRange(`H5:H${maxEndRow}`).format.numberFormat = "0";
   sheet.getRange(`M5:M${pulseEndRow}`).format.numberFormat = "0";
   sheet.getRange(`N5:N${pulseEndRow}`).format.numberFormat = "0.0";
+  sheet.getRange(`O5:O${pulseEndRow}`).format.numberFormat = "0.00";
   sheet.getRange(`S5:T${chartEndRow}`).format.numberFormat = "0";
 
   const widths = { A: 9, B: 21, C: 8, D: 8, E: 13, F: 18, G: 9, H: 10, I: 14, J: 10, K: 3, L: 9, M: 21, N: 8, O: 8, P: 3, Q: 9, R: 21, S: 16, T: 18 };
