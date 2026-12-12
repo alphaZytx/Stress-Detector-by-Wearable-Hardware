@@ -1,0 +1,400 @@
+[12:44:00] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.38 °C | GSR: 15.64 | IR: 357 | No finger | Dropped: Yes
+[12:44:01] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.36 °C | GSR: 15.64 | IR: 366 | No finger | Dropped: Yes
+[12:44:02] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.34 °C | GSR: 15.64 | IR: 367 | No finger | Dropped: Yes
+[12:44:03] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.32 °C | GSR: 15.64 | IR: 353 | No finger | Dropped: Yes
+[12:44:04] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.30 °C | GSR: 15.64 | IR: 378 | No finger | Dropped: Yes
+[12:44:05] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.26 °C | GSR: 15.64 | IR: 371 | No finger | Dropped: Yes
+[12:44:06] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.23 °C | GSR: 15.64 | IR: 384 | No finger | Dropped: Yes
+[12:44:07] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.21 °C | GSR: 15.64 | IR: 377 | No finger | Dropped: Yes
+[12:44:08] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.19 °C | GSR: 15.64 | IR: 377 | No finger | Dropped: Yes
+[12:44:09] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.18 °C | GSR: 15.64 | IR: 357 | No finger | Dropped: Yes
+[12:44:10] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.15 °C | GSR: 16.97 | IR: 386 | No finger | Dropped: Yes
+[12:44:11] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.13 °C | GSR: 15.64 | IR: 395 | No finger | Dropped: Yes
+[12:44:12] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.12 °C | GSR: 15.64 | IR: 9934 | No finger | Dropped: Yes
+[12:44:13] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.09 °C | GSR: 18.77 | IR: 2978 | No finger | Dropped: Yes
+[12:44:14] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.06 °C | GSR: 21.06 | IR: 1196 | No finger | Dropped: Yes
+[12:44:15] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.04 °C | GSR: 28.77 | IR: 448 | No finger | Dropped: Yes
+[12:44:16] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.03 °C | GSR: 25.68 | IR: 454 | No finger | Dropped: Yes
+[12:44:17] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.00 °C | GSR: 24.53 | IR: 685 | No finger | Dropped: Yes
+[12:44:18] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.98 °C | GSR: 21.21 | IR: 653 | No finger | Dropped: Yes
+[12:44:19] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.97 °C | GSR: 23.99 | IR: 540 | No finger | Dropped: Yes
+[12:44:20] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.95 °C | GSR: 23.94 | IR: 639 | No finger | Dropped: Yes
+[12:44:21] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.93 °C | GSR: 24.10 | IR: 589 | No finger | Dropped: Yes
+[12:44:22] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.92 °C | GSR: 23.99 | IR: 378 | No finger | Dropped: Yes
+[12:44:23] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.91 °C | GSR: 24.20 | IR: 408 | No finger | Dropped: Yes
+[12:44:24] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.89 °C | GSR: 25.18 | IR: 800 | No finger | Dropped: Yes
+[12:44:25] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.86 °C | GSR: 25.29 | IR: 385 | No finger | Dropped: Yes
+[12:44:26] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.85 °C | GSR: 25.29 | IR: 447 | No finger | Dropped: Yes
+[12:44:27] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.84 °C | GSR: 25.29 | IR: 511 | No finger | Dropped: Yes
+[12:44:28] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.81 °C | GSR: 25.29 | IR: 3355 | No finger | Dropped: Yes
+[12:44:29] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.79 °C | GSR: 25.29 | IR: 753 | No finger | Dropped: Yes
+[12:44:30] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.78 °C | GSR: 26.47 | IR: 729 | No finger | Dropped: Yes
+[12:44:31] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.77 °C | GSR: 27.58 | IR: 2446 | No finger | Dropped: Yes
+[12:44:32] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.76 °C | GSR: 29.44 | IR: 519 | No finger | Dropped: Yes
+[12:44:33] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.75 °C | GSR: 27.58 | IR: 386 | No finger | Dropped: Yes
+[12:44:34] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.73 °C | GSR: 26.36 | IR: 2295 | No finger | Dropped: Yes
+[12:44:35] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.73 °C | GSR: 25.57 | IR: 384 | No finger | Dropped: Yes
+[12:44:36] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 30.74 °C | GSR: 26.59 | IR: 91190 | No finger | Dropped: Yes
+[12:44:37] BPM: 107 | SPO2: --% (q 0.35) | BodyTemp: 39.35 °C | SurroundingTemp: 30.77 °C | GSR: 25.74 | IR: 92331 | Dropped: No
+[12:44:38] BPM: 107 | SPO2: --% (q 0.60) | BodyTemp: 39.72 °C | SurroundingTemp: 30.86 °C | GSR: 25.74 | IR: 93503 | Dropped: No
+[12:44:39] BPM: 107 | SPO2: 99.9% (q 0.91) | BodyTemp: 39.78 °C | SurroundingTemp: 30.93 °C | GSR: 25.85 | IR: 94121 | Dropped: No
+[12:44:40] BPM: 107 | SPO2: 97.9% (q 0.63) | BodyTemp: 39.77 °C | SurroundingTemp: 31.02 °C | GSR: 25.85 | IR: 94058 | Dropped: No
+[12:44:41] BPM: 107 | SPO2: 96.5% (q 0.63) | BodyTemp: 39.77 °C | SurroundingTemp: 31.12 °C | GSR: 26.36 | IR: 94631 | Dropped: No
+[12:44:42] BPM: 107 | SPO2: 96.5% (q 0.61) | BodyTemp: 39.70 °C | SurroundingTemp: 31.19 °C | GSR: 26.53 | IR: 95267 | Dropped: No
+[12:44:43] BPM: 107 | SPO2: 96.7% (q 0.61) | BodyTemp: 39.67 °C | SurroundingTemp: 31.28 °C | GSR: 26.65 | IR: 95360 | Dropped: No
+[12:44:44] BPM: 107 | SPO2: 96.5% (q 0.61) | BodyTemp: 39.60 °C | SurroundingTemp: 31.36 °C | GSR: 26.53 | IR: 95715 | Dropped: No
+[12:44:45] BPM: 107 | SPO2: 96.7% (q 0.61) | BodyTemp: 39.55 °C | SurroundingTemp: 31.43 °C | GSR: 27.05 | IR: 95880 | Dropped: No
+[12:44:46] BPM: 107 | SPO2: 96.9% (q 0.63) | BodyTemp: 39.51 °C | SurroundingTemp: 31.50 °C | GSR: 27.11 | IR: 95718 | Dropped: No
+[12:44:47] BPM: 107 | SPO2: 97.2% (q 0.63) | BodyTemp: 39.50 °C | SurroundingTemp: 31.56 °C | GSR: 26.99 | IR: 96444 | Dropped: No
+[12:44:48] BPM: 107 | SPO2: 97.4% (q 0.63) | BodyTemp: 39.42 °C | SurroundingTemp: 31.62 °C | GSR: 26.88 | IR: 96487 | Dropped: No
+[12:44:49] BPM: 93 | SPO2: 97.5% (q 0.63) | BodyTemp: 39.42 °C | SurroundingTemp: 31.67 °C | GSR: 26.53 | IR: 96762 | Dropped: No
+[12:44:50] BPM: 79 | SPO2: 97.6% (q 0.61) | BodyTemp: 39.41 °C | SurroundingTemp: 31.74 °C | GSR: 26.53 | IR: 97056 | Dropped: No
+[12:44:51] BPM: 79 | SPO2: 97.6% (q 0.61) | BodyTemp: 39.40 °C | SurroundingTemp: 31.79 °C | GSR: 26.42 | IR: 97337 | Dropped: No
+[12:44:52] BPM: 79 | SPO2: 97.7% (q 0.61) | BodyTemp: 39.37 °C | SurroundingTemp: 31.84 °C | GSR: 26.42 | IR: 97021 | Dropped: No
+[12:44:53] BPM: 79 | SPO2: 97.8% (q 0.61) | BodyTemp: 39.38 °C | SurroundingTemp: 31.89 °C | GSR: 26.76 | IR: 97656 | Dropped: No
+[12:44:54] BPM: 79 | SPO2: 98.1% (q 0.61) | BodyTemp: 39.32 °C | SurroundingTemp: 31.93 °C | GSR: 27.22 | IR: 97606 | Dropped: No
+[12:44:55] BPM: 79 | SPO2: 98.3% (q 0.61) | BodyTemp: 39.22 °C | SurroundingTemp: 31.98 °C | GSR: 27.22 | IR: 97990 | Dropped: No
+[12:44:56] BPM: 78 | SPO2: 98.3% (q 0.61) | BodyTemp: 39.27 °C | SurroundingTemp: 32.02 °C | GSR: 27.11 | IR: 97134 | Dropped: No
+[12:44:57] BPM: 78 | SPO2: 98.5% (q 0.61) | BodyTemp: 39.24 °C | SurroundingTemp: 32.06 °C | GSR: 26.88 | IR: 97799 | Dropped: No
+[12:44:58] BPM: 77 | SPO2: 98.5% (q 0.61) | BodyTemp: 39.34 °C | SurroundingTemp: 32.09 °C | GSR: 26.65 | IR: 97915 | Dropped: No
+[12:44:59] BPM: 76 | SPO2: 98.5% (q 0.62) | BodyTemp: 39.30 °C | SurroundingTemp: 32.13 °C | GSR: 26.53 | IR: 98298 | Dropped: No
+[12:45:00] BPM: 76 | SPO2: 98.5% (q 0.62) | BodyTemp: 39.22 °C | SurroundingTemp: 32.17 °C | GSR: 26.53 | IR: 98648 | Dropped: No
+[12:45:01] BPM: 76 | SPO2: 98.2% (q 0.62) | BodyTemp: 39.23 °C | SurroundingTemp: 32.21 °C | GSR: 26.53 | IR: 98303 | Dropped: No
+[12:45:02] BPM: 75 | SPO2: 98.2% (q 0.62) | BodyTemp: 39.23 °C | SurroundingTemp: 32.23 °C | GSR: 27.11 | IR: 98194 | Dropped: No
+[12:45:03] BPM: 75 | SPO2: 98.5% (q 0.62) | BodyTemp: 39.21 °C | SurroundingTemp: 32.25 °C | GSR: 27.22 | IR: 98308 | Dropped: No
+[12:45:04] BPM: 74 | SPO2: 98.5% (q 0.63) | BodyTemp: 39.18 °C | SurroundingTemp: 32.28 °C | GSR: 27.11 | IR: 98519 | Dropped: No
+[12:45:05] BPM: 73 | SPO2: 98.5% (q 0.63) | BodyTemp: 39.17 °C | SurroundingTemp: 32.30 °C | GSR: 27.34 | IR: 97952 | Dropped: No
+[12:45:06] BPM: 73 | SPO2: 98.5% (q 0.64) | BodyTemp: 39.15 °C | SurroundingTemp: 32.33 °C | GSR: 27.58 | IR: 97464 | Dropped: No
+[12:45:07] BPM: 73 | SPO2: 98.4% (q 0.64) | BodyTemp: 39.14 °C | SurroundingTemp: 32.35 °C | GSR: 27.46 | IR: 98391 | Dropped: No
+[12:45:08] BPM: 73 | SPO2: 98.1% (q 0.64) | BodyTemp: 39.13 °C | SurroundingTemp: 32.37 °C | GSR: 27.58 | IR: 98551 | Dropped: No
+[12:45:09] BPM: 73 | SPO2: 98.1% (q 0.65) | BodyTemp: 39.13 °C | SurroundingTemp: 32.39 °C | GSR: 27.46 | IR: 98725 | Dropped: No
+[12:45:10] BPM: 73 | SPO2: 98.1% (q 0.65) | BodyTemp: 39.18 °C | SurroundingTemp: 32.42 °C | GSR: 27.46 | IR: 97236 | Dropped: No
+[12:45:11] BPM: 73 | SPO2: 98.1% (q 0.66) | BodyTemp: 39.15 °C | SurroundingTemp: 32.44 °C | GSR: 27.46 | IR: 97626 | Dropped: No
+[12:45:12] BPM: 73 | SPO2: 98.4% (q 0.67) | BodyTemp: 39.13 °C | SurroundingTemp: 32.47 °C | GSR: 27.58 | IR: 98310 | Dropped: No
+[12:45:13] BPM: 74 | SPO2: 98.4% (q 0.68) | BodyTemp: 39.15 °C | SurroundingTemp: 32.50 °C | GSR: 27.58 | IR: 98339 | Dropped: No
+[12:45:14] BPM: 75 | SPO2: 98.4% (q 0.67) | BodyTemp: 39.17 °C | SurroundingTemp: 32.52 °C | GSR: 27.81 | IR: 96696 | Dropped: No
+[12:45:15] BPM: 75 | SPO2: 98.3% (q 0.69) | BodyTemp: 39.20 °C | SurroundingTemp: 32.54 °C | GSR: 27.58 | IR: 97217 | Dropped: No
+[12:45:16] BPM: 75 | SPO2: 98.3% (q 0.68) | BodyTemp: 39.21 °C | SurroundingTemp: 32.54 °C | GSR: 27.46 | IR: 98370 | Dropped: No
+[12:45:17] BPM: 74 | SPO2: 98.3% (q 0.69) | BodyTemp: 39.16 °C | SurroundingTemp: 32.56 °C | GSR: 27.46 | IR: 98824 | Dropped: No
+[12:45:18] BPM: 74 | SPO2: 98.3% (q 0.65) | BodyTemp: 39.16 °C | SurroundingTemp: 32.58 °C | GSR: 27.46 | IR: 99061 | Dropped: No
+[12:45:19] BPM: 74 | SPO2: 98.8% (q 0.64) | BodyTemp: 39.16 °C | SurroundingTemp: 32.59 °C | GSR: 27.52 | IR: 97783 | Dropped: No
+[12:45:20] BPM: 73 | SPO2: 98.9% (q 0.65) | BodyTemp: 39.15 °C | SurroundingTemp: 32.61 °C | GSR: 28.29 | IR: 98523 | Dropped: No
+[12:45:21] BPM: 74 | SPO2: 98.9% (q 0.64) | BodyTemp: 39.13 °C | SurroundingTemp: 32.62 °C | GSR: 29.01 | IR: 99298 | Dropped: No
+[12:45:22] BPM: 74 | SPO2: 98.9% (q 0.64) | BodyTemp: 39.13 °C | SurroundingTemp: 32.64 °C | GSR: 29.88 | IR: 99583 | Dropped: No
+[12:45:23] BPM: 74 | SPO2: 98.6% (q 0.63) | BodyTemp: 39.16 °C | SurroundingTemp: 32.67 °C | GSR: 29.32 | IR: 99148 | Dropped: No
+[12:45:24] BPM: 74 | SPO2: 98.6% (q 0.61) | BodyTemp: 39.21 °C | SurroundingTemp: 32.69 °C | GSR: 29.01 | IR: 99064 | Dropped: No
+[12:45:25] BPM: 74 | SPO2: 98.6% (q 0.61) | BodyTemp: 39.24 °C | SurroundingTemp: 32.71 °C | GSR: 29.20 | IR: 99299 | Dropped: No
+[12:45:26] BPM: 74 | SPO2: 98.7% (q 0.64) | BodyTemp: 39.18 °C | SurroundingTemp: 32.72 °C | GSR: 29.01 | IR: 98533 | Dropped: No
+[12:45:27] BPM: 75 | SPO2: 98.7% (q 0.63) | BodyTemp: 39.21 °C | SurroundingTemp: 32.73 °C | GSR: 29.50 | IR: 99324 | Dropped: No
+[12:45:28] BPM: 75 | SPO2: 98.7% (q 0.63) | BodyTemp: 39.20 °C | SurroundingTemp: 32.75 °C | GSR: 29.50 | IR: 99688 | Dropped: No
+[12:45:29] BPM: 76 | SPO2: 98.7% (q 0.62) | BodyTemp: 39.24 °C | SurroundingTemp: 32.77 °C | GSR: 29.26 | IR: 99430 | Dropped: No
+[12:45:30] BPM: 77 | SPO2: 98.7% (q 0.62) | BodyTemp: 39.27 °C | SurroundingTemp: 32.79 °C | GSR: 29.26 | IR: 99109 | Dropped: No
+[12:45:31] BPM: 77 | SPO2: 98.7% (q 0.63) | BodyTemp: 39.26 °C | SurroundingTemp: 32.79 °C | GSR: 30.13 | IR: 99113 | Dropped: No
+[12:45:32] BPM: 77 | SPO2: 98.6% (q 0.68) | BodyTemp: 39.21 °C | SurroundingTemp: 32.81 °C | GSR: 30.50 | IR: 98393 | Dropped: No
+[12:45:33] BPM: 77 | SPO2: 98.4% (q 0.69) | BodyTemp: 39.24 °C | SurroundingTemp: 32.82 °C | GSR: 30.25 | IR: 98569 | Dropped: No
+[12:45:34] BPM: 77 | SPO2: 98.3% (q 0.69) | BodyTemp: 39.19 °C | SurroundingTemp: 32.84 °C | GSR: 30.00 | IR: 98982 | Dropped: No
+[12:45:35] BPM: 77 | SPO2: 98.2% (q 0.69) | BodyTemp: 39.27 °C | SurroundingTemp: 32.85 °C | GSR: 29.88 | IR: 99716 | Dropped: No
+[12:45:36] BPM: 77 | SPO2: 98.2% (q 0.67) | BodyTemp: 39.29 °C | SurroundingTemp: 32.87 °C | GSR: 30.38 | IR: 98059 | Dropped: No
+[12:45:37] BPM: 77 | SPO2: 98.1% (q 0.65) | BodyTemp: 39.33 °C | SurroundingTemp: 32.88 °C | GSR: 30.38 | IR: 98698 | Dropped: No
+[12:45:38] BPM: 77 | SPO2: 98.1% (q 0.65) | BodyTemp: 39.28 °C | SurroundingTemp: 32.90 °C | GSR: 30.38 | IR: 99179 | Dropped: No
+[12:45:39] BPM: 77 | SPO2: 98.1% (q 0.68) | BodyTemp: 39.29 °C | SurroundingTemp: 32.91 °C | GSR: 30.13 | IR: 98052 | Dropped: No
+[12:45:40] BPM: 77 | SPO2: 98.1% (q 0.66) | BodyTemp: 39.31 °C | SurroundingTemp: 32.93 °C | GSR: 30.13 | IR: 98318 | Dropped: No
+[12:45:41] BPM: 77 | SPO2: 98.1% (q 0.67) | BodyTemp: 39.29 °C | SurroundingTemp: 32.93 °C | GSR: 30.00 | IR: 99108 | Dropped: No
+[12:45:42] BPM: 77 | SPO2: 98.0% (q 0.68) | BodyTemp: 39.36 °C | SurroundingTemp: 32.94 °C | GSR: 30.69 | IR: 99551 | Dropped: No
+[12:45:43] BPM: 77 | SPO2: 97.9% (q 0.69) | BodyTemp: 39.35 °C | SurroundingTemp: 32.95 °C | GSR: 30.76 | IR: 98714 | Dropped: No
+[12:45:44] BPM: 77 | SPO2: 97.9% (q 0.70) | BodyTemp: 39.32 °C | SurroundingTemp: 32.96 °C | GSR: 30.50 | IR: 99395 | Dropped: No
+[12:45:45] BPM: 77 | SPO2: 98.0% (q 0.69) | BodyTemp: 39.35 °C | SurroundingTemp: 32.98 °C | GSR: 31.33 | IR: 99996 | Dropped: No
+[12:45:46] BPM: 77 | SPO2: 98.0% (q 0.68) | BodyTemp: 39.40 °C | SurroundingTemp: 32.99 °C | GSR: 31.40 | IR: 100182 | Dropped: No
+[12:45:47] BPM: 77 | SPO2: 98.1% (q 0.67) | BodyTemp: 39.34 °C | SurroundingTemp: 33.00 °C | GSR: 31.27 | IR: 100566 | Dropped: No
+[12:45:48] BPM: 77 | SPO2: 98.4% (q 0.68) | BodyTemp: 39.33 °C | SurroundingTemp: 33.00 °C | GSR: 31.46 | IR: 99127 | Dropped: No
+[12:45:49] BPM: 76 | SPO2: 98.5% (q 0.66) | BodyTemp: 39.32 °C | SurroundingTemp: 33.01 °C | GSR: 31.40 | IR: 98812 | Dropped: No
+[12:45:50] BPM: 74 | SPO2: 98.7% (q 0.67) | BodyTemp: 39.33 °C | SurroundingTemp: 33.02 °C | GSR: 31.40 | IR: 99618 | Dropped: No
+[12:45:51] BPM: 72 | SPO2: 98.9% (q 0.67) | BodyTemp: 39.38 °C | SurroundingTemp: 33.03 °C | GSR: 31.14 | IR: 99774 | Dropped: No
+[12:45:52] BPM: 71 | SPO2: 99.0% (q 0.65) | BodyTemp: 39.38 °C | SurroundingTemp: 33.04 °C | GSR: 30.88 | IR: 100460 | Dropped: No
+[12:45:53] BPM: 71 | SPO2: 99.0% (q 0.64) | BodyTemp: 39.35 °C | SurroundingTemp: 33.04 °C | GSR: 30.76 | IR: 100902 | Dropped: No
+[12:45:54] BPM: 71 | SPO2: 99.0% (q 0.64) | BodyTemp: 39.34 °C | SurroundingTemp: 33.05 °C | GSR: 30.88 | IR: 100086 | Dropped: No
+[12:45:55] BPM: 71 | SPO2: 99.0% (q 0.64) | BodyTemp: 39.36 °C | SurroundingTemp: 33.06 °C | GSR: 31.27 | IR: 100433 | Dropped: No
+[12:45:56] BPM: 71 | SPO2: 99.0% (q 0.63) | BodyTemp: 39.37 °C | SurroundingTemp: 33.07 °C | GSR: 32.45 | IR: 100968 | Dropped: No
+[12:45:57] BPM: 71 | SPO2: 99.0% (q 0.64) | BodyTemp: 39.35 °C | SurroundingTemp: 33.07 °C | GSR: 32.45 | IR: 100487 | Dropped: No
+[12:45:58] BPM: 71 | SPO2: 98.8% (q 0.62) | BodyTemp: 39.33 °C | SurroundingTemp: 33.08 °C | GSR: 32.05 | IR: 100773 | Dropped: No
+[12:45:59] BPM: 73 | SPO2: 98.8% (q 0.61) | BodyTemp: 39.37 °C | SurroundingTemp: 33.09 °C | GSR: 31.53 | IR: 101296 | Dropped: No
+[12:46:00] BPM: 73 | SPO2: 98.6% (q 0.61) | BodyTemp: 39.34 °C | SurroundingTemp: 33.11 °C | GSR: 31.40 | IR: 101053 | Dropped: No
+[12:46:01] BPM: 75 | SPO2: 98.4% (q 0.61) | BodyTemp: 39.35 °C | SurroundingTemp: 33.11 °C | GSR: 31.53 | IR: 101277 | Dropped: No
+[12:46:02] BPM: 75 | SPO2: 98.0% (q 0.60) | BodyTemp: 39.39 °C | SurroundingTemp: 33.13 °C | GSR: 32.05 | IR: 101521 | Dropped: No
+[12:46:03] BPM: 76 | SPO2: 98.0% (q 0.60) | BodyTemp: 39.42 °C | SurroundingTemp: 33.13 °C | GSR: 32.45 | IR: 100912 | Dropped: No
+[12:46:04] BPM: 78 | SPO2: 97.9% (q 0.61) | BodyTemp: 39.38 °C | SurroundingTemp: 33.14 °C | GSR: 32.05 | IR: 101489 | Dropped: No
+[12:46:05] BPM: 79 | SPO2: 97.9% (q 0.60) | BodyTemp: 39.39 °C | SurroundingTemp: 33.16 °C | GSR: 31.79 | IR: 101617 | Dropped: No
+[12:46:06] BPM: 80 | SPO2: 97.9% (q 0.62) | BodyTemp: 39.40 °C | SurroundingTemp: 33.17 °C | GSR: 31.79 | IR: 100411 | Dropped: No
+[12:46:07] BPM: 80 | SPO2: 97.9% (q 0.62) | BodyTemp: 39.39 °C | SurroundingTemp: 33.18 °C | GSR: 32.71 | IR: 101070 | Dropped: No
+[12:46:08] BPM: 80 | SPO2: 97.7% (q 0.62) | BodyTemp: 39.31 °C | SurroundingTemp: 33.18 °C | GSR: 32.85 | IR: 101480 | Dropped: No
+[12:46:09] BPM: 80 | SPO2: 97.6% (q 0.63) | BodyTemp: 39.36 °C | SurroundingTemp: 33.19 °C | GSR: 32.32 | IR: 100707 | Dropped: No
+[12:46:10] BPM: 80 | SPO2: 97.6% (q 0.62) | BodyTemp: 39.42 °C | SurroundingTemp: 33.19 °C | GSR: 32.05 | IR: 101138 | Dropped: No
+[12:46:11] BPM: 81 | SPO2: 97.7% (q 0.62) | BodyTemp: 39.38 °C | SurroundingTemp: 33.20 °C | GSR: 32.05 | IR: 100233 | Dropped: No
+[12:46:12] BPM: 81 | SPO2: 98.4% (q 0.62) | BodyTemp: 39.41 °C | SurroundingTemp: 33.20 °C | GSR: 33.12 | IR: 100941 | Dropped: No
+[12:46:13] BPM: 82 | SPO2: 98.4% (q 0.63) | BodyTemp: 39.46 °C | SurroundingTemp: 33.22 °C | GSR: 32.98 | IR: 101510 | Dropped: No
+[12:46:14] BPM: -- | SPO2: 98.4% (q 0.95) | BodyTemp: 38.93 °C | SurroundingTemp: 33.22 °C | GSR: 32.58 | IR: 809 | Dropped: Yes
+[12:46:15] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 33.23 °C | GSR: 33.66 | IR: 459 | No finger | Dropped: Yes
+[12:46:16] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 33.21 °C | GSR: 33.66 | IR: 442 | No finger | Dropped: Yes
+[12:46:17] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 33.21 °C | GSR: 34.07 | IR: 439 | No finger | Dropped: Yes
+[12:46:18] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 33.19 °C | GSR: 34.21 | IR: 440 | No finger | Dropped: Yes
+[12:46:19] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 33.17 °C | GSR: 33.52 | IR: 413 | No finger | Dropped: Yes
+[12:46:20] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 33.15 °C | GSR: 33.66 | IR: 452 | No finger | Dropped: Yes
+[12:46:21] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 33.11 °C | GSR: 34.21 | IR: 441 | No finger | Dropped: Yes
+[12:46:22] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 33.08 °C | GSR: 15.73 | IR: 415 | No finger | Dropped: Yes
+[12:46:23] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 33.05 °C | GSR: 15.73 | IR: 480 | No finger | Dropped: Yes
+[12:46:24] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 33.02 °C | GSR: 15.64 | IR: 432 | No finger | Dropped: Yes
+[12:46:25] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.99 °C | GSR: 15.64 | IR: 447 | No finger | Dropped: Yes
+[12:46:26] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.97 °C | GSR: 15.73 | IR: 429 | No finger | Dropped: Yes
+[12:46:27] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.94 °C | GSR: 15.77 | IR: 449 | No finger | Dropped: Yes
+[12:46:28] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.91 °C | GSR: 15.64 | IR: 428 | No finger | Dropped: Yes
+[12:46:29] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.90 °C | GSR: 15.64 | IR: 416 | No finger | Dropped: Yes
+[12:46:30] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.86 °C | GSR: 15.64 | IR: 327 | No finger | Dropped: Yes
+[12:46:31] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.84 °C | GSR: 15.64 | IR: 437 | No finger | Dropped: Yes
+[12:46:32] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.81 °C | GSR: 15.64 | IR: 437 | No finger | Dropped: Yes
+[12:46:33] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.79 °C | GSR: 15.64 | IR: 485 | No finger | Dropped: Yes
+[12:46:34] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.77 °C | GSR: 15.64 | IR: 370 | No finger | Dropped: Yes
+[12:46:35] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.75 °C | GSR: 15.64 | IR: 482 | No finger | Dropped: Yes
+[12:46:36] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.73 °C | GSR: 15.64 | IR: 463 | No finger | Dropped: Yes
+[12:46:37] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.70 °C | GSR: 15.64 | IR: 467 | No finger | Dropped: Yes
+[12:46:38] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.68 °C | GSR: 15.73 | IR: 375 | No finger | Dropped: Yes
+[12:46:39] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.65 °C | GSR: 15.64 | IR: 382 | No finger | Dropped: Yes
+[12:46:40] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.63 °C | GSR: 15.64 | IR: 419 | No finger | Dropped: Yes
+[12:46:41] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.62 °C | GSR: 15.64 | IR: 402 | No finger | Dropped: Yes
+[12:46:42] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.59 °C | GSR: 15.81 | IR: 989 | No finger | Dropped: Yes
+[12:46:43] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.57 °C | GSR: 15.64 | IR: 1064 | No finger | Dropped: Yes
+[12:46:44] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.55 °C | GSR: 15.64 | IR: 460 | No finger | Dropped: Yes
+[12:46:45] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.53 °C | GSR: 15.64 | IR: 443 | No finger | Dropped: Yes
+[12:46:46] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.49 °C | GSR: 15.64 | IR: 449 | No finger | Dropped: Yes
+[12:46:47] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.47 °C | GSR: 15.64 | IR: 441 | No finger | Dropped: Yes
+[12:46:48] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.43 °C | GSR: 15.64 | IR: 426 | No finger | Dropped: Yes
+[12:46:49] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.40 °C | GSR: 15.64 | IR: 440 | No finger | Dropped: Yes
+[12:46:50] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.38 °C | GSR: 15.64 | IR: 446 | No finger | Dropped: Yes
+[12:46:51] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.36 °C | GSR: 15.64 | IR: 446 | No finger | Dropped: Yes
+[12:46:52] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.34 °C | GSR: 15.64 | IR: 450 | No finger | Dropped: Yes
+[12:46:53] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.32 °C | GSR: 15.64 | IR: 453 | No finger | Dropped: Yes
+[12:46:54] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.31 °C | GSR: 15.64 | IR: 432 | No finger | Dropped: Yes
+[12:46:55] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.29 °C | GSR: 15.64 | IR: 444 | No finger | Dropped: Yes
+[12:46:56] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.27 °C | GSR: 15.64 | IR: 443 | No finger | Dropped: Yes
+[12:46:57] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.25 °C | GSR: 15.64 | IR: 450 | No finger | Dropped: Yes
+[12:46:58] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.22 °C | GSR: 15.64 | IR: 452 | No finger | Dropped: Yes
+[12:46:59] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.20 °C | GSR: 15.64 | IR: 453 | No finger | Dropped: Yes
+[12:47:00] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.18 °C | GSR: 15.64 | IR: 438 | No finger | Dropped: Yes
+[12:47:01] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.15 °C | GSR: 19.66 | IR: 446 | No finger | Dropped: Yes
+[12:47:02] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.12 °C | GSR: 25.91 | IR: 438 | No finger | Dropped: Yes
+[12:47:03] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.11 °C | GSR: 26.36 | IR: 449 | No finger | Dropped: Yes
+[12:47:04] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.09 °C | GSR: 25.74 | IR: 451 | No finger | Dropped: Yes
+[12:47:05] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.07 °C | GSR: 25.29 | IR: 450 | No finger | Dropped: Yes
+[12:47:06] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.06 °C | GSR: 21.21 | IR: 431 | No finger | Dropped: Yes
+[12:47:07] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.04 °C | GSR: 22.93 | IR: 424 | No finger | Dropped: Yes
+[12:47:08] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 32.02 °C | GSR: 23.04 | IR: 419 | No finger | Dropped: Yes
+[12:47:09] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.98 °C | GSR: 23.56 | IR: 465 | No finger | Dropped: Yes
+[12:47:10] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.96 °C | GSR: 23.78 | IR: 2447 | No finger | Dropped: Yes
+[12:47:11] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.94 °C | GSR: 23.78 | IR: 2158 | No finger | Dropped: Yes
+[12:47:12] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.92 °C | GSR: 23.35 | IR: 1596 | No finger | Dropped: Yes
+[12:47:13] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.90 °C | GSR: 23.14 | IR: 876 | No finger | Dropped: Yes
+[12:47:14] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.87 °C | GSR: 23.35 | IR: 1944 | No finger | Dropped: Yes
+[12:47:15] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.88 °C | GSR: 23.25 | IR: 964 | No finger | Dropped: Yes
+[12:47:16] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.86 °C | GSR: 23.35 | IR: 387 | No finger | Dropped: Yes
+[12:47:17] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.85 °C | GSR: 23.35 | IR: 100665 | No finger | Dropped: Yes
+[12:47:18] BPM: 0 | SPO2: --% (q 0.00) | BodyTemp: -- °C | SurroundingTemp: 31.84 °C | GSR: 21.81 | IR: 88451 | No finger | Dropped: Yes
+[12:47:19] BPM: 82 | SPO2: --% (q 0.51) | BodyTemp: 36.82 °C | SurroundingTemp: 31.83 °C | GSR: 19.85 | IR: 104065 | Dropped: No
+[12:47:20] BPM: 76 | SPO2: 98.1% (q 0.85) | BodyTemp: 37.20 °C | SurroundingTemp: 31.81 °C | GSR: 20.09 | IR: 100646 | Dropped: No
+[12:47:21] BPM: 70 | SPO2: 97.9% (q 0.98) | BodyTemp: 38.32 °C | SurroundingTemp: 31.80 °C | GSR: 19.38 | IR: 88603 | Dropped: No
+[12:47:22] BPM: 70 | SPO2: 94.9% (q 0.98) | BodyTemp: 38.91 °C | SurroundingTemp: 31.80 °C | GSR: 20.14 | IR: 54419 | Dropped: No
+[12:47:23] BPM: 70 | SPO2: 94.3% (q 1.00) | BodyTemp: 39.17 °C | SurroundingTemp: 31.81 °C | GSR: 21.11 | IR: 63257 | Dropped: No
+[12:47:24] BPM: 70 | SPO2: 92.0% (q 1.00) | BodyTemp: 39.34 °C | SurroundingTemp: 31.83 °C | GSR: 23.04 | IR: 64592 | Dropped: No
+[12:47:25] BPM: 70 | SPO2: 91.0% (q 1.00) | BodyTemp: 39.43 °C | SurroundingTemp: 31.87 °C | GSR: 23.25 | IR: 79774 | Dropped: No
+[12:47:26] BPM: 70 | SPO2: 91.0% (q 1.00) | BodyTemp: 39.55 °C | SurroundingTemp: 31.91 °C | GSR: 23.78 | IR: 80682 | Dropped: No
+[12:47:27] BPM: 70 | SPO2: 91.4% (q 1.00) | BodyTemp: 39.57 °C | SurroundingTemp: 31.95 °C | GSR: 23.88 | IR: 79076 | Dropped: No
+[12:47:28] BPM: 70 | SPO2: 91.4% (q 1.00) | BodyTemp: 39.60 °C | SurroundingTemp: 32.00 °C | GSR: 22.11 | IR: 73950 | Dropped: No
+[12:47:29] BPM: 70 | SPO2: 91.0% (q 0.93) | BodyTemp: 39.62 °C | SurroundingTemp: 32.03 °C | GSR: 22.21 | IR: 71964 | Dropped: No
+[12:47:30] BPM: 70 | SPO2: 91.0% (q 1.00) | BodyTemp: 39.57 °C | SurroundingTemp: 32.07 °C | GSR: 24.31 | IR: 73385 | Dropped: No
+[12:47:31] BPM: 70 | SPO2: 89.9% (q 1.00) | BodyTemp: 39.48 °C | SurroundingTemp: 32.11 °C | GSR: 24.42 | IR: 70735 | Dropped: No
+[12:47:32] BPM: 70 | SPO2: 89.9% (q 0.96) | BodyTemp: 39.47 °C | SurroundingTemp: 32.14 °C | GSR: 24.85 | IR: 71682 | Dropped: No
+[12:47:33] BPM: 70 | SPO2: 89.9% (q 0.90) | BodyTemp: 39.47 °C | SurroundingTemp: 32.17 °C | GSR: 24.96 | IR: 71400 | Dropped: No
+[12:47:34] BPM: 69 | SPO2: 89.9% (q 0.81) | BodyTemp: 39.47 °C | SurroundingTemp: 32.23 °C | GSR: 22.42 | IR: 70143 | Dropped: No
+[12:47:35] BPM: 69 | SPO2: 90.4% (q 0.66) | BodyTemp: 39.46 °C | SurroundingTemp: 32.26 °C | GSR: 22.42 | IR: 66533 | Dropped: No
+[12:47:36] BPM: 59 | SPO2: 90.9% (q 0.70) | BodyTemp: 39.43 °C | SurroundingTemp: 32.29 °C | GSR: 24.26 | IR: 63626 | Dropped: No
+[12:47:37] BPM: 49 | SPO2: 91.1% (q 0.71) | BodyTemp: 39.38 °C | SurroundingTemp: 32.31 °C | GSR: 24.53 | IR: 61193 | Dropped: No
+[12:47:38] BPM: 49 | SPO2: 91.1% (q 0.70) | BodyTemp: 39.40 °C | SurroundingTemp: 32.33 °C | GSR: 24.53 | IR: 60733 | Dropped: No
+[12:47:39] BPM: 49 | SPO2: 91.2% (q 0.65) | BodyTemp: 39.35 °C | SurroundingTemp: 32.36 °C | GSR: 24.42 | IR: 58420 | Dropped: No
+[12:47:40] BPM: 48 | SPO2: 91.2% (q 1.00) | BodyTemp: 39.37 °C | SurroundingTemp: 32.38 °C | GSR: 22.99 | IR: 56728 | Dropped: No
+[12:47:41] BPM: 48 | SPO2: 91.3% (q 0.92) | BodyTemp: 39.38 °C | SurroundingTemp: 32.40 °C | GSR: 27.93 | IR: 97851 | Dropped: No
+[12:47:42] BPM: 48 | SPO2: 91.4% (q 0.92) | BodyTemp: 39.41 °C | SurroundingTemp: 32.42 °C | GSR: 29.94 | IR: 97992 | Dropped: No
+[12:47:43] BPM: 48 | SPO2: 91.4% (q 0.92) | BodyTemp: 39.44 °C | SurroundingTemp: 32.44 °C | GSR: 29.44 | IR: 98863 | Dropped: No
+[12:47:44] BPM: 48 | SPO2: 91.3% (q 0.92) | BodyTemp: 39.45 °C | SurroundingTemp: 32.47 °C | GSR: 26.88 | IR: 99504 | Dropped: No
+[12:47:45] BPM: 48 | SPO2: 91.3% (q 0.70) | BodyTemp: 39.41 °C | SurroundingTemp: 32.50 °C | GSR: 26.99 | IR: 99880 | Dropped: No
+[12:47:46] BPM: 48 | SPO2: 91.4% (q 0.68) | BodyTemp: 39.40 °C | SurroundingTemp: 32.52 °C | GSR: 26.99 | IR: 100000 | Dropped: No
+[12:47:47] BPM: 48 | SPO2: 97.3% (q 0.60) | BodyTemp: 39.42 °C | SurroundingTemp: 32.53 °C | GSR: 26.99 | IR: 99895 | Dropped: No
+[12:47:48] BPM: 48 | SPO2: 97.3% (q 0.39) | BodyTemp: 39.36 °C | SurroundingTemp: 32.55 °C | GSR: 27.22 | IR: 100150 | Dropped: No
+[12:47:49] BPM: 48 | SPO2: 97.4% (q 0.60) | BodyTemp: 39.37 °C | SurroundingTemp: 32.56 °C | GSR: 27.22 | IR: 100176 | Dropped: No
+[12:47:50] BPM: 48 | SPO2: 98.5% (q 0.60) | BodyTemp: 39.37 °C | SurroundingTemp: 32.58 °C | GSR: 27.22 | IR: 100181 | Dropped: No
+[12:47:51] BPM: 48 | SPO2: 99.0% (q 0.60) | BodyTemp: 39.38 °C | SurroundingTemp: 32.59 °C | GSR: 27.22 | IR: 100212 | Dropped: No
+[12:47:52] BPM: -- | SPO2: 99.0% (q 0.60) | BodyTemp: 39.39 °C | SurroundingTemp: 32.60 °C | GSR: 27.22 | IR: 100380 | Dropped: Yes
+[12:47:53] BPM: 48 | SPO2: 99.0% (q 0.60) | BodyTemp: 39.37 °C | SurroundingTemp: 32.60 °C | GSR: 27.22 | IR: 100382 | Dropped: No
+[12:47:54] BPM: 56 | SPO2: 99.0% (q 0.60) | BodyTemp: 39.36 °C | SurroundingTemp: 32.62 °C | GSR: 27.22 | IR: 100537 | Dropped: No
+[12:47:55] BPM: 64 | SPO2: 99.0% (q 0.60) | BodyTemp: 39.32 °C | SurroundingTemp: 32.63 °C | GSR: 27.11 | IR: 100552 | Dropped: No
+[12:47:56] BPM: 64 | SPO2: 98.6% (q 0.60) | BodyTemp: 39.26 °C | SurroundingTemp: 32.65 °C | GSR: 27.11 | IR: 100465 | Dropped: No
+[12:47:57] BPM: 64 | SPO2: 98.8% (q 0.61) | BodyTemp: 39.26 °C | SurroundingTemp: 32.66 °C | GSR: 26.93 | IR: 100087 | Dropped: No
+[12:47:58] BPM: 64 | SPO2: 98.6% (q 0.61) | BodyTemp: 39.32 °C | SurroundingTemp: 32.66 °C | GSR: 26.36 | IR: 100461 | Dropped: No
+[12:47:59] BPM: 63 | SPO2: 98.5% (q 0.61) | BodyTemp: 39.27 °C | SurroundingTemp: 32.68 °C | GSR: 26.53 | IR: 100725 | Dropped: No
+[12:48:00] BPM: -- | SPO2: 98.3% (q 0.98) | BodyTemp: 39.21 °C | SurroundingTemp: 32.70 °C | GSR: 24.96 | IR: 55940 | Dropped: Yes
+[12:48:01] BPM: 63 | SPO2: 98.1% (q 0.98) | BodyTemp: 38.90 °C | SurroundingTemp: 32.72 °C | GSR: 23.14 | IR: 100073 | Dropped: No
+[12:48:02] BPM: 63 | SPO2: 97.1% (q 0.98) | BodyTemp: 37.78 °C | SurroundingTemp: 32.72 °C | GSR: 23.14 | IR: 100505 | Dropped: No
+[12:48:03] BPM: 64 | SPO2: 95.4% (q 0.98) | BodyTemp: 38.05 °C | SurroundingTemp: 32.73 °C | GSR: 23.78 | IR: 98751 | Dropped: No
+[12:48:04] BPM: 64 | SPO2: 95.3% (q 1.00) | BodyTemp: 38.50 °C | SurroundingTemp: 32.73 °C | GSR: 23.67 | IR: 98437 | Dropped: No
+[12:48:05] BPM: 64 | SPO2: 95.3% (q 0.65) | BodyTemp: 38.87 °C | SurroundingTemp: 32.74 °C | GSR: 24.20 | IR: 100136 | Dropped: No
+[12:48:06] BPM: 64 | SPO2: 95.3% (q 0.66) | BodyTemp: 39.01 °C | SurroundingTemp: 32.75 °C | GSR: 24.31 | IR: 100332 | Dropped: No
+[12:48:07] BPM: 64 | SPO2: 99.0% (q 0.63) | BodyTemp: 38.98 °C | SurroundingTemp: 32.75 °C | GSR: 25.13 | IR: 98625 | Dropped: No
+[12:48:08] BPM: 64 | SPO2: 99.0% (q 0.65) | BodyTemp: 39.00 °C | SurroundingTemp: 32.77 °C | GSR: 25.18 | IR: 98593 | Dropped: No
+[12:48:09] BPM: 64 | SPO2: 99.0% (q 0.64) | BodyTemp: 38.96 °C | SurroundingTemp: 32.78 °C | GSR: 24.96 | IR: 99342 | Dropped: No
+[12:48:10] BPM: 64 | SPO2: 98.5% (q 0.64) | BodyTemp: 38.92 °C | SurroundingTemp: 32.78 °C | GSR: 26.99 | IR: 100079 | Dropped: No
+[12:48:11] BPM: 64 | SPO2: 98.5% (q 0.65) | BodyTemp: 38.88 °C | SurroundingTemp: 32.78 °C | GSR: 26.93 | IR: 99079 | Dropped: No
+[12:48:12] BPM: 64 | SPO2: 98.3% (q 0.63) | BodyTemp: 38.88 °C | SurroundingTemp: 32.79 °C | GSR: 26.88 | IR: 99098 | Dropped: No
+[12:48:13] BPM: 64 | SPO2: 98.3% (q 0.64) | BodyTemp: 38.89 °C | SurroundingTemp: 32.80 °C | GSR: 24.64 | IR: 99460 | Dropped: No
+[12:48:14] BPM: 66 | SPO2: 98.3% (q 0.64) | BodyTemp: 38.94 °C | SurroundingTemp: 32.80 °C | GSR: 24.31 | IR: 99697 | Dropped: No
+[12:48:15] BPM: 69 | SPO2: 98.3% (q 0.63) | BodyTemp: 38.87 °C | SurroundingTemp: 32.81 °C | GSR: 24.42 | IR: 99833 | Dropped: No
+[12:48:16] BPM: 69 | SPO2: 98.3% (q 0.63) | BodyTemp: 38.89 °C | SurroundingTemp: 32.81 °C | GSR: 24.42 | IR: 100018 | Dropped: No
+[12:48:17] BPM: 69 | SPO2: 98.3% (q 0.63) | BodyTemp: 38.89 °C | SurroundingTemp: 32.82 °C | GSR: 24.42 | IR: 99918 | Dropped: No
+[12:48:18] BPM: 69 | SPO2: 98.3% (q 0.63) | BodyTemp: 38.86 °C | SurroundingTemp: 32.82 °C | GSR: 24.42 | IR: 100201 | Dropped: No
+[12:48:19] BPM: 69 | SPO2: 98.3% (q 0.64) | BodyTemp: 38.79 °C | SurroundingTemp: 32.82 °C | GSR: 24.42 | IR: 99361 | Dropped: No
+[12:48:20] BPM: 68 | SPO2: 98.4% (q 0.63) | BodyTemp: 38.80 °C | SurroundingTemp: 32.82 °C | GSR: 24.42 | IR: 99013 | Dropped: No
+[12:48:21] BPM: 67 | SPO2: 98.5% (q 0.63) | BodyTemp: 38.78 °C | SurroundingTemp: 32.82 °C | GSR: 25.63 | IR: 99088 | Dropped: No
+[12:48:22] BPM: 67 | SPO2: 98.5% (q 0.64) | BodyTemp: 38.76 °C | SurroundingTemp: 32.82 °C | GSR: 24.47 | IR: 99494 | Dropped: No
+[12:48:23] BPM: 67 | SPO2: 98.5% (q 0.63) | BodyTemp: 38.70 °C | SurroundingTemp: 32.83 °C | GSR: 24.42 | IR: 99828 | Dropped: No
+[12:48:24] BPM: 67 | SPO2: 98.5% (q 0.64) | BodyTemp: 38.68 °C | SurroundingTemp: 32.83 °C | GSR: 25.02 | IR: 99922 | Dropped: No
+[12:48:25] BPM: 67 | SPO2: 98.5% (q 0.63) | BodyTemp: 38.60 °C | SurroundingTemp: 32.83 °C | GSR: 24.42 | IR: 100143 | Dropped: No
+[12:48:26] BPM: 67 | SPO2: 98.5% (q 0.64) | BodyTemp: 38.60 °C | SurroundingTemp: 32.83 °C | GSR: 24.42 | IR: 100078 | Dropped: No
+[12:48:27] BPM: 67 | SPO2: 98.5% (q 0.64) | BodyTemp: 38.65 °C | SurroundingTemp: 32.83 °C | GSR: 24.42 | IR: 100347 | Dropped: No
+[12:48:28] BPM: 67 | SPO2: 98.5% (q 0.64) | BodyTemp: 38.59 °C | SurroundingTemp: 32.83 °C | GSR: 25.96 | IR: 100340 | Dropped: No
+[12:48:29] BPM: 66 | SPO2: 98.4% (q 0.64) | BodyTemp: 38.54 °C | SurroundingTemp: 32.84 °C | GSR: 25.96 | IR: 100435 | Dropped: No
+[12:48:30] BPM: 66 | SPO2: 98.4% (q 0.64) | BodyTemp: 38.54 °C | SurroundingTemp: 32.84 °C | GSR: 26.08 | IR: 100368 | Dropped: No
+[12:48:31] BPM: 66 | SPO2: 98.5% (q 0.63) | BodyTemp: 38.53 °C | SurroundingTemp: 32.84 °C | GSR: 24.53 | IR: 100670 | Dropped: No
+[12:48:32] BPM: 66 | SPO2: 98.5% (q 0.64) | BodyTemp: 38.53 °C | SurroundingTemp: 32.84 °C | GSR: 24.53 | IR: 100166 | Dropped: No
+[12:48:33] BPM: 66 | SPO2: 98.5% (q 0.64) | BodyTemp: 38.49 °C | SurroundingTemp: 32.83 °C | GSR: 25.63 | IR: 99366 | Dropped: No
+[12:48:34] BPM: 65 | SPO2: 98.5% (q 0.64) | BodyTemp: 38.48 °C | SurroundingTemp: 32.83 °C | GSR: 25.63 | IR: 99368 | Dropped: No
+[12:48:35] BPM: 65 | SPO2: 98.5% (q 0.66) | BodyTemp: 38.38 °C | SurroundingTemp: 32.83 °C | GSR: 25.63 | IR: 99509 | Dropped: No
+[12:48:36] BPM: 64 | SPO2: 98.6% (q 0.64) | BodyTemp: 38.38 °C | SurroundingTemp: 32.83 °C | GSR: 24.74 | IR: 99628 | Dropped: No
+[12:48:37] BPM: 64 | SPO2: 98.6% (q 0.63) | BodyTemp: 38.32 °C | SurroundingTemp: 32.81 °C | GSR: 24.69 | IR: 99747 | Dropped: No
+[12:48:38] BPM: 64 | SPO2: 98.6% (q 0.64) | BodyTemp: 38.29 °C | SurroundingTemp: 32.79 °C | GSR: 24.85 | IR: 100095 | Dropped: No
+[12:48:39] BPM: 64 | SPO2: 98.6% (q 0.64) | BodyTemp: 38.24 °C | SurroundingTemp: 32.78 °C | GSR: 24.85 | IR: 100356 | Dropped: No
+[12:48:40] BPM: 64 | SPO2: 98.6% (q 0.64) | BodyTemp: 38.13 °C | SurroundingTemp: 32.77 °C | GSR: 24.85 | IR: 100532 | Dropped: No
+[12:48:41] BPM: 65 | SPO2: 98.6% (q 0.63) | BodyTemp: 38.14 °C | SurroundingTemp: 32.76 °C | GSR: 24.85 | IR: 100615 | Dropped: No
+[12:48:42] BPM: 65 | SPO2: 98.7% (q 0.63) | BodyTemp: 38.15 °C | SurroundingTemp: 32.75 °C | GSR: 26.19 | IR: 100646 | Dropped: No
+[12:48:43] BPM: 65 | SPO2: 98.8% (q 0.64) | BodyTemp: 38.10 °C | SurroundingTemp: 32.74 °C | GSR: 26.30 | IR: 99605 | Dropped: No
+[12:48:44] BPM: 65 | SPO2: 98.8% (q 0.64) | BodyTemp: 38.16 °C | SurroundingTemp: 32.73 °C | GSR: 26.65 | IR: 99675 | Dropped: No
+[12:48:45] BPM: 65 | SPO2: 98.8% (q 0.65) | BodyTemp: 38.15 °C | SurroundingTemp: 32.72 °C | GSR: 26.65 | IR: 99890 | Dropped: No
+[12:48:46] BPM: 66 | SPO2: 98.8% (q 0.64) | BodyTemp: 38.11 °C | SurroundingTemp: 32.73 °C | GSR: 26.88 | IR: 100048 | Dropped: No
+[12:48:47] BPM: 66 | SPO2: 98.8% (q 0.64) | BodyTemp: 38.14 °C | SurroundingTemp: 32.73 °C | GSR: 26.42 | IR: 100256 | Dropped: No
+[12:48:48] BPM: 66 | SPO2: 98.8% (q 0.64) | BodyTemp: 38.12 °C | SurroundingTemp: 32.73 °C | GSR: 26.42 | IR: 100486 | Dropped: No
+[12:48:49] BPM: 66 | SPO2: 98.8% (q 0.64) | BodyTemp: 38.15 °C | SurroundingTemp: 32.72 °C | GSR: 24.80 | IR: 100586 | Dropped: No
+[12:48:50] BPM: 66 | SPO2: 98.8% (q 0.64) | BodyTemp: 38.18 °C | SurroundingTemp: 32.71 °C | GSR: 24.80 | IR: 100672 | Dropped: No
+[12:48:51] BPM: 66 | SPO2: 98.8% (q 0.64) | BodyTemp: 38.13 °C | SurroundingTemp: 32.71 °C | GSR: 25.18 | IR: 100793 | Dropped: No
+[12:48:52] BPM: 65 | SPO2: 98.8% (q 0.64) | BodyTemp: 38.08 °C | SurroundingTemp: 32.70 °C | GSR: 24.85 | IR: 100796 | Dropped: No
+[12:48:53] BPM: 65 | SPO2: 98.8% (q 0.63) | BodyTemp: 38.07 °C | SurroundingTemp: 32.70 °C | GSR: 24.85 | IR: 101018 | Dropped: No
+[12:48:54] BPM: 65 | SPO2: 98.8% (q 0.64) | BodyTemp: 38.01 °C | SurroundingTemp: 32.70 °C | GSR: 24.80 | IR: 99769 | Dropped: No
+[12:48:55] BPM: 66 | SPO2: 98.8% (q 0.64) | BodyTemp: 37.98 °C | SurroundingTemp: 32.70 °C | GSR: 24.85 | IR: 99800 | Dropped: No
+[12:48:56] BPM: 66 | SPO2: 98.9% (q 0.64) | BodyTemp: 38.07 °C | SurroundingTemp: 32.69 °C | GSR: 24.85 | IR: 99956 | Dropped: No
+[12:48:57] BPM: 66 | SPO2: 98.9% (q 0.65) | BodyTemp: 38.05 °C | SurroundingTemp: 32.68 °C | GSR: 24.85 | IR: 100115 | Dropped: No
+[12:48:58] BPM: 66 | SPO2: 98.9% (q 0.63) | BodyTemp: 38.04 °C | SurroundingTemp: 32.69 °C | GSR: 24.74 | IR: 100240 | Dropped: No
+[12:48:59] BPM: 67 | SPO2: 98.9% (q 0.63) | BodyTemp: 38.02 °C | SurroundingTemp: 32.67 °C | GSR: 24.85 | IR: 100433 | Dropped: No
+[12:49:00] BPM: 67 | SPO2: 99.0% (q 0.63) | BodyTemp: 38.03 °C | SurroundingTemp: 32.69 °C | GSR: 24.85 | IR: 100561 | Dropped: No
+[12:49:01] BPM: 67 | SPO2: 99.0% (q 0.63) | BodyTemp: 38.07 °C | SurroundingTemp: 32.69 °C | GSR: 24.91 | IR: 100837 | Dropped: No
+[12:49:02] BPM: 67 | SPO2: 99.0% (q 0.64) | BodyTemp: 38.01 °C | SurroundingTemp: 32.69 °C | GSR: 27.05 | IR: 100093 | Dropped: No
+[12:49:03] BPM: 67 | SPO2: 98.9% (q 0.64) | BodyTemp: 38.01 °C | SurroundingTemp: 32.68 °C | GSR: 27.11 | IR: 99631 | Dropped: No
+[12:49:04] BPM: 67 | SPO2: 98.9% (q 0.64) | BodyTemp: 38.02 °C | SurroundingTemp: 32.69 °C | GSR: 27.11 | IR: 99817 | Dropped: No
+[12:49:05] BPM: 67 | SPO2: 98.9% (q 0.65) | BodyTemp: 37.99 °C | SurroundingTemp: 32.68 °C | GSR: 27.11 | IR: 99831 | Dropped: No
+[12:49:06] BPM: 67 | SPO2: 98.9% (q 0.64) | BodyTemp: 37.91 °C | SurroundingTemp: 32.68 °C | GSR: 27.11 | IR: 100002 | Dropped: No
+[12:49:07] BPM: 67 | SPO2: 98.9% (q 0.63) | BodyTemp: 37.91 °C | SurroundingTemp: 32.67 °C | GSR: 27.17 | IR: 100052 | Dropped: No
+[12:49:08] BPM: 67 | SPO2: 98.9% (q 0.63) | BodyTemp: 37.88 °C | SurroundingTemp: 32.67 °C | GSR: 27.11 | IR: 100269 | Dropped: No
+[12:49:09] BPM: 67 | SPO2: 98.8% (q 0.63) | BodyTemp: 37.84 °C | SurroundingTemp: 32.65 °C | GSR: 27.22 | IR: 100471 | Dropped: No
+[12:49:10] BPM: 67 | SPO2: 98.8% (q 0.65) | BodyTemp: 37.87 °C | SurroundingTemp: 32.67 °C | GSR: 27.22 | IR: 99411 | Dropped: No
+[12:49:11] BPM: 67 | SPO2: 98.8% (q 0.64) | BodyTemp: 37.83 °C | SurroundingTemp: 32.66 °C | GSR: 27.22 | IR: 99352 | Dropped: No
+[12:49:12] BPM: 67 | SPO2: 98.8% (q 0.64) | BodyTemp: 37.83 °C | SurroundingTemp: 32.66 °C | GSR: 27.22 | IR: 99477 | Dropped: No
+[12:49:13] BPM: 67 | SPO2: 98.8% (q 0.65) | BodyTemp: 37.91 °C | SurroundingTemp: 32.67 °C | GSR: 27.11 | IR: 99547 | Dropped: No
+[12:49:14] BPM: 67 | SPO2: 98.8% (q 0.63) | BodyTemp: 37.91 °C | SurroundingTemp: 32.66 °C | GSR: 27.11 | IR: 99911 | Dropped: No
+[12:49:15] BPM: 67 | SPO2: 98.8% (q 0.64) | BodyTemp: 37.94 °C | SurroundingTemp: 32.66 °C | GSR: 27.46 | IR: 99169 | Dropped: No
+[12:49:16] BPM: 68 | SPO2: 98.8% (q 0.64) | BodyTemp: 37.94 °C | SurroundingTemp: 32.66 °C | GSR: 27.46 | IR: 98411 | Dropped: No
+[12:49:17] BPM: 68 | SPO2: 98.8% (q 0.64) | BodyTemp: 37.94 °C | SurroundingTemp: 32.66 °C | GSR: 26.30 | IR: 97604 | Dropped: No
+[12:49:18] BPM: 68 | SPO2: 98.9% (q 0.64) | BodyTemp: 37.86 °C | SurroundingTemp: 32.65 °C | GSR: 26.30 | IR: 97686 | Dropped: No
+[12:49:19] BPM: 68 | SPO2: 98.9% (q 0.64) | BodyTemp: 37.83 °C | SurroundingTemp: 32.67 °C | GSR: 26.99 | IR: 98472 | Dropped: No
+[12:49:20] BPM: 69 | SPO2: 98.9% (q 0.64) | BodyTemp: 37.82 °C | SurroundingTemp: 32.68 °C | GSR: 26.99 | IR: 98868 | Dropped: No
+[12:49:21] BPM: 69 | SPO2: 98.9% (q 0.63) | BodyTemp: 37.81 °C | SurroundingTemp: 32.69 °C | GSR: 26.53 | IR: 99188 | Dropped: No
+[12:49:27] BPM: 69 | SPO2: 99.1% (q 0.66) | BodyTemp: 38.03 °C | SurroundingTemp: 32.69 °C | GSR: 28.65 | IR: 94311 | Dropped: No
+[12:49:28] BPM: 69 | SPO2: 99.1% (q 0.67) | BodyTemp: 38.13 °C | SurroundingTemp: 32.70 °C | GSR: 28.77 | IR: 94205 | Dropped: No
+[12:49:29] BPM: 69 | SPO2: 99.2% (q 0.67) | BodyTemp: 38.28 °C | SurroundingTemp: 32.71 °C | GSR: 28.65 | IR: 93574 | Dropped: No
+[12:49:30] BPM: 69 | SPO2: 99.2% (q 0.66) | BodyTemp: 38.34 °C | SurroundingTemp: 32.72 °C | GSR: 28.41 | IR: 93298 | Dropped: No
+[12:49:31] BPM: 69 | SPO2: 99.3% (q 0.65) | BodyTemp: 38.35 °C | SurroundingTemp: 32.74 °C | GSR: 27.81 | IR: 93044 | Dropped: No
+[12:49:32] BPM: 68 | SPO2: 99.3% (q 0.66) | BodyTemp: 38.35 °C | SurroundingTemp: 32.74 °C | GSR: 27.58 | IR: 93265 | Dropped: No
+[12:49:33] BPM: 67 | SPO2: 99.3% (q 0.66) | BodyTemp: 38.33 °C | SurroundingTemp: 32.75 °C | GSR: 27.34 | IR: 92704 | Dropped: No
+[12:49:34] BPM: 67 | SPO2: 99.2% (q 0.66) | BodyTemp: 38.29 °C | SurroundingTemp: 32.76 °C | GSR: 27.34 | IR: 92857 | Dropped: No
+[12:49:35] BPM: 66 | SPO2: 99.2% (q 0.66) | BodyTemp: 38.28 °C | SurroundingTemp: 32.78 °C | GSR: 27.28 | IR: 93032 | Dropped: No
+[12:49:36] BPM: 66 | SPO2: 99.2% (q 0.68) | BodyTemp: 38.31 °C | SurroundingTemp: 32.78 °C | GSR: 27.05 | IR: 91545 | Dropped: No
+[12:49:37] BPM: 67 | SPO2: 99.2% (q 0.66) | BodyTemp: 38.30 °C | SurroundingTemp: 32.79 °C | GSR: 26.42 | IR: 91542 | Dropped: No
+[12:49:38] BPM: 69 | SPO2: 99.2% (q 0.66) | BodyTemp: 38.30 °C | SurroundingTemp: 32.80 °C | GSR: 24.26 | IR: 91550 | Dropped: No
+[12:49:39] BPM: 70 | SPO2: 99.2% (q 0.69) | BodyTemp: 38.27 °C | SurroundingTemp: 32.81 °C | GSR: 24.20 | IR: 91314 | Dropped: No
+[12:49:40] BPM: 70 | SPO2: 99.2% (q 0.65) | BodyTemp: 38.28 °C | SurroundingTemp: 32.82 °C | GSR: 24.20 | IR: 91771 | Dropped: No
+[12:49:41] BPM: 70 | SPO2: 99.2% (q 0.68) | BodyTemp: 38.32 °C | SurroundingTemp: 32.83 °C | GSR: 26.08 | IR: 90208 | Dropped: No
+[12:49:42] BPM: 70 | SPO2: 99.2% (q 0.68) | BodyTemp: 38.24 °C | SurroundingTemp: 32.83 °C | GSR: 26.08 | IR: 90448 | Dropped: No
+[12:49:43] BPM: 71 | SPO2: 99.1% (q 0.68) | BodyTemp: 38.29 °C | SurroundingTemp: 32.82 °C | GSR: 25.85 | IR: 90650 | Dropped: No
+[12:49:44] BPM: 72 | SPO2: 99.1% (q 0.69) | BodyTemp: 38.28 °C | SurroundingTemp: 32.82 °C | GSR: 25.85 | IR: 89831 | Dropped: No
+[12:49:45] BPM: 72 | SPO2: 99.0% (q 0.66) | BodyTemp: 38.34 °C | SurroundingTemp: 32.83 °C | GSR: 25.24 | IR: 91077 | Dropped: No
+[12:49:46] BPM: 72 | SPO2: 98.9% (q 0.68) | BodyTemp: 38.29 °C | SurroundingTemp: 32.84 °C | GSR: 25.29 | IR: 89773 | Dropped: No
+[12:49:47] BPM: 72 | SPO2: 98.7% (q 0.68) | BodyTemp: 38.26 °C | SurroundingTemp: 32.84 °C | GSR: 25.18 | IR: 89944 | Dropped: No
+[12:49:48] BPM: 71 | SPO2: 98.7% (q 0.67) | BodyTemp: 38.31 °C | SurroundingTemp: 32.85 °C | GSR: 25.07 | IR: 90539 | Dropped: No
+[12:49:49] BPM: 71 | SPO2: 98.7% (q 0.67) | BodyTemp: 38.22 °C | SurroundingTemp: 32.86 °C | GSR: 23.14 | IR: 90644 | Dropped: No
+[12:49:50] BPM: 72 | SPO2: 98.7% (q 0.69) | BodyTemp: 38.26 °C | SurroundingTemp: 32.85 °C | GSR: 24.85 | IR: 88912 | Dropped: No
+[12:49:51] BPM: 72 | SPO2: 98.7% (q 0.65) | BodyTemp: 38.24 °C | SurroundingTemp: 32.86 °C | GSR: 24.85 | IR: 89574 | Dropped: No
+[12:49:52] BPM: 72 | SPO2: 98.7% (q 0.66) | BodyTemp: 38.28 °C | SurroundingTemp: 32.86 °C | GSR: 24.96 | IR: 89495 | Dropped: No
+[12:49:53] BPM: 72 | SPO2: 98.7% (q 0.65) | BodyTemp: 38.32 °C | SurroundingTemp: 32.87 °C | GSR: 24.85 | IR: 89616 | Dropped: No
+[12:49:54] BPM: 75 | SPO2: 98.7% (q 0.65) | BodyTemp: 38.27 °C | SurroundingTemp: 32.87 °C | GSR: 24.74 | IR: 91532 | Dropped: No
+[12:49:55] BPM: 78 | SPO2: 98.7% (q 0.69) | BodyTemp: 38.20 °C | SurroundingTemp: 32.88 °C | GSR: 23.35 | IR: 90038 | Dropped: No
+[12:49:56] BPM: 78 | SPO2: 98.7% (q 0.69) | BodyTemp: 38.19 °C | SurroundingTemp: 32.89 °C | GSR: 23.25 | IR: 90154 | Dropped: No
+[12:49:57] BPM: 78 | SPO2: 98.1% (q 0.70) | BodyTemp: 38.22 °C | SurroundingTemp: 32.90 °C | GSR: 23.30 | IR: 90925 | Dropped: No
+[12:49:58] BPM: 78 | SPO2: 98.1% (q 0.68) | BodyTemp: 38.17 °C | SurroundingTemp: 32.91 °C | GSR: 24.47 | IR: 91839 | Dropped: No
+[12:49:59] BPM: 78 | SPO2: 98.1% (q 0.68) | BodyTemp: 38.13 °C | SurroundingTemp: 32.90 °C | GSR: 24.31 | IR: 92694 | Dropped: No
+[12:50:00] BPM: 78 | SPO2: 98.3% (q 0.67) | BodyTemp: 38.13 °C | SurroundingTemp: 32.91 °C | GSR: 24.58 | IR: 93600 | Dropped: No
+[12:50:01] BPM: 78 | SPO2: 98.4% (q 0.68) | BodyTemp: 38.17 °C | SurroundingTemp: 32.93 °C | GSR: 24.74 | IR: 92683 | Dropped: No
+[12:50:02] BPM: 77 | SPO2: 98.5% (q 0.67) | BodyTemp: 38.17 °C | SurroundingTemp: 32.93 °C | GSR: 24.64 | IR: 92654 | Dropped: No
+[12:50:03] BPM: 75 | SPO2: 98.5% (q 0.67) | BodyTemp: 38.10 °C | SurroundingTemp: 32.93 °C | GSR: 24.64 | IR: 92573 | Dropped: No
+[12:50:04] BPM: 73 | SPO2: 98.6% (q 0.69) | BodyTemp: 38.08 °C | SurroundingTemp: 32.94 °C | GSR: 24.53 | IR: 92983 | Dropped: No
+[12:50:05] BPM: 73 | SPO2: 98.7% (q 0.66) | BodyTemp: 38.06 °C | SurroundingTemp: 32.94 °C | GSR: 24.64 | IR: 91967 | Dropped: No
+[12:50:06] BPM: 73 | SPO2: 98.7% (q 0.66) | BodyTemp: 38.06 °C | SurroundingTemp: 32.94 °C | GSR: 23.20 | IR: 92300 | Dropped: No
+[12:50:07] BPM: 73 | SPO2: 99.3% (q 0.66) | BodyTemp: 38.04 °C | SurroundingTemp: 32.95 °C | GSR: 23.25 | IR: 92461 | Dropped: No
+[12:50:08] BPM: 73 | SPO2: 99.4% (q 0.66) | BodyTemp: 38.11 °C | SurroundingTemp: 32.95 °C | GSR: 23.04 | IR: 92978 | Dropped: No
+[12:50:09] BPM: 72 | SPO2: 99.4% (q 0.65) | BodyTemp: 38.11 °C | SurroundingTemp: 32.95 °C | GSR: 23.14 | IR: 93189 | Dropped: No
+[12:50:10] BPM: 72 | SPO2: 99.5% (q 0.66) | BodyTemp: 38.14 °C | SurroundingTemp: 32.95 °C | GSR: 23.14 | IR: 91589 | Dropped: No
+[12:50:11] BPM: 73 | SPO2: 99.5% (q 0.66) | BodyTemp: 38.08 °C | SurroundingTemp: 32.96 °C | GSR: 23.14 | IR: 91760 | Dropped: No
+[12:50:12] BPM: 73 | SPO2: 99.5% (q 0.66) | BodyTemp: 38.01 °C | SurroundingTemp: 32.96 °C | GSR: 23.14 | IR: 92411 | Dropped: No
+[12:50:13] BPM: 73 | SPO2: 99.4% (q 0.67) | BodyTemp: 38.01 °C | SurroundingTemp: 32.96 °C | GSR: 23.20 | IR: 92929 | Dropped: No
+[12:50:14] BPM: 73 | SPO2: 99.2% (q 0.66) | BodyTemp: 38.03 °C | SurroundingTemp: 32.96 °C | GSR: 23.25 | IR: 93585 | Dropped: No
+[12:50:15] BPM: 73 | SPO2: 99.0% (q 0.67) | BodyTemp: 37.98 °C | SurroundingTemp: 32.96 °C | GSR: 23.25 | IR: 93703 | Dropped: No
+[12:50:16] BPM: 72 | SPO2: 98.8% (q 0.68) | BodyTemp: 37.96 °C | SurroundingTemp: 32.96 °C | GSR: 23.25 | IR: 92824 | Dropped: No
+[12:50:17] BPM: 71 | SPO2: 98.6% (q 0.67) | BodyTemp: 37.95 °C | SurroundingTemp: 32.96 °C | GSR: 25.18 | IR: 91845 | Dropped: No
+[12:50:18] BPM: 71 | SPO2: 98.4% (q 0.68) | BodyTemp: 37.93 °C | SurroundingTemp: 32.96 °C | GSR: 23.35 | IR: 91826 | Dropped: No
+[12:50:19] BPM: 71 | SPO2: 98.4% (q 0.66) | BodyTemp: 37.96 °C | SurroundingTemp: 32.97 °C | GSR: 23.35 | IR: 92146 | Dropped: No
+[12:50:20] BPM: 71 | SPO2: 98.4% (q 0.67) | BodyTemp: 37.87 °C | SurroundingTemp: 32.96 °C | GSR: 23.35 | IR: 92360 | Dropped: No
+[12:50:21] BPM: 71 | SPO2: 98.4% (q 0.66) | BodyTemp: 37.85 °C | SurroundingTemp: 32.95 °C | GSR: 23.25 | IR: 92313 | Dropped: No
+[12:50:22] BPM: 71 | SPO2: 98.4% (q 0.67) | BodyTemp: 37.84 °C | SurroundingTemp: 32.96 °C | GSR: 24.96 | IR: 91090 | Dropped: No
+[12:50:23] BPM: 71 | SPO2: 98.4% (q 0.67) | BodyTemp: 37.89 °C | SurroundingTemp: 32.95 °C | GSR: 24.53 | IR: 91480 | Dropped: No
+[12:50:24] BPM: 71 | SPO2: 98.4% (q 0.66) | BodyTemp: 37.84 °C | SurroundingTemp: 32.94 °C | GSR: 24.64 | IR: 92150 | Dropped: No
+[12:50:25] BPM: 71 | SPO2: 98.4% (q 0.69) | BodyTemp: 37.77 °C | SurroundingTemp: 32.93 °C | GSR: 24.64 | IR: 90893 | Dropped: No
+[12:50:26] BPM: 72 | SPO2: 98.4% (q 0.65) | BodyTemp: 37.75 °C | SurroundingTemp: 32.93 °C | GSR: 24.74 | IR: 90820 | Dropped: No
+[12:50:27] BPM: 72 | SPO2: 98.5% (q 0.65) | BodyTemp: 37.73 °C | SurroundingTemp: 32.91 °C | GSR: 24.96 | IR: 90871 | Dropped: No
+[12:50:28] BPM: 74 | SPO2: 98.5% (q 0.66) | BodyTemp: 37.70 °C | SurroundingTemp: 32.91 °C | GSR: 25.07 | IR: 90992 | Dropped: No
+[12:50:29] BPM: 75 | SPO2: 98.6% (q 0.65) | BodyTemp: 37.77 °C | SurroundingTemp: 32.90 °C | GSR: 25.74 | IR: 91342 | Dropped: No
+[12:50:30] BPM: 75 | SPO2: 98.8% (q 0.65) | BodyTemp: 37.77 °C | SurroundingTemp: 32.89 °C | GSR: 23.09 | IR: 90079 | Dropped: No
+[12:50:31] BPM: 75 | SPO2: 98.8% (q 0.66) | BodyTemp: 37.77 °C | SurroundingTemp: 32.89 °C | GSR: 22.32 | IR: 90129 | Dropped: No
+[12:50:32] BPM: 75 | SPO2: 98.8% (q 0.67) | BodyTemp: 37.84 °C | SurroundingTemp: 32.88 °C | GSR: 22.27 | IR: 91740 | Dropped: No
+[12:50:33] BPM: 75 | SPO2: 98.6% (q 0.66) | BodyTemp: 37.80 °C | SurroundingTemp: 32.88 °C | GSR: 22.32 | IR: 91433 | Dropped: No
+[12:50:34] BPM: 74 | SPO2: 98.5% (q 0.67) | BodyTemp: 37.78 °C | SurroundingTemp: 32.89 °C | GSR: 25.29 | IR: 90952 | Dropped: No
+[12:50:35] BPM: 74 | SPO2: 98.4% (q 0.67) | BodyTemp: 37.74 °C | SurroundingTemp: 32.89 °C | GSR: 25.29 | IR: 90315 | Dropped: No
+[12:50:36] BPM: 73 | SPO2: 98.2% (q 0.67) | BodyTemp: 37.80 °C | SurroundingTemp: 32.87 °C | GSR: 24.85 | IR: 89179 | Dropped: No
+[12:50:37] BPM: 71 | SPO2: 98.2% (q 0.68) | BodyTemp: 37.83 °C | SurroundingTemp: 32.88 °C | GSR: 23.99 | IR: 89128 | Dropped: No
+[12:50:38] BPM: 71 | SPO2: 98.2% (q 0.70) | BodyTemp: 37.78 °C | SurroundingTemp: 32.88 °C | GSR: 20.96 | IR: 90659 | Dropped: No
+[12:50:39] BPM: 71 | SPO2: 98.2% (q 0.67) | BodyTemp: 37.63 °C | SurroundingTemp: 32.87 °C | GSR: 21.46 | IR: 91491 | Dropped: No
+[12:50:40] BPM: 71 | SPO2: 98.1% (q 0.69) | BodyTemp: 37.61 °C | SurroundingTemp: 32.89 °C | GSR: 21.51 | IR: 88910 | Dropped: No
+[12:50:41] BPM: 71 | SPO2: 97.7% (q 0.69) | BodyTemp: 37.42 °C | SurroundingTemp: 32.89 °C | GSR: 21.46 | IR: 88444 | Dropped: No
+[12:50:42] BPM: 71 | SPO2: 97.6% (q 0.70) | BodyTemp: 37.23 °C | SurroundingTemp: 32.90 °C | GSR: 24.53 | IR: 90250 | Dropped: No
+[12:50:43] BPM: 71 | SPO2: 97.4% (q 0.80) | BodyTemp: 37.25 °C | SurroundingTemp: 32.89 °C | GSR: 24.91 | IR: 89931 | Dropped: No
+[12:50:44] BPM: 71 | SPO2: 96.8% (q 0.86) | BodyTemp: 37.23 °C | SurroundingTemp: 32.89 °C | GSR: 24.85 | IR: 87258 | Dropped: No

@@ -27,6 +27,7 @@ import asyncio
 import logging
 import re
 import time
+from pathlib import Path
 from typing import AsyncIterator
 
 from ..config import SerialConfig
@@ -66,6 +67,10 @@ class SerialSource(SensorSource):
     def __init__(self, cfg: SerialConfig):
         self._port = cfg.port
         self._baudrate = cfg.baudrate
+        # Keep a plain-text copy of the incoming hardware stream alongside the
+        # project so it can be inspected independently of the SQLite session
+        # database. One line is flushed immediately after it is received.
+        self._record_path = Path(__file__).resolve().parents[4] / "data.txt"
         self._serial = None
         self._running = False
         self._sample_idx = 0
@@ -331,6 +336,11 @@ class SerialSource(SensorSource):
             if not raw:
                 continue  # idle timeout, no data this tick
             line = raw.decode("utf-8", errors="replace")
+            try:
+                with self._record_path.open("a", encoding="utf-8") as record:
+                    record.write(line.rstrip("\r\n") + "\n")
+            except OSError as exc:
+                logger.warning("SerialSource could not append to %s: %s", self._record_path, exc)
             # The current sketch prints diagnostics every 500 ms, while the
             # training pipeline is 1 Hz. Keep the newest labelled reading at
             # most once per second instead of compressing a 30-second window.
